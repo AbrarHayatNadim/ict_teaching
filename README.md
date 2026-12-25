@@ -16,7 +16,7 @@ code and questions are original.
 | HSC 3 | [Number Systems and Digital Devices](hsc/ch3/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/hsc-3/) |
 | HSC 4 | [Introduction to Web Design and HTML](hsc/ch4/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/hsc-4/) |
 | HSC 5 | [Programming Language](hsc/ch5/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/hsc-5/) |
-| HSC 6 | [Database Management System](hsc/ch6/) | In preparation |
+| HSC 6 | [Database Management System](hsc/ch6/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/hsc-6/) |
 | SSC 1 | [Information and Communication Technology and Our Bangladesh](ssc/ch1/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/ssc-1/) |
 | SSC 2 | [Computer Maintenance and Cyber Security](ssc/ch2/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/ssc-2/) |
 | SSC 3 | [Internet and Introduction to Web](ssc/ch3/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/ssc-3/) |

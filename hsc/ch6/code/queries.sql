@@ -1,0 +1,13 @@
+SELECT * FROM student;
+SELECT name, class FROM student;
+SELECT * FROM student WHERE class = 9;
+SELECT * FROM student WHERE section = 'morning';
+SELECT * FROM student WHERE class = 9 AND section = 'morning';
+SELECT * FROM student WHERE class = 9 OR section = 'morning';
+SELECT * FROM student WHERE class <> 9 AND section = 'morning';
+SELECT * FROM student WHERE class IN (8, 9, 10) ORDER BY roll;
+SELECT name FROM student WHERE class = 10 AND roll = 1 AND section = 'day';
+SELECT roll, subject, marks FROM result WHERE roll = 1;
+SELECT name, result.roll, subject, marks FROM result, student_info WHERE result.roll = student_info.roll;
+SELECT name, result.roll, subject, marks FROM result, student_info WHERE result.roll = student_info.roll AND marks >= 80;
+SELECT subject, marks FROM result WHERE roll = 2 ORDER BY marks DESC;
