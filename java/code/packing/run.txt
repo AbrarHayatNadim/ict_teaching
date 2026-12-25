@@ -1,0 +1,7 @@
+javac -d out src/module-info.java src/trip/Main.java
+jar --create --file trip.jar --main-class trip.Main -C out .
+jar --list --file trip.jar
+java -jar trip.jar
+jlink --module-path trip.jar --add-modules trip --launcher go=trip --strip-debug --output small
+./small/bin/go
+./small/bin/java --list-modules | sed 's/@.*//'

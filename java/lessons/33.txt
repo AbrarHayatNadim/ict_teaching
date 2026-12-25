@@ -1,0 +1,42 @@
+# 33 | Menus in Swing | Swing-এর মেনু
+Menus, shortcuts, the menu of the right mouse button, and one action for many places. || মেনু, শর্টকাট, ডান ক্লিকের মেনু, আর অনেক জায়গার জন্য এক কাজ।
+
+## 33.1 Menus and shortcuts · মেনু আর শর্টকাট
+EN: `JMenuBar` holds `JMenu`s, these hold `JMenuItem`s, and also ticks and radio items. A mnemonic is the underlined letter (Alt+F). An accelerator such as Ctrl+S works without opening the menu.
+BN: `JMenuBar` ধরে `JMenu`, তারা ধরে `JMenuItem`, টিক আর রেডিও লাইনও। নেমনিক হলো দাগ দেওয়া অক্ষর (Alt+F)। অ্যাক্সেলারেটর, যেমন Ctrl+S, মেনু না খুলেই কাজ করে।
+TECH: Keep to the usual keys: Ctrl+S saves, Ctrl+Z undoes. People's fingers know them. || প্রচলিত কি রাখুন: Ctrl+S জমা, Ctrl+Z ফেরত। মানুষের আঙুল চেনে।
+WARN: A menu inside a menu inside a menu: nobody finds anything there. || মেনুর ভেতর মেনুর ভেতর মেনু: কেউ কিছু খুঁজে পায় না।
+@ b board 2a =File JMenuBar; m paper 2b JMenu: New, Save|JMenu: New, Save; k laptop 4b keyboard|কিবোর্ড; ~a card 4a =Ctrl+S accelerator|অ্যাক্সেলারেটর; ~s folder 5b saved|জমা; w woman 1b You|আপনি
+> The slow way: open File, look for Save. || ধীর পথ: File খোলা, Save খোঁজা। || *b, *m
+> The quick way: two keys. || দ্রুত পথ: দুটো কি। || *k, +a
+> Both do the same. || দুটোই একই কাজ করে। || +s, a->s
+? What works with the menu closed? || মেনু বন্ধ থাকলেও কী কাজ করে?
+! a Yes. The accelerator. || ঠিক। অ্যাক্সেলারেটর।
+x m The menu must be opened. || মেনু খুলতে হয়।
+GUI SwingMenu.java click 20,32;shot;key Escape;key Escape;key ctrl+s;shot
+SHOT A window with a menu bar. || মেনু বারসহ উইন্ডো।
+SHOT The File menu, with the shortcut beside Save. || File মেনু, Save-এর পাশে শর্টকাট।
+SHOT Ctrl+S was pressed, with the menu closed. || মেনু বন্ধ রেখেই Ctrl+S চাপা হলো।
+TERM JMenuBar, JMenu, JMenuItem | মেনুর স্তর | Bar, menu, entry. | বার, মেনু, লাইন।
+TERM mnemonic | দাগ দেওয়া অক্ষর | Alt and this letter. | Alt আর এই অক্ষর।
+TERM accelerator | শর্টকাট | A key combination that always works. | যে কি-জোড়া সবসময় কাজ করে।
+
+## 33.2 Right click, toolbar, and one Action for all · ডান ক্লিক, টুলবার, আর সবার জন্য এক Action
+EN: `JPopupMenu` opens at the mouse with the right button. `JToolBar` holds the most used buttons. An `Action` holds name, picture and work together. Put the same Action into menu, toolbar and popup, and switch it off everywhere at once.
+BN: `JPopupMenu` ডান ক্লিকে মাউসের জায়গায় খোলে। `JToolBar` বেশি ব্যবহৃত বোতাম রাখে। `Action` নাম, ছবি আর কাজ একসঙ্গে রাখে। একই Action মেনু, টুলবার, পপআপে দিন, আর এক জায়গা থেকে সবখানে বন্ধ করুন।
+TECH: "Copy" is grey everywhere if nothing is selected: one `action.setEnabled(false)`. || কিছু বাছা না থাকলে "Copy" সবখানে ধূসর: একটাই `action.setEnabled(false)`।
+WARN: Test `isPopupTrigger()` when pressing and when releasing: Windows and Linux do it differently. || `isPopupTrigger()` চাপার সময় আর ছাড়ার সময় দুবারই দেখুন: উইন্ডোজ আর লিনাক্সে আলাদা।
+@ a star 1b Action: paint|Action: রং করা; m paper 3b menu|মেনু; t desk 4b toolbar|টুলবার; p window 5b popup|পপআপ; ~x lock 1a setEnabled(false)
+> One Action knows the name and the work. || একটা Action নাম আর কাজ জানে। || *a
+> It is put into the menu, the toolbar and the popup. || সেটা মেনু, টুলবার, পপআপে বসানো হয়। || a->m, a->t, a->p
+> Switched off once, it is grey in all three. || একবার বন্ধ করলে তিন জায়গাতেই ধূসর। || +x, *m, *t, *p
+? Where do you switch it off? || বন্ধ করবেন কোথায়?
+! a Yes. Only at the Action. || ঠিক। শুধু Action-এ।
+x t The toolbar follows by itself. || টুলবার নিজেই মানে।
+GUI Actions.java click 35,45;shot;rclick 150,120;shot
+SHOT A toolbar with two actions. || দুই Action-এর টুলবার।
+SHOT Green was clicked: the wall is green, the button grey. || Green ক্লিক হলো: দেয়াল সবুজ, বোতাম ধূসর।
+SHOT Right click: in the popup Green is grey as well. || ডান ক্লিক: পপআপেও Green ধূসর।
+TERM JPopupMenu | পপআপ মেনু | The menu of the right mouse button. | ডান ক্লিকের মেনু।
+TERM JToolBar | টুলবার | A bar with the most used buttons. | বেশি ব্যবহৃত বোতামের পট্টি।
+TERM Action | অ্যাকশন | Name, picture, state and work in one object. | নাম, ছবি, অবস্থা, কাজ এক অবজেক্টে।

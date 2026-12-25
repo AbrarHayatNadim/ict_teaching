@@ -1,0 +1,54 @@
+# 22 | The newer way with files: NIO | ফাইলের নতুন উপায়: NIO
+Paths, one-line file work, buffers and channels. || Path, এক লাইনে ফাইলের কাজ, বাফার আর চ্যানেল।
+
+## 22.1 Path and Files: file work in one line · Path ও Files: এক লাইনে ফাইলের কাজ
+EN: `Path` is the new address, and the class `Files` does the work: write a whole file, read all lines, copy, move, delete, ask for the size. Each is one line. Errors come as clear exceptions.
+BN: `Path` হলো নতুন ঠিকানা, আর কাজ করে `Files` ক্লাস: পুরো ফাইল লেখা, সব লাইন পড়া, কপি, সরানো, মোছা, মাপ দেখা। প্রতিটা এক লাইন। ভুল আসে পরিষ্কার এক্সেপশন হয়ে।
+TECH: In new programs take this instead of `File`. `Files.readString(path)` alone replaces ten lines of old code. || নতুন প্রোগ্রামে `File`-এর বদলে এটা নিন। `Files.readString(path)` একাই পুরোনো দশ লাইনের কাজ করে।
+WARN: `Files.readAllLines` takes the whole file into memory. For huge files use `Files.lines`. || `Files.readAllLines` পুরো ফাইল মেমরিতে তোলে। বিশাল ফাইলে `Files.lines` নিন।
+@ w woman 1b You|আপনি; p card 2a =a.txt Path; f folder 3b a.txt; h robot 2b Files; ~g folder #9fc7e0 4b b.txt; ~x bin 5b deleted|মোছা
+> The Path says where. Files does the work. || Path বলে কোথায়। কাজ করে Files। || *p, *h
+> Files.writeString(p, "..."): written. || Files.writeString(p, "..."): লেখা শেষ। || *f
+> Files.copy: a second file. || Files.copy: দ্বিতীয় ফাইল। || f->g, +g
+> Files.delete: the first is gone. || Files.delete: প্রথমটা গেল। || f-/g, -f, +x
+? Who does the work? || কাজ কে করে?
+! h Yes. The class Files. || ঠিক। Files ক্লাস।
+x p Path is only the address. || Path শুধু ঠিকানা।
+CODE NewFiles.java
+TERM Path | পাথ | The address of a file, the modern way. | ফাইলের ঠিকানা, আধুনিক উপায়।
+TERM Files | ফাইলের কর্মী | Static methods for all file work. | সব ফাইলের কাজের static মেথড।
+
+## 22.2 A folder with everything below · ফোল্ডার আর তার নিচের সব
+EN: `Files.newDirectoryStream` lists a folder, `Files.walk` goes through all folders below as well. `Files.readAttributes` tells size, times and kind. Paths can be joined and tidied: `resolve`, `normalize`.
+BN: `Files.newDirectoryStream` ফোল্ডারের তালিকা দেয়, `Files.walk` নিচের সব ফোল্ডারেও যায়। `Files.readAttributes` মাপ, সময়, ধরন বলে। পাথ জোড়া ও গোছানো যায়: `resolve`, `normalize`।
+TECH: Backup programs walk like this: every file changed since yesterday is copied. || ব্যাকআপ প্রোগ্রাম এভাবেই হাঁটে: গতকালের পর বদলানো প্রতিটা ফাইল কপি হয়।
+WARN: `Files.walk` holds the folder open. Put it into `try ( )`. || `Files.walk` ফোল্ডার খোলা রাখে। `try ( )`-এ রাখুন।
+@ m man 1a walk|walk; a folder 2b home; b folder 3b photos; c paper 4b cat.jpg; d paper 5b dog.jpg
+> Start at the top folder. || ওপরের ফোল্ডার থেকে শুরু। || m>2a, *a
+> Then into the next one below. || তারপর নিচেরটায়। || m>3a, *b
+> Every file there... || সেখানকার প্রতিটা ফাইল... || m>4a, *c
+> ...until all have been visited. || ...সব দেখা না হওয়া পর্যন্ত। || m>5a, *d
+? Where does walk begin? || walk কোথা থেকে শুরু?
+! a Yes. At the folder you name. || ঠিক। আপনার বলা ফোল্ডার থেকে।
+x d That is the last one. || ওটা শেষ।
+CODE Walk.java
+TERM Files.walk() | সব ফোল্ডারে হাঁটা | Visits a folder and everything below it. | ফোল্ডার আর নিচের সবকিছুতে যায়।
+TERM file attributes | ফাইলের তথ্য | Size, times, kind. | মাপ, সময়, ধরন।
+TERM resolve(), normalize() | পাথ জোড়া, গোছানো | Join paths, remove `..`. | পাথ জোড়ে, `..` সরায়।
+
+## 22.3 Buffers and channels · বাফার ও চ্যানেল
+EN: A channel is a road to a file or network, a buffer is the cart. You fill the cart, turn it round with `flip()`, and unload. A mapped buffer is even quicker: the file looks like a piece of memory.
+BN: চ্যানেল হলো ফাইল বা নেটওয়ার্কে যাওয়ার রাস্তা, বাফার হলো ঠেলাগাড়ি। গাড়ি ভরেন, `flip()` দিয়ে ঘোরান, খালি করেন। ম্যাপ করা বাফার আরও দ্রুত: ফাইল যেন মেমরির একটা টুকরো।
+TECH: Servers with ten thousand open connections use channels with a `Selector`: one thread looks after them all. || দশ হাজার খোলা সংযোগের সার্ভার চ্যানেল আর `Selector` ব্যবহার করে: এক থ্রেড সবাইকে দেখে।
+WARN: Forgetting `flip()`: then you read the empty part behind the data. || `flip()` ভুলে যাওয়া: তখন তথ্যের পেছনের খালি অংশ পড়া হয়।
+@ b truck 2b ByteBuffer; r pipe 3a FileChannel; f folder 4b file|ফাইল; p sign 2a =pos=0 position|জায়গা; ~x btn 1a flip(); ~l sign 5a =limit=3 end of data|তথ্যের শেষ
+> put: three bytes go in. The position moves to 3. || put: তিন বাইট ঢুকল। জায়গা গেল ৩-এ। || p=pos=3, *b
+> flip(): position back to 0, and the limit is 3. || flip(): জায়গা আবার ০, আর সীমা ৩। || +x, p=pos=0, +l
+> Now the channel takes exactly these three. || এবার চ্যানেল ঠিক এই তিনটা নেয়। || b->f, *r
+? What must be done between filling and unloading? || ভরা আর খালি করার মাঝে কী করতে হয়?
+! x Yes. flip(). || ঠিক। flip()।
+x r The channel only carries. || চ্যানেল শুধু বহন করে।
+CODE Channels.java
+TERM buffer: position, limit | বাফার: জায়গা, সীমা | Where we are, and where the data ends. | এখন কোথায়, আর তথ্যের শেষ কোথায়।
+TERM channel | চ্যানেল | An open way to a file or a network. | ফাইল বা নেটওয়ার্কের খোলা পথ।
+TERM selector | সিলেক্টর | One thread watches many channels. | এক থ্রেড অনেক চ্যানেল দেখে।

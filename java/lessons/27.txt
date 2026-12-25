@@ -1,0 +1,56 @@
+# 27 | Pictures | ছবি
+A picture is a table of colour numbers. That means: a program can make it and change it. || ছবি হলো রঙের সংখ্যার ছক। মানে: প্রোগ্রাম তা বানাতেও পারে, বদলাতেও পারে।
+
+## 27.1 Making, loading, showing · বানানো, আনা, দেখানো
+EN: You can load a picture from a file (GIF, JPEG, PNG), or make an empty one and draw on it. `drawImage` puts it on the window, also bigger or smaller. If you first draw everything on a hidden picture and then show it at once, nothing flickers: double buffering.
+BN: ফাইল থেকে ছবি আনা যায় (GIF, JPEG, PNG), বা খালি একটা বানিয়ে তাতে আঁকা যায়। `drawImage` সেটা উইন্ডোতে বসায়, বড় বা ছোট করেও। আগে সব লুকানো ছবিতে এঁকে একবারে দেখালে কাঁপে না: ডাবল বাফারিং।
+TECH: Swing does double buffering by itself. Games do it 60 times a second. || Swing নিজেই ডাবল বাফারিং করে। গেম করে সেকেন্ডে ৬০ বার।
+WARN: JPEG spoils drawings with sharp edges. For those take PNG. || ধারালো কিনারার আঁকায় JPEG নষ্ট করে। সেখানে PNG নিন।
+@ p man 1b Painter|শিল্পী; h paper 2a hidden picture|লুকানো ছবি; w window 4b window|উইন্ডো; ~a house 3a drawn house|আঁকা বাড়ি; e lens 5b Viewer|দর্শক
+> Drawing in front of the viewer would flicker. || দর্শকের সামনে আঁকলে কাঁপত। || *w
+> So he paints behind the curtain, in peace. || তাই পর্দার পেছনে, শান্তিতে আঁকেন। || *h, +a
+> Finished! The whole picture goes out at once. || শেষ! পুরো ছবি একবারে বেরোয়। || a>4a, *w
+? Where is the drawing done? || আঁকা হয় কোথায়?
+! h Yes. In the hidden picture. || ঠিক। লুকানো ছবিতে।
+x w Here it is only shown. || এখানে শুধু দেখানো হয়।
+GUI Pictures.java
+SHOT The same picture in three sizes. || একই ছবি তিন মাপে।
+TERM Image, BufferedImage | ছবি | A picture in memory. | মেমরিতে রাখা ছবি।
+TERM double buffering | ডাবল বাফারিং | Draw hidden first, then show all at once. | আগে লুকিয়ে আঁকা, পরে একবারে দেখানো।
+TERM GIF, JPEG, PNG | ছবির ফরম্যাট | Few colours, photos, drawings without loss. | কম রং, ফটো, ক্ষতি ছাড়া আঁকা।
+
+## 27.2 A picture is made of numbers · ছবি সংখ্যা দিয়ে গড়া
+EN: `MemoryImageSource` makes a picture out of an int array: one number for each point. `PixelGrabber` goes the other way and fetches the numbers out of a picture. In each number there are four bytes: transparency, red, green, blue.
+BN: `MemoryImageSource` int অ্যারে থেকে ছবি বানায়: প্রতি বিন্দুতে একটা সংখ্যা। `PixelGrabber` উল্টো পথে ছবি থেকে সংখ্যা তোলে। প্রতিটা সংখ্যায় চার বাইট: স্বচ্ছতা, লাল, সবুজ, নীল।
+TECH: Medical image programs, face recognition and photo filters all begin with fetching these numbers. || চিকিৎসার ছবি, মুখ চেনা, ফটো ফিল্টার, সবার শুরু এই সংখ্যা তোলা দিয়ে।
+WARN: The first byte is the transparency. If it is 0, you see nothing: write `0xFF000000 |` in front. || প্রথম বাইট স্বচ্ছতা। ০ হলে কিছুই দেখা যায় না: সামনে `0xFF000000 |` লিখুন।
+@ a cell 1a =255 red|লাল; b cell 2a =0 green|সবুজ; c cell 3a =0 blue|নীল; ~p light #ff0000 5a one point|একটা বিন্দু; w woman 1b You|আপনি; m mill 3b MemoryImageSource; g lens 5b PixelGrabber
+> Three numbers for one point: 255, 0, 0. || এক বিন্দুর তিন সংখ্যা: ২৫৫, ০, ০। || *a, *b, *c
+> MemoryImageSource makes a visible point of them. || MemoryImageSource তা থেকে দেখার মতো বিন্দু বানায়। || *m, +p
+> PixelGrabber reads the numbers out again. || PixelGrabber আবার সংখ্যাগুলো পড়ে আনে। || *g
+? Who turns numbers into a picture? || সংখ্যাকে ছবি বানায় কে?
+! m Yes. The producer. || ঠিক। প্রডিউসার।
+x g That one reads. || ওটা পড়ে।
+GUI PixelNumbers.java
+SHOT 24,000 numbers, calculated by two loops. || দুই লুপে হিসাব করা ২৪,০০০ সংখ্যা।
+TERM pixel | পিক্সেল | One point of a picture. | ছবির একটা বিন্দু।
+TERM ImageProducer, ImageConsumer | ছবি দেয়, ছবি নেয় | One delivers picture data, the other takes it. | একজন ছবির তথ্য দেয়, অন্যজন নেয়।
+TERM ARGB | চার বাইটের রং | Transparency, red, green, blue in one int. | এক int-এ স্বচ্ছতা, লাল, সবুজ, নীল।
+
+## 27.3 Coloured glasses for pictures: filters · ছবির রঙিন চশমা: ফিল্টার
+EN: A filter stands between picture and window. `CropImageFilter` cuts a piece out. With `RGBImageFilter` you write one method, and it is called for every point: colour in, new colour out.
+BN: ফিল্টার দাঁড়ায় ছবি আর উইন্ডোর মাঝে। `CropImageFilter` টুকরো কাটে। `RGBImageFilter`-এ একটা মেথড লেখেন, সেটা প্রতি বিন্দুতে ডাকা হয়: রং ঢোকে, নতুন রং বেরোয়।
+TECH: Every "black and white" button in a photo app does this calculation for some million points. || ফটো অ্যাপের প্রতিটা "সাদাকালো" বোতাম কয়েক মিলিয়ন বিন্দুতে এই হিসাব করে।
+WARN: For grey don't take the plain average. The eye sees green brighter: 30% red, 59% green, 11% blue. || ধূসরের জন্য সাধারণ গড় নয়। চোখ সবুজকে উজ্জ্বল দেখে: ৩০% লাল, ৫৯% সবুজ, ১১% নীল।
+@ i house 1b picture|ছবি; f glasses 3b filter|ফিল্টার; ~o house #8492a2 5b grey picture|ধূসর ছবি; a card 2a =200,60,50 colour in|রং ঢোকে; ~b card 4a =101 grey out|ধূসর বেরোয়
+> Every point goes through the glasses. || প্রতিটা বিন্দু চশমার ভেতর দিয়ে যায়। || i->f, *a
+> A little arithmetic: one grey value. || একটু অঙ্ক: একটা ধূসর মান। || *f, +b
+> A new picture comes out. The old one stays as it was. || নতুন ছবি বেরোয়। পুরোনোটা যেমন ছিল। || +o, f->o
+? What calculates the new colour? || নতুন রং হিসাব করে কে?
+! f Yes. The filter. || ঠিক। ফিল্টার।
+x i This is the original. || এটা আসলটা।
+GUI Filters.java
+SHOT The original, the grey copy, and a piece made bigger. || আসল, ধূসর কপি, আর বড় করা একটা টুকরো।
+TERM ImageFilter | ছবির ছাঁকনি | Changes picture data on its way. | পথে ছবির তথ্য বদলায়।
+TERM RGBImageFilter | রঙের ছাঁকনি | One method called for each point. | প্রতি বিন্দুতে ডাকা এক মেথড।
+TERM CropImageFilter | কাটার ছাঁকনি | Cuts a rectangle out. | আয়ত টুকরো কাটে।

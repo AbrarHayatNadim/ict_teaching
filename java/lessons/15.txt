@@ -1,0 +1,86 @@
+# 15 | Lambdas: handing over an action | ল্যাম্বডা: কাজ হাতে দেওয়া
+Giving a method to a method, in one short line. || এক ছোট লাইনে মেথডকে মেথড দেওয়া।
+
+## 15.1 A small rule with an arrow · তীর দেওয়া ছোট নিয়ম
+EN: A lambda is a method without a name: `n -> n * 2`. Left of the arrow what goes in, right of it what comes out. It fits wherever an interface with exactly one method is wanted: a functional interface.
+BN: ল্যাম্বডা হলো নাম ছাড়া মেথড: `n -> n * 2`। তীরের বাঁয়ে যা ঢোকে, ডানে যা বেরোয়। ঠিক একটা মেথডের ইন্টারফেস যেখানে লাগে, সেখানেই বসে: ফাংশনাল ইন্টারফেস।
+TECH: `button.addActionListener(e -> save());` was five lines before Java 8. || `button.addActionListener(e -> save());` জাভা ৮-এর আগে ছিল পাঁচ লাইন।
+WARN: A lambda does nothing when you write it. It works only when somebody calls its method. || ল্যাম্বডা লিখলেই কিছু হয় না। কেউ তার মেথড ডাকলে তবেই কাজ করে।
+@ m woman 1b Mother|মা; s slip 2a n -> n × 2; h child 3b Helper|সাহায্যকারী; a card 4a =3 in|ঢোকে; ~b card 5a =6 out|বেরোয়
+> Mother writes a rule on a slip: "take a number, give double". || মা চিরকুটে নিয়ম লেখেন: "সংখ্যা নাও, দ্বিগুণ দাও"। || *s
+> She hands it over. Nothing has happened yet. || দিয়ে দিলেন। এখনো কিছু হয়নি। || s>3a
+> A 3 comes. The helper follows the slip: 6. || ৩ এলো। সাহায্যকারী চিরকুট মেনে করল: ৬। || *a, +b
+? Which one is the lambda? || ল্যাম্বডা কোনটা?
+! s Yes. The rule on the slip. || ঠিক। চিরকুটের নিয়ম।
+x b That is the result. || ওটা ফল।
+CODE FirstLambda.java
+TERM lambda expression | ল্যাম্বডা | A method without a name: input -> result. | নাম ছাড়া মেথড: ইনপুট -> ফল।
+TERM functional interface | ফাংশনাল ইন্টারফেস | An interface with exactly one abstract method. | ঠিক একটা abstract মেথডের ইন্টারফেস।
+TERM -> (arrow operator) | তীর | "goes to" | "হয়ে যায়"
+
+## 15.2 Longer rules, and rules for any kind · লম্বা নিয়ম, আর সব ধরনের নিয়ম
+EN: If one line isn't enough, use a block: `n -> { ...; return x; }`. Then you must write `return`. A functional interface may be generic, so one interface serves for texts and for numbers.
+BN: এক লাইনে না হলে ব্লক নিন: `n -> { ...; return x; }`। তখন `return` লিখতে হয়। ফাংশনাল ইন্টারফেস জেনেরিক হতে পারে, তাই একটাই লেখা আর সংখ্যা দুটোতে চলে।
+TECH: If a lambda grows beyond three or four lines, give it a name: make it a normal method. || ল্যাম্বডা তিন-চার লাইনের বেশি হলে নাম দিন: সাধারণ মেথড বানান।
+WARN: `n -> { n * 2 }` is wrong. In a block you need `return` and `;`. || `n -> { n * 2 }` ভুল। ব্লকে `return` আর `;` লাগে।
+@ a slip 2b n -> n × 2; b paper 4b n -> { ... return }; w woman 1b You|আপনি; x card 2a =short no return|return নেই; y card 4a =long with return|return সহ
+> A short rule needs no return. || ছোট নিয়মে return লাগে না। || *a, *x
+> A long one gets brackets and several steps. || লম্বাটায় বন্ধনী আর কয়েক ধাপ। || *b
+> At its end stands return, as in a method. || শেষে return, মেথডের মতো। || *y
+? Which one needs the word return? || কোনটায় return লাগে?
+! b Yes. The block. || ঠিক। ব্লকে।
+x a Here the value itself is the answer. || এখানে মানটাই উত্তর।
+CODE BlockLambda.java
+TERM block lambda | ব্লক ল্যাম্বডা | A lambda with { } and return. | { } আর return সহ ল্যাম্বডা।
+TERM target type | লক্ষ্য ধরন | The interface that the lambda has to fit. | যে ইন্টারফেসে ল্যাম্বডাকে মানাতে হবে।
+
+## 15.3 Passing rules along, and what they may see · নিয়ম হাতবদল, আর তারা কী দেখতে পায়
+EN: The best use: give a rule to a method. "Keep the numbers for which this is true." A lambda may read local variables around it, but only if they never change (effectively final).
+BN: সেরা ব্যবহার: মেথডকে নিয়ম দেওয়া। "যেগুলোর জন্য এটা সত্য, সেগুলো রাখো।" ল্যাম্বডা আশপাশের লোকাল ভ্যারিয়েবল পড়তে পারে, তবে শুধু যদি সেগুলো কখনো না বদলায় (effectively final)।
+TECH: `list.removeIf(o -> o.isCancelled())` deletes all cancelled orders. The list knows how to walk, you only give the rule. || `list.removeIf(o -> o.isCancelled())` সব বাতিল অর্ডার মোছে। হাঁটতে জানে তালিকা, আপনি শুধু নিয়ম দেন।
+WARN: `count++` on a local variable inside a lambda does not compile. || ল্যাম্বডার ভেতরে লোকাল ভ্যারিয়েবলে `count++` কম্পাইল হয় না।
+@ s basket 3b sieve: keep()|চালুনি: keep(); a card 1a =3 ; b card 2a =8 ; c card 4a =12 ; r slip 3a n -> n > 5; w woman 1b You|আপনি; k bag 5b kept|রাখা হলো
+> The sieve can sieve, but it needs a rule. || চালুনি চালতে জানে, কিন্তু নিয়ম লাগে। || *s
+> You give it: "keep those above 5". || আপনি দিলেন: "৫-এর বড়গুলো রাখো"। || *r
+> 3 falls through. 8 and 12 stay. || ৩ পড়ে গেল। ৮ আর ১২ রইল। || -a, *b, *c, *k
+? What would you change to keep the small ones? || ছোটগুলো রাখতে কী বদলাবেন?
+! r Yes. Only the rule. || ঠিক। শুধু নিয়মটা।
+x s The sieve stays the same. || চালুনি একই থাকে।
+CODE Sieve.java
+TERM passing behavior | কাজ হাতে দেওয়া | Giving a method an action, not only data. | মেথডকে শুধু তথ্য নয়, কাজও দেওয়া।
+TERM effectively final | কার্যত ফাইনাল | A variable that is never changed after its first value. | প্রথম মানের পরে যেটা আর বদলায় না।
+TERM variable capture | আশপাশ দেখা | A lambda uses a variable from outside. | ল্যাম্বডা বাইরের ভ্যারিয়েবল ব্যবহার করে।
+
+## 15.4 "Take that method there": method references · "ওই মেথডটা নাও": মেথড রেফারেন্স
+EN: If a lambda only calls an existing method, write it even shorter: `String::length` instead of `s -> s.length()`. Two colons mean "this method, but don't call it yet". `ArrayList::new` does the same with a constructor.
+BN: ল্যাম্বডা যদি শুধু আগে থেকে থাকা মেথড ডাকে, আরও ছোট লিখুন: `s -> s.length()`-এর বদলে `String::length`। দুই কোলন মানে "এই মেথড, তবে এখনই ডেকো না"। `ArrayList::new` কনস্ট্রাক্টরের জন্য একই।
+TECH: `names.forEach(System.out::println);` prints a whole list. You will see this line everywhere. || `names.forEach(System.out::println);` পুরো তালিকা ছাপে। এই লাইন সবখানে দেখবেন।
+WARN: No brackets: `String::length()` is wrong. || বন্ধনী নয়: `String::length()` ভুল।
+@ w woman 1b You|আপনি; a paper 2a s -> s.length(); b card 4a ="::" String::length; p man 3b Worker|কর্মী; ~r tin 5b =4 "Rina"
+> "Take a text s and call length on it": long. || "লেখা s নাও, তার length ডাকো": লম্বা। || *a
+> "Use length": short, and the same. || "length ব্যবহার করো": ছোট, একই কথা। || *b
+> The worker does it when he gets a text. || কর্মী লেখা পেলে কাজটা করে। || +r, *p
+? Which one is the method reference? || মেথড রেফারেন্স কোনটা?
+! b Yes. With two colons. || ঠিক। দুই কোলনসহ।
+x a That is a lambda. || ওটা ল্যাম্বডা।
+CODE References.java
+TERM method reference :: | মেথড রেফারেন্স | Names a method without calling it. | না ডেকে মেথডের নাম দেয়।
+TERM constructor reference | কনস্ট্রাক্টর রেফারেন্স | `ArrayList::new`: how to make one. | `ArrayList::new`: কীভাবে বানাতে হয়।
+
+## 15.5 The ready-made slots · তৈরি ছাঁচগুলো
+EN: You rarely need your own interface. The library has them: `Predicate` (yes or no), `Function` (turns one into another), `Consumer` (uses it up), `Supplier` (delivers), `UnaryOperator` and `BinaryOperator` (same kind in and out).
+BN: নিজের ইন্টারফেস কমই লাগে। লাইব্রেরিতে আছে: `Predicate` (হ্যাঁ বা না), `Function` (একটাকে আরেকটা বানায়), `Consumer` (ব্যবহার করে ফেলে), `Supplier` (জোগান দেয়), `UnaryOperator` আর `BinaryOperator` (একই ধরন ঢোকে ও বেরোয়)।
+TECH: Learn these six names and you can read the head of every method in the Stream API (chapter 29). || এই ছয়টা নাম জানলে Stream API-র (অধ্যায় ২৯) প্রতিটা মেথডের মাথা পড়তে পারবেন।
+WARN: If a lambda throws a checked exception, these interfaces don't fit. Catch it inside. || ল্যাম্বডা checked exception ছুড়লে এগুলো খাপ খায় না। ভেতরেই ধরুন।
+@ a guard 1b Predicate: yes or no|Predicate: হ্যাঁ বা না; b mill 2b Function: changes|Function: বদলায়; c child 4b Consumer: eats|Consumer: খায়; d tree 5b Supplier: gives|Supplier: দেয়; m mango 5a mango|আম
+> The tree gives a mango: Supplier. || গাছ আম দেয়: Supplier। || *d, *m
+> The guard asks: ripe? Predicate. || পাহারাদার জিজ্ঞেস করে: পাকা? Predicate। || m>1a, *a
+> The mill makes juice of it: Function. || কল রস বানায়: Function। || m>2a, *b
+> The child drinks it up. Nothing comes back: Consumer. || বাচ্চা খেয়ে ফেলে। কিছু ফেরে না: Consumer। || m>4a, *c
+? Who gives nothing back? || কে কিছু ফেরত দেয় না?
+! c Yes. The Consumer. || ঠিক। Consumer।
+x b The Function gives a result. || Function ফল দেয়।
+CODE Slots.java
+TERM Predicate<T> | হ্যাঁ-না প্রশ্ন | test(): T goes in, boolean comes out. | test(): T ঢোকে, boolean বেরোয়।
+TERM Function<T, R> | রূপান্তর | apply(): T goes in, R comes out. | apply(): T ঢোকে, R বেরোয়।
+TERM Consumer<T>, Supplier<T> | নেয়, দেয় | accept() only takes, get() only gives. | accept() শুধু নেয়, get() শুধু দেয়।

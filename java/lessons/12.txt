@@ -1,0 +1,88 @@
+# 12 | Enums, boxed numbers and annotations | enum, মোড়ানো সংখ্যা ও অ্যানোটেশন
+Lists of fixed choices, numbers dressed as objects, and notes for the compiler. || নির্দিষ্ট পছন্দের তালিকা, অবজেক্টের পোশাকে সংখ্যা, আর কম্পাইলারের জন্য নোট।
+
+## 12.1 Only these choices: enum · শুধু এই কটা পছন্দ: enum
+EN: An `enum` is a list of fixed names: `enum Light { RED, YELLOW, GREEN }`. A variable of this kind can hold only these. With numbers somebody could write light 17. Here he can't.
+BN: `enum` হলো নির্দিষ্ট নামের তালিকা: `enum Light { RED, YELLOW, GREEN }`। এই ধরনের ভ্যারিয়েবলে শুধু এগুলোই থাকতে পারে। সংখ্যা হলে কেউ ১৭ নম্বর বাতি লিখে ফেলত। এখানে পারে না।
+TECH: Order states in a shop: NEW, PAID, SENT, DELIVERED. A typing mistake is found by the compiler, not by the customer. || দোকানের অর্ডারের অবস্থা: NEW, PAID, SENT, DELIVERED। বানান ভুল ধরে কম্পাইলার, গ্রাহক নয়।
+WARN: `valueOf("red")` fails for RED. Capital letters matter. || RED থাকলে `valueOf("red")` ব্যর্থ। বড়-ছোট হাতের অক্ষর জরুরি।
+@ m guard 1b Traffic police|ট্রাফিক পুলিশ; r light #c0392b 3b RED|লাল; y light #e2b33c 4b YELLOW|হলুদ; g light #2f9e5b 5b GREEN|সবুজ; c card 3a =RED light|বাতি; ~x no 2a PINK?|গোলাপি?
+> A traffic light knows three values. || ট্রাফিক বাতির মান তিনটা। || *r, *y, *g
+> light = GREEN; allowed. || light = GREEN; চলে। || c=GREEN, *g
+> light = PINK; the compiler refuses. || light = PINK; কম্পাইলার মানা করে। || +x, m:"No such light!|এমন বাতি নেই!"
+? Which value is not in the enum? || কোন মান enum-এ নেই?
+! x Yes. It doesn't exist. || ঠিক। এটা নেই-ই।
+x y YELLOW is on the list. || YELLOW তালিকায় আছে।
+CODE Lights.java
+TERM enum | এনাম | A type with a fixed list of values. | নির্দিষ্ট মানের তালিকাসহ ধরন।
+TERM values(), valueOf() | সব মান, লেখা থেকে মান | All constants, and the constant for a text. | সব ধ্রুবক, আর লেখা থেকে ধ্রুবক।
+TERM ordinal() | ক্রম | The place in the list, from 0. | তালিকায় জায়গা, ০ থেকে।
+
+## 12.2 Enums with a bag of their own · নিজের থলেসহ enum
+EN: Each enum constant is a real object. It can have its own fields, a constructor and methods. So a coin can know its value.
+BN: প্রতিটা enum ধ্রুবক আসল অবজেক্ট। তার নিজের ফিল্ড, কনস্ট্রাক্টর, মেথড থাকতে পারে। তাই মুদ্রা নিজের দাম জানতে পারে।
+TECH: `enum Country { BD("+880"), SG("+65") }`: the phone code stands right beside the country, not in a second table. || `enum Country { BD("+880"), SG("+65") }`: ফোনের কোড দেশের পাশেই, আলাদা ছকে নয়।
+WARN: You can't write `new Coin(...)`. The constants are made once, at the start. || `new Coin(...)` লেখা যায় না। ধ্রুবকগুলো শুরুতে একবারই বানানো হয়।
+@ w woman 1b Shopkeeper|দোকানি; a coin 2b ONE; b coin 3b FIVE; c bank 5b NOTE; x card 2a =1 value|দাম; y card 3a =5 value|দাম; z card 5a =100 value|দাম
+> Three kinds of money, each with its value in the bag. || তিন রকম টাকা, প্রতিটার থলেতে নিজের দাম। || *x, *y, *z
+> FIVE.value is 5. The coin itself knows. || FIVE.value হলো ৫। মুদ্রা নিজেই জানে। || *b, *y
+> NOTE + FIVE + ONE is 106. || NOTE + FIVE + ONE হলো ১০৬। || w:"106 taka.|১০৬ টাকা।"
+? Ask FIVE for its value. Who answers? || FIVE-কে দাম জিজ্ঞেস করলে কোনটা আসে?
+! y Yes. 5. || ঠিক। ৫।
+x x That is the value of ONE. || ওটা ONE-এর দাম।
+CODE Coins.java
+TERM enum constructor | enum কনস্ট্রাক্টর | Prepares each constant with its own values. | প্রতিটা ধ্রুবককে নিজের মান দিয়ে তৈরি করে।
+TERM java.lang.Enum | এনাম ক্লাস | The parent of all enums. | সব enum-এর মা-বাবা।
+
+## 12.3 Numbers in a box: Integer and autoboxing · বাক্সে মোড়া সংখ্যা: Integer
+EN: Lists can hold only objects, not plain `int`. So there is a small box for each simple kind: `Integer`, `Double`, `Character`, `Boolean`. Java packs and unpacks by itself: that is autoboxing.
+BN: তালিকা শুধু অবজেক্ট রাখে, সাধারণ `int` নয়। তাই প্রতিটা সরল ধরনের জন্য ছোট বাক্স আছে: `Integer`, `Double`, `Character`, `Boolean`। জাভা নিজেই মোড়ে আর খোলে: এর নাম অটোবক্সিং।
+TECH: In a database column a number may be missing. `int` can't show that, but `Integer` can be `null`. || ডেটাবেসের কলামে সংখ্যা না-ও থাকতে পারে। `int` সেটা দেখাতে পারে না, `Integer` হতে পারে `null`।
+WARN: Compare boxes with `equals`. `==` asks whether it is the same box, and for big numbers it isn't. || বাক্স মেলান `equals` দিয়ে। `==` দেখে একই বাক্স কি না, বড় সংখ্যায় তা হয় না।
+@ n card 1a =7 int; b gift 3b Integer box|Integer বাক্স; l bag 5b list: only boxes|তালিকা: শুধু বাক্স; w woman 1b You|আপনি; ~x no 5a not loose|আলগা নয়
+> A loose 7 wants to go into the bag. The bag takes only boxes. || আলগা ৭ থলেতে যেতে চায়। থলে শুধু বাক্স নেয়। || *n, +x
+> Java packs it by itself: boxing. || জাভা নিজেই মোড়ে: বক্সিং। || -x, n>3a, *b
+> Now it goes in. || এবার ঢোকে। || n>5a, *l
+> When you calculate, it is unpacked again. || হিসাবের সময় আবার খোলা হয়। || n>2a, w:"7 + 1 = 8|৭ + ১ = ৮"
+? What does the list hold? || তালিকা কী রাখে?
+! b Yes. Boxes: Integer. || ঠিক। বাক্স: Integer।
+x n A loose int must be packed first. || আলগা int আগে মুড়তে হয়।
+CODE Boxes.java
+TERM type wrapper | মোড়ক ক্লাস | Integer, Double, Character, Boolean...: a simple value as an object. | Integer, Double, Character, Boolean...: অবজেক্ট হিসেবে সরল মান।
+TERM autoboxing, unboxing | নিজে মোড়া, নিজে খোলা | Java packs and unpacks values by itself. | জাভা নিজেই মান মোড়ে ও খোলে।
+
+## 12.4 Notes stuck on the code: annotations · কোডে লাগানো নোট: অ্যানোটেশন
+EN: An annotation begins with `@`. It does nothing by itself; it is a note for others: the compiler, a tool, or your own program, which can read it while running. You can make your own, with values and defaults.
+BN: অ্যানোটেশন শুরু হয় `@` দিয়ে। নিজে কিছু করে না; এটা অন্যদের জন্য নোট: কম্পাইলার, কোনো টুল, বা আপনার নিজের প্রোগ্রাম, যে চলার সময় পড়তে পারে। নিজেও বানানো যায়, মান আর ডিফল্টসহ।
+TECH: `@Test` in JUnit, `@GetMapping("/orders")` in Spring: the framework reads these notes and knows what to do. || JUnit-এ `@Test`, Spring-এ `@GetMapping("/orders")`: ফ্রেমওয়ার্ক এই নোট পড়ে বোঝে কী করতে হবে।
+WARN: Without `RetentionPolicy.RUNTIME` the note is gone when the program runs. || `RetentionPolicy.RUNTIME` না দিলে চলার সময় নোট আর থাকে না।
+@ p parcel 3b method|মেথড; s stamp 3a @Fragile|@Fragile (ভঙ্গুর); m man 1b Sender|প্রেরক; r woman 5b Reader|পাঠক; ~c card 5a =careful! reads it|পড়ল
+> The sender sticks a note on the parcel: @Fragile. || প্রেরক পার্সেলে নোট লাগায়: @Fragile। || *s
+> The note doesn't change the parcel at all. || নোটে পার্সেল একটুও বদলায় না। || *p
+> But someone reads it and acts: careful! || কিন্তু কেউ পড়ে সেইমতো কাজ করে: সাবধান! || +c, *r
+? Who makes the note useful? || নোটটা কার জন্য কাজে লাগে?
+! r Yes. The one who reads it. || ঠিক। যে পড়ে।
+x p The parcel stays the same. || পার্সেল একই থাকে।
+CODE Notes.java
+TERM annotation | অ্যানোটেশন | A note in the code, beginning with @. | কোডে নোট, শুরু @ দিয়ে।
+TERM retention policy | কতক্ষণ থাকবে | SOURCE, CLASS or RUNTIME: how long the note is kept. | SOURCE, CLASS বা RUNTIME: নোট কতক্ষণ থাকে।
+TERM reflection | রিফ্লেকশন | A program looks at its own classes while running. | চলার সময় প্রোগ্রাম নিজের ক্লাস দেখে।
+
+## 12.5 The ready-made notes · তৈরি নোটগুলো
+EN: Java brings some along: `@Override` (this replaces a parent's method), `@Deprecated` (old, don't use), `@FunctionalInterface` (exactly one method, see lambdas), `@SuppressWarnings` (I know, be quiet). A note without values is a marker. A note can also stand on a type, or several times.
+BN: জাভার সঙ্গে কিছু আসে: `@Override` (মা-বাবার মেথড বদলাচ্ছে), `@Deprecated` (পুরোনো, ব্যবহার করবেন না), `@FunctionalInterface` (ঠিক একটা মেথড, ল্যাম্বডা দেখুন), `@SuppressWarnings` (জানি, চুপ)। মান ছাড়া নোটকে বলে মার্কার। নোট ধরনের ওপরও বসে, একাধিকবারও।
+TECH: Your editor strikes out names marked `@Deprecated`. That is your hint to look for the new way. || এডিটর `@Deprecated` নামের ওপর দাগ টানে। মানে নতুন উপায় খুঁজুন।
+WARN: `@SuppressWarnings` on a whole class hides future warnings, too. Put it on the smallest place. || পুরো ক্লাসে `@SuppressWarnings` দিলে ভবিষ্যতের সতর্কতাও ঢাকা পড়ে। সবচেয়ে ছোট জায়গায় দিন।
+@ a stamp 1a @Override; b stamp 2a @Deprecated; c stamp 4a @FunctionalInterface; d stamp 5a @SuppressWarnings; x child 1b replaces|বদলায়; y bin 2b old|পুরোনো; z key 4b one method|এক মেথড; w cloud 5b quiet|চুপ
+> @Override: "check that I really replace something". || @Override: "দেখো, সত্যিই কিছু বদলাচ্ছি কি না"। || *a, *x
+> @Deprecated: "still here, but take the new one". || @Deprecated: "এখনো আছে, তবে নতুনটা নিন"। || *b, *y
+> @FunctionalInterface: "only one method, please". || @FunctionalInterface: "শুধু একটা মেথড"। || *c, *z
+> @SuppressWarnings: "I know about this warning". || @SuppressWarnings: "এই সতর্কতা জানি"। || *d, *w
+? Which one says "don't use this any more"? || কোনটা বলে "আর ব্যবহার করবেন না"?
+! b Yes. @Deprecated. || ঠিক। @Deprecated।
+x a That one checks overriding. || ওটা ওভাররাইড মেলায়।
+CODE ReadyNotes.java
+TERM marker annotation | মার্কার | A note without values. | মান ছাড়া নোট।
+TERM @Deprecated | পুরোনো | "Use the new way instead." | "নতুন উপায়টা নিন।"
+TERM @SuppressWarnings | সতর্কতা থামানো | Switches a warning off at this place. | এই জায়গায় সতর্কতা বন্ধ করে।
+TERM repeating annotation | বারবার নোট | The same note more than once at one place. | এক জায়গায় একই নোট একাধিকবার।

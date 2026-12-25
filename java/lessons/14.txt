@@ -1,0 +1,104 @@
+# 14 | Generics: a label on the box | জেনেরিক: বাক্সের গায়ে লেবেল
+Classes that work with any kind of thing, and still notice when something wrong goes in. || যেকোনো ধরনের জিনিসে চলে এমন ক্লাস, অথচ ভুল কিছু ঢুকলে ঠিকই ধরে।
+
+## 14.1 One class for all kinds: T · সব ধরনের জন্য এক ক্লাস: T
+EN: Before, a general box held `Object`, and you had to guess what came out. With generics you write a label: `Box<String>`. `T` in the class is a gap that is filled later. The compiler reads the label and refuses the wrong thing.
+BN: আগে সাধারণ বাক্সে থাকত `Object`, কী বেরোবে আন্দাজ করতে হতো। জেনেরিকে লেবেল লেখেন: `Box<String>`। ক্লাসের ভেতরে `T` একটা ফাঁকা ঘর, পরে ভরা হয়। কম্পাইলার লেবেল পড়ে ভুল জিনিস ফিরিয়ে দেয়।
+TECH: `List<Order>` can hold only orders. The mistake "a customer in the order list" is found before the program ever runs. || `List<Order>` শুধু অর্ডার রাখে। "অর্ডারের তালিকায় গ্রাহক", এই ভুল প্রোগ্রাম চলার আগেই ধরা পড়ে।
+WARN: Only objects fit, no simple kinds: `Box<Integer>`, not `Box<int>`. || শুধু অবজেক্ট চলে, সরল ধরন নয়: `Box<Integer>`, `Box<int>` নয়।
+@ j tin 3b =<T> jar with a gap|ফাঁকা লেবেলের কৌটা; a rice 2a rice|চাল; b fish 4a fish|মাছ; w woman 1b Mother|মা; ~x no 5b wrong!|ভুল!
+> A jar whose label is still empty: Jar<T>. || কৌটা, লেবেল এখনো খালি: Jar<T>। || *j
+> She writes on it: <Rice>. || তিনি লিখলেন: <Rice>। || j=<Rice>
+> Rice goes in. || চাল ঢোকে। || *a
+> Fish? The compiler stops you, before anything spoils. || মাছ? কম্পাইলার থামায়, কিছু নষ্ট হওয়ার আগেই। || +x, *b
+? What does Jar<Rice> refuse? || Jar<Rice> কোনটা নেয় না?
+! b Yes. The label says rice. || ঠিক। লেবেলে লেখা চাল।
+x a Rice is right. || চাল তো ঠিক।
+CODE Jars.java
+TERM generics | জেনেরিক | Classes and methods with a gap for a type. | ধরনের জন্য ফাঁকা ঘরসহ ক্লাস ও মেথড।
+TERM type parameter T | ধরনের ফাঁকা ঘর | The gap in the class. | ক্লাসের ভেতরের ফাঁকা ঘর।
+TERM type argument | ভরা ধরন | What you write in: `<String>`. | আপনি যা লেখেন: `<String>`।
+TERM diamond <> | হীরা চিহ্ন | "The same type as on the left." | "বাঁ পাশের মতোই ধরন।"
+
+## 14.2 Two gaps, and only certain things · দুটো ঘর, আর শুধু কিছু জিনিস
+EN: A class can have two gaps: `Pair<K, V>`. And you can limit a gap: `<T extends Number>` accepts only numbers. In return you may use everything that numbers can do.
+BN: ক্লাসে দুটো ফাঁকা ঘর থাকতে পারে: `Pair<K, V>`। সীমাও দেওয়া যায়: `<T extends Number>` শুধু সংখ্যা নেয়। বদলে সংখ্যা যা পারে, তার সব ব্যবহার করা যায়।
+TECH: Maps have two gaps: `Map<String, Integer>` is a price list, name to price. || Map-এ দুটো ঘর: `Map<String, Integer>` মানে দামের তালিকা, নাম থেকে দাম।
+WARN: Without the limit, `x.doubleValue()` does not compile: a T could be anything. || সীমা না দিলে `x.doubleValue()` কম্পাইল হয় না: T যেকোনো কিছু হতে পারে।
+@ s sign 3a =Number only numbers|শুধু সংখ্যা; d door 3b Average<T extends Number>; a card 1b =7 Integer; b card 2b =2.5 Double; c card 4b =tea String; ~x no 4a stop|থামো; ~o tin 5b =4.75 average|গড়
+> A sign at the door: only numbers. || দরজায় লেখা: শুধু সংখ্যা। || *s
+> An Integer and a Double go in. Both are numbers. || Integer আর Double ঢোকে। দুটোই সংখ্যা। || *a, *b
+> A text must stay outside. || লেখা বাইরে থাকে। || +x, *c
+> So inside we can safely calculate. || তাই ভেতরে নিশ্চিন্তে হিসাব করা যায়। || +o
+? Who is not allowed in? || কার ঢোকা মানা?
+! c Yes. A String is no Number. || ঠিক। String কোনো Number নয়।
+x a An Integer is a Number. || Integer একটা Number।
+CODE Limits.java
+TERM bounded type | সীমা দেওয়া ধরন | `<T extends Number>`: only this kind and its children. | `<T extends Number>`: শুধু এই ধরন আর তার সন্তান।
+TERM K, V, E, T | প্রচলিত অক্ষর | Key, Value, Element, Type. | চাবি, মান, উপাদান, ধরন।
+
+## 14.3 "Some kind, I don't mind": the wildcard ? · "যেকোনো একটা হলেই হলো": ?
+EN: A `List<Integer>` is not a `List<Number>`, even if that sounds odd. If a method only wants to look, write `List<?>`: a list of something. `<? extends Number>` means numbers of any kind to read from, `<? super Integer>` means a list that can take in Integers.
+BN: `List<Integer>` কিন্তু `List<Number>` নয়, শুনতে অদ্ভুত হলেও। মেথড শুধু দেখতে চাইলে লিখুন `List<?>`: কিছু একটার তালিকা। `<? extends Number>` মানে পড়ার জন্য যেকোনো সংখ্যা, `<? super Integer>` মানে যে তালিকায় Integer রাখা যায়।
+TECH: Remember PECS: Producer extends, Consumer super. If it gives to you, extends; if it takes from you, super. || মনে রাখুন PECS: Producer extends, Consumer super। সে আপনাকে দিলে extends, আপনার থেকে নিলে super।
+WARN: You can't add anything to a `List<? extends Number>`: Java doesn't know which kind it is. || `List<? extends Number>`-এ কিছু যোগ করা যায় না: জাভা জানে না ঠিক কোন ধরন।
+@ m man 1b Inspector|পরিদর্শক; a basket 2b eggs|ডিম; b basket 3b mangoes|আম; c basket 4b potatoes|আলু; q sign 3a =<?> any basket|যেকোনো ঝুড়ি; ~n tin 5b =3 counted|গোনা হলো
+> The inspector only counts baskets. He doesn't care what is inside. || পরিদর্শক শুধু ঝুড়ি গোনে। ভেতরে কী, তাতে কিছু যায় আসে না। || *q
+> Eggs, mangoes, potatoes: each is fine for <?>. || ডিম, আম, আলু: <?>-এর জন্য সব চলে। || *a, *b, *c
+> But he may not put anything in. It might be the wrong basket! || কিন্তু তিনি কিছু রাখতে পারেন না। ভুল ঝুড়ি হতে পারে! || +n, m:"Only looking.|শুধু দেখছি।"
+? Which sign lets every basket pass? || কোন চিহ্নে সব ঝুড়ি চলে?
+! q Yes. The wildcard. || ঠিক। ওয়াইল্ডকার্ড।
+x n That is the count. || ওটা গোনা।
+CODE Wild.java
+TERM wildcard ? | ওয়াইল্ডকার্ড | An unknown type. | অজানা কোনো ধরন।
+TERM ? extends X | X বা তার সন্তান | You can read X from it. | এখান থেকে X পড়া যায়।
+TERM ? super X | X বা তার মা-বাবা | You can put X into it. | এখানে X রাখা যায়।
+
+## 14.4 Generic methods and interfaces · জেনেরিক মেথড ও ইন্টারফেস
+EN: A single method can have its own gap: `static <T> T first(T[] a)`. Java usually finds the type from what you give. Interfaces have gaps as well, such as `Comparable<T>`: "I can be compared with a T".
+BN: একটা মেথডেরও নিজের ফাঁকা ঘর থাকতে পারে: `static <T> T first(T[] a)`। আপনি যা দেন তা দেখে জাভা ধরন বুঝে নেয়। ইন্টারফেসেও থাকে, যেমন `Comparable<T>`: "আমাকে T-এর সঙ্গে তুলনা করা যায়"।
+TECH: `Collections.max(list)` is one generic method for numbers, texts and dates alike. || `Collections.max(list)` একটাই জেনেরিক মেথড, সংখ্যা, লেখা, তারিখ, সবার জন্য।
+WARN: The `<T>` stands before the return type. Forget it and Java looks for a class called T. || `<T>` বসে ফেরতের ধরনের আগে। ভুলে গেলে জাভা T নামের ক্লাস খোঁজে।
+@ j guard 1b Judge: biggest()|বিচারক: biggest(); a child 2b 7 years|৭ বছর; b child 3b 9 years|৯ বছর; c mango 4b 200 g|২০০ গ্রাম; d mango 5b 350 g|৩৫০ গ্রাম; r form 3a rule: comparable|নিয়ম: তুলনা করা যায়
+> One judge for all contests. One rule: the things must be comparable. || সব প্রতিযোগিতার এক বিচারক। এক নিয়ম: জিনিস তুলনা করা যেতে হবে। || *r
+> Children by age: 9 wins. || বাচ্চা বয়সে: ৯ জেতে। || *a, *b
+> Mangoes by weight: 350 wins. The judge is the same. || আম ওজনে: ৩৫০ জেতে। বিচারক একই। || *c, *d
+> But never a child against a mango: T is one kind for all. || কিন্তু বাচ্চা বনাম আম নয়: T সবার জন্য এক ধরন। || j:"Same kind, please!|একই ধরন চাই!"
+? What must all things fulfil for the judge? || বিচারকের জন্য সবার কী থাকতে হবে?
+! r Yes. Comparable. || ঠিক। Comparable।
+x c It is only one of the things. || ওটা একটা জিনিস মাত্র।
+CODE Biggest.java
+TERM generic method | জেনেরিক মেথড | A method with its own type gap. | নিজের ধরনের ঘরসহ মেথড।
+TERM Comparable<T> | তুলনাযোগ্য | "I know which of us comes first." | "আমাদের মধ্যে কে আগে, আমি জানি।"
+
+## 14.5 Children of generic classes, and old code · জেনেরিক ক্লাসের সন্তান, আর পুরোনো কোড
+EN: A generic class can have children, and the child passes the type on: `class Safe<T> extends Jar<T>`. Old code from before 2004 has no labels: a raw type. It still works, but the compiler can no longer protect you and warns.
+BN: জেনেরিক ক্লাসের সন্তান হতে পারে, আর সন্তান ধরনটা এগিয়ে দেয়: `class Safe<T> extends Jar<T>`। ২০০৪-এর আগের কোডে লেবেল নেই: raw type। চলে এখনো, তবে কম্পাইলার আর রক্ষা করতে পারে না, সতর্ক করে।
+TECH: With `var` long types get short: `var m = new HashMap<String, List<Integer>>();`. || `var` দিয়ে লম্বা ধরন ছোট হয়: `var m = new HashMap<String, List<Integer>>();`।
+WARN: `List l = new ArrayList();` in new code. Always write the label. || নতুন কোডে `List l = new ArrayList();`। সবসময় লেবেল লিখুন।
+@ a tin 2b =<T> Jar<T>; b tin 4b =<T> Safe<T>: with a lock|Safe<T>: তালাসহ; l lock 4a new|নতুন; ~r tin 5b =??? raw: no label|raw: লেবেল নেই; w woman 1b You|আপনি
+> The jar has a child: a jar with a lock. The label is passed on. || কৌটার সন্তান: তালা দেওয়া কৌটা। লেবেলও পায়। || a->b, *l
+> Safe<Gold>: then its parent is Jar<Gold> as well. || Safe<Gold>: তাহলে মা-বাবাও Jar<Gold>। || a=<Gold>, b=<Gold>
+> An old jar without a label. Anything may be inside. || লেবেল ছাড়া পুরোনো কৌটা। ভেতরে যা খুশি থাকতে পারে। || +r, w:"Careful!|সাবধান!"
+? Which one can't the compiler protect? || কোনটা কম্পাইলার রক্ষা করতে পারে না?
+! r Yes. The raw type. || ঠিক। raw type।
+x b Its label is clear. || এর লেবেল পরিষ্কার।
+CODE Safes.java
+TERM raw type | লেবেল ছাড়া ধরন | A generic class used without its type. | ধরন ছাড়া ব্যবহার করা জেনেরিক ক্লাস।
+TERM unchecked warning | অনিশ্চিত সতর্কতা | "I can't guarantee the types here." | "এখানে ধরনের নিশ্চয়তা দিতে পারছি না।"
+
+## 14.6 The label is taken off: erasure · লেবেল খুলে নেওয়া: ইরেজার
+EN: The labels are only for the compiler. After checking, it takes them off: in the finished bytecode `Jar<String>` and `Jar<Integer>` are the same class `Jar`. That explains some limits: no `new T()`, no `new T[10]`, no static field of type T.
+BN: লেবেল শুধু কম্পাইলারের জন্য। পরীক্ষার পরে সে খুলে নেয়: তৈরি বাইটকোডে `Jar<String>` আর `Jar<Integer>` একই ক্লাস `Jar`। তাই কিছু সীমা: `new T()` নেই, `new T[10]` নেই, T ধরনের static ফিল্ড নেই।
+TECH: It was done so that programs from 1998 still run together with new ones. Java keeps old promises. || এটা করা হয়েছে যাতে ১৯৯৮ সালের প্রোগ্রামও নতুনের সঙ্গে চলে। জাভা পুরোনো কথা রাখে।
+WARN: `show(List<String>)` and `show(List<Integer>)` can't stand side by side: after erasure they are equal. || `show(List<String>)` আর `show(List<Integer>)` পাশাপাশি থাকতে পারে না: ইরেজারের পরে দুটো এক।
+@ c guard 3b Compiler|কম্পাইলার; a tin 1a =<Rice> jar 1|কৌটা ১; b tin 2a =<Oil> jar 2|কৌটা ২; ~x tin 4a =Jar bytecode|বাইটকোড; ~y tin 5a =Jar bytecode|বাইটকোড; l bin 5b labels|লেবেল
+> The compiler reads the labels and checks everything. || কম্পাইলার লেবেল পড়ে সব পরীক্ষা করে। || *a, *b
+> All right. He takes the labels off. || সব ঠিক। লেবেল খুলে নেয়। || *l, +x, +y
+> While running, both are simply Jar. || চলার সময় দুটোই শুধু Jar। || *x, *y
+? Who needs the labels? || লেবেল কার দরকার?
+! c Yes. Only the compiler. || ঠিক। শুধু কম্পাইলারের।
+x x The bytecode has none. || বাইটকোডে লেবেল নেই।
+CODE Erased.java
+TERM erasure | ইরেজার | The compiler removes the type labels. | কম্পাইলার ধরনের লেবেল মুছে ফেলে।
+TERM bridge method | সেতু মেথড | A hidden method the compiler adds, so that overriding still works. | ওভাররাইড ঠিক রাখতে কম্পাইলারের যোগ করা লুকানো মেথড।

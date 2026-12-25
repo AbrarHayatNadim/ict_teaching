@@ -1,0 +1,88 @@
+# 23 | Networking: computers talking | নেটওয়ার্ক: কম্পিউটারের কথা বলা
+Addresses, doors, letters and web pages, from a program of your own. || ঠিকানা, দরজা, চিঠি আর ওয়েব পাতা, আপনার নিজের প্রোগ্রাম থেকে।
+
+## 23.1 House number and door number: IP and port · বাড়ির নম্বর আর দরজার নম্বর: IP ও পোর্ট
+EN: Every computer in the net has an address, the IP. On each computer there are many doors, the ports: 80 and 443 for web pages, 25 for mail. `InetAddress` finds the number that belongs to a name.
+BN: নেটের প্রতিটা কম্পিউটারের একটা ঠিকানা আছে, IP। প্রতিটায় অনেক দরজা, পোর্ট: ওয়েব পাতার ৮০ আর ৪৪৩, মেইলের ২৫। `InetAddress` নাম থেকে নম্বর খুঁজে দেয়।
+TECH: `localhost`, or 127.0.0.1, is always the computer itself. Developers test their servers there. || `localhost`, বা 127.0.0.1, সবসময় কম্পিউটার নিজে। ডেভেলপাররা সেখানে সার্ভার পরীক্ষা করেন।
+WARN: There are IPv4 addresses (4 numbers) and longer IPv6 ones. Your program should cope with both. || IPv4 ঠিকানা (৪টা সংখ্যা) আছে, লম্বা IPv6-ও আছে। প্রোগ্রাম দুটোই সামলাবে।
+@ w woman 1b You|আপনি; n card 2a =bank.com name|নাম; b book 2b phone book (DNS)|ফোন বই (DNS); h house 4b server|সার্ভার; ~i card 3a =10.0.0.5 IP; d door 5b port 443|পোর্ট ৪৪৩
+> You know only the name. || আপনি শুধু নাম জানেন। || *n
+> The phone book of the net gives the number. || নেটের ফোন বই নম্বর দেয়। || *b, +i
+> Now the house is found. Which door? 443 for safe web pages. || বাড়ি পাওয়া গেল। কোন দরজা? নিরাপদ ওয়েবের জন্য ৪৪৩। || *h, *d
+? What does InetAddress find? || InetAddress কী খুঁজে দেয়?
+! i Yes. The IP for a name. || ঠিক। নামের IP।
+x d The door number you have to know. || দরজার নম্বর আপনার জানতে হয়।
+CODE Address.java
+TERM IP address | আইপি ঠিকানা | The number of a computer in the net. | নেটে কম্পিউটারের নম্বর।
+TERM port | পোর্ট | A numbered door of a computer. | কম্পিউটারের নম্বর দেওয়া দরজা।
+TERM DNS | ডিএনএস | The phone book: from names to numbers. | ফোন বই: নাম থেকে নম্বর।
+
+## 23.2 A phone call: Socket and ServerSocket · ফোন কল: Socket ও ServerSocket
+EN: The server opens a door with `ServerSocket` and waits in `accept()`. The client calls with `Socket`. Then both have a pipe in each direction and can talk, like on the phone. This is TCP: nothing gets lost, and the order stays right.
+BN: সার্ভার `ServerSocket` দিয়ে দরজা খুলে `accept()`-এ অপেক্ষা করে। ক্লায়েন্ট `Socket` দিয়ে ফোন করে। তারপর দুজনেরই দুই দিকে নল, কথা বলা যায় ফোনের মতো। এটা TCP: কিছু হারায় না, ক্রমও ঠিক থাকে।
+TECH: Web, mail and databases all speak over TCP sockets. Libraries only hide it from you. || ওয়েব, মেইল, ডেটাবেস সবাই TCP সকেটে কথা বলে। লাইব্রেরি শুধু সেটা আড়াল করে।
+WARN: A server that serves everybody in one thread lets the second caller wait. Give each one a thread. || এক থ্রেডে সবাইকে সেবা দিলে দ্বিতীয়জন অপেক্ষায় থাকে। প্রতিজনকে একটা থ্রেড দিন।
+@ s man 5b Server|সার্ভার; c woman 1b Client|ক্লায়েন্ট; d phone 4b ServerSocket; p phone 2b Socket; ~a pipe 3a connection|সংযোগ
+> The server sits at the phone: accept(). || সার্ভার ফোনের পাশে বসে: accept()। || *d
+> The client calls. A connection! || ক্লায়েন্ট ফোন করে। সংযোগ! || *p, +a
+> "Good morning." || "সুপ্রভাত।" || c:"Is there milk?|দুধ আছে?"
+> And the answer comes on the same line. || উত্তর আসে একই লাইনে। || s:"Yes, two liters.|হ্যাঁ, দুই লিটার।"
+? Who was waiting in accept()? || accept()-এ কে অপেক্ষা করছিল?
+! s Yes. The server. || ঠিক। সার্ভার।
+x c She made the call. || ফোন তো সে করল।
+CODE* PhoneCall.java
+TERM socket | সকেট | One end of a connection. | সংযোগের এক প্রান্ত।
+TERM ServerSocket, accept() | দরজা খোলা, অপেক্ষা | Opens a port and waits for a caller. | পোর্ট খুলে কলের অপেক্ষা করে।
+TERM TCP | টিসিপি | A safe line: nothing lost, order kept. | নিরাপদ লাইন: কিছু হারায় না, ক্রম থাকে।
+
+## 23.3 Web addresses: URL, URI, cookies · ওয়েব ঠিকানা: URL, URI, কুকি
+EN: A URL has parts: protocol, computer, port, path and question. Java can take it apart. `HttpURLConnection` fetches the page and tells the answer number: 200 fine, 404 not found. Cookies are small notes that a server asks you to bring along next time.
+BN: URL-এর কয়েক অংশ: প্রোটোকল, কম্পিউটার, পোর্ট, পাথ, প্রশ্ন। জাভা ভাঙতে পারে। `HttpURLConnection` পাতা আনে, আর উত্তরের নম্বর বলে: ২০০ ঠিক, ৪০৪ পাওয়া যায়নি। কুকি হলো ছোট নোট, সার্ভার চায় পরেরবার সঙ্গে আনুন।
+TECH: That you stay logged in while clicking from page to page is the work of a cookie. || পাতা থেকে পাতায় গেলেও লগইন থাকে, এটা কুকির কাজ।
+WARN: Spaces and Bangla letters in a URL must be encoded: `URLEncoder.encode(text, UTF_8)`. || URL-এ ফাঁকা আর বাংলা অক্ষর এনকোড করতে হয়: `URLEncoder.encode(text, UTF_8)`।
+@ w woman 1b You|আপনি; a card 2a =https protocol|প্রোটোকল; b card 3a =shop.bd host|কম্পিউটার; c card 4a =/tea path|পাথ; d card 5a =?n=2 query|প্রশ্ন; s router 4b server|সার্ভার; ~k plate 2b cookie|কুকি
+> https : how we talk. shop.bd : with whom. || https : কীভাবে কথা। shop.bd : কার সঙ্গে। || *a, *b
+> /tea : what we want. ?n=2 : more exactly. || /tea : কী চাই। ?n=2 : আরও ঠিক করে। || *c, *d
+> The server answers and gives a cookie along. || সার্ভার উত্তর দেয়, সঙ্গে একটা কুকি। || *s, +k
+> Next time you show it, and he knows you. || পরেরবার সেটা দেখালে সে আপনাকে চেনে। || *k, w:"Here is my cookie.|এই যে আমার কুকি।"
+? Which part names the computer? || কোন অংশ কম্পিউটারের নাম?
+! b Yes. The host. || ঠিক। হোস্ট।
+x c That is the path on it. || ওটা তার ভেতরের পথ।
+CODE* WebAddress.java
+TERM URL, URI | ওয়েব ঠিকানা | The full address of something in the net. | নেটের কোনো কিছুর পুরো ঠিকানা।
+TERM HTTP status code | উত্তরের নম্বর | 200 fine, 404 not found, 500 server trouble. | ২০০ ঠিক, ৪০৪ নেই, ৫০০ সার্ভারে সমস্যা।
+TERM cookie | কুকি | A small note the browser brings along next time. | ছোট নোট, ব্রাউজার পরেরবার সঙ্গে আনে।
+
+## 23.4 Postcards: datagrams · পোস্টকার্ড: ডেটাগ্রাম
+EN: UDP is like sending postcards: quick, without a call first. But one may get lost, or the second arrives before the first. You pack bytes into a `DatagramPacket` and throw it in with a `DatagramSocket`.
+BN: UDP হলো পোস্টকার্ড পাঠানোর মতো: দ্রুত, আগে ফোন লাগে না। তবে একটা হারাতে পারে, বা দ্বিতীয়টা আগে পৌঁছাতে পারে। বাইট ভরেন `DatagramPacket`-এ, পাঠান `DatagramSocket` দিয়ে।
+TECH: Video calls and online games use UDP: a lost picture doesn't matter, a late one does. || ভিডিও কল আর অনলাইন গেমে UDP: একটা ছবি হারালে ক্ষতি নেই, দেরি হলে আছে।
+WARN: Don't send bank orders by postcard. If each piece counts, take TCP. || ব্যাংকের আদেশ পোস্টকার্ডে নয়। প্রতিটা টুকরো জরুরি হলে TCP নিন।
+@ a woman 1b Sender|প্রেরক; b man 5b Receiver|প্রাপক; p mail 2a postcard 1|পোস্টকার্ড ১; q mail 2b postcard 2|পোস্টকার্ড ২; ~x cloud 3b lost|হারাল
+> Two postcards are thrown in. No call, no waiting. || দুটো পোস্টকার্ড ফেলা হলো। ফোন নয়, অপেক্ষা নয়। || *p, *q
+> One arrives. || একটা পৌঁছাল। || p>4b
+> The other one is lost. Nobody reports it. || অন্যটা হারাল। কেউ জানায়ও না। || -q, +x
+? How many did the receiver get? Tap it. || প্রাপক কী পেল? ছুঁয়ে দেখান।
+! p Yes. Only one. || ঠিক। শুধু একটা।
+x x This one never arrived. || এটা পৌঁছায়ইনি।
+CODE* Postcards.java
+TERM UDP, datagram | ইউডিপি, ডেটাগ্রাম | A postcard in the net: quick, without a guarantee. | নেটের পোস্টকার্ড: দ্রুত, নিশ্চয়তা নেই।
+TERM timeout | সময়সীমা | How long to wait before giving up. | হাল ছাড়ার আগে কতক্ষণ অপেক্ষা।
+
+## 23.5 The modern way: HttpClient · আধুনিক উপায়: HttpClient
+EN: Since Java 11 there is `java.net.http`. Three things: a client (your browser without a window), a request (what you want), a response (what came). It can also ask in the background with `sendAsync`.
+BN: জাভা ১১ থেকে আছে `java.net.http`। তিনটা জিনিস: client (জানালা ছাড়া ব্রাউজার), request (কী চান), response (কী এলো)। `sendAsync` দিয়ে পেছনে বসেও চাওয়া যায়।
+TECH: This is how Java programs talk to other services: weather, maps, bKash, or an AI model. || জাভা প্রোগ্রাম এভাবেই অন্য সেবার সঙ্গে কথা বলে: আবহাওয়া, ম্যাপ, বিকাশ, বা এআই মডেল।
+WARN: A 404 is no exception. Look at `statusCode()` yourself. || ৪০৪ কোনো এক্সেপশন নয়। নিজে `statusCode()` দেখুন।
+@ w woman 1b You|আপনি; c robot 2b HttpClient; q mail 3a HttpRequest; s router 5b server|সার্ভার; ~r parcel 4b HttpResponse; ~n sign 4a =200 statusCode
+> You write a request: address and wishes. || আপনি লেখেন request: ঠিকানা আর চাওয়া। || *q
+> The client carries it to the server. || client সেটা সার্ভারে নিয়ে যায়। || *c, c->s
+> Back comes a response: a number and a content. || ফেরে response: একটা নম্বর আর ভেতরের জিনিস। || c-/s, +r, +n
+? Where is the content that you wanted? || আপনি যা চেয়েছিলেন, সেটা কোথায়?
+! r Yes. In the response's body. || ঠিক। response-এর body-তে।
+x q That was your wish. || ওটা ছিল আপনার চাওয়া।
+CODE* Client.java
+TERM HttpClient | এইচটিটিপি ক্লায়েন্ট | Sends requests to web servers. | ওয়েব সার্ভারে অনুরোধ পাঠায়।
+TERM request, response | অনুরোধ, উত্তর | What you want, and what comes back. | কী চান, আর কী ফেরে।
+TERM GET, POST | পাওয়া, পাঠানো | "Give me" and "take this". | "আমাকে দাও" আর "এটা নাও"।

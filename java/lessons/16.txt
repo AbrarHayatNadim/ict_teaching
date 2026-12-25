@@ -1,0 +1,73 @@
+# 16 | Modules: big blocks with a fence | মডিউল: বেড়া দেওয়া বড় ব্লক
+Since Java 9 large programs can be built from blocks that say what they need and what they show. || জাভা ৯ থেকে বড় প্রোগ্রাম এমন ব্লক দিয়ে গড়া যায়, যারা বলে কী লাগে আর কী দেখায়।
+
+## 16.1 What I need and what I show · আমার কী লাগে, আমি কী দেখাই
+EN: A module is a group of packages with a paper at the door: `module-info.java`. `requires` says which other modules it needs, `exports` which of its packages others may see. Everything else stays private, even if it is `public`.
+BN: মডিউল হলো কয়েকটা প্যাকেজের দল, দরজায় একটা কাগজ: `module-info.java`। `requires` বলে আর কোন মডিউল লাগে, `exports` বলে কোন প্যাকেজ অন্যরা দেখতে পারে। বাকি সব নিজের, `public` হলেও।
+TECH: Java itself was cut into about 70 modules. All of them need `java.base`; you get that one without asking. || জাভা নিজেই প্রায় ৭০টা মডিউলে ভাগ করা। সবার লাগে `java.base`; সেটা না চাইতেই পাওয়া যায়।
+WARN: The file must be called exactly `module-info.java` and lie at the top of the module's folder. || ফাইলের নাম হুবহু `module-info.java`, আর থাকবে মডিউলের ফোল্ডারের একদম ওপরে।
+@ a house 2b module greeter; b house #2b6ca3 4b module app; s form 2a exports greet.words; r form 4a requires greeter; ~x lock 1b greet.secret: hidden|greet.secret: লুকানো
+> Two houses, each with a paper at the door. || দুটো বাড়ি, প্রতিটার দরজায় কাগজ। || *s, *r
+> greeter shows its shop: exports. || greeter দোকানঘর দেখায়: exports। || *s
+> app says whom it needs: requires. || app বলে কাকে লাগে: requires। || b->a, *r
+> The back room of greeter stays closed. || greeter-এর পেছনের ঘর বন্ধই থাকে। || +x
+? Which paper opens a package for others? || কোন কাগজ অন্যদের জন্য প্যাকেজ খোলে?
+! s Yes. exports. || ঠিক। exports।
+x r That one says what is needed. || ওটা বলে কী লাগে।
+RUN modules
+TERM module | মডিউল | A group of packages with a name and rules. | নাম ও নিয়মসহ প্যাকেজের দল।
+TERM module-info.java | মডিউলের কাগজ | Says what the module needs and shows. | বলে মডিউলের কী লাগে, কী দেখায়।
+TERM requires, exports | লাগে, দেখায় | Needs another module, opens a package. | আরেক মডিউল লাগে, প্যাকেজ খোলে।
+TERM module path | মডিউল পাথ | Where Java looks for modules. | জাভা যেখানে মডিউল খোঁজে।
+
+## 16.2 Only for friends, and passing on · শুধু বন্ধুর জন্য, আর এগিয়ে দেওয়া
+EN: `exports p to friend;` opens a package for one module only. `requires transitive x;` means: whoever needs me gets x as well. And old code without any module lives in the "unnamed module": it may see everything, so old programs still run.
+BN: `exports p to friend;` শুধু একটা মডিউলের জন্য প্যাকেজ খোলে। `requires transitive x;` মানে: আমাকে যার লাগে, সে x-ও পায়। আর মডিউল ছাড়া পুরোনো কোড থাকে "নামহীন মডিউলে": সে সব দেখতে পারে, তাই পুরোনো প্রোগ্রাম চলে।
+TECH: `java.sql` requires transitive `java.logging`. If you use the database module, logging comes along. || `java.sql`-এ আছে requires transitive `java.logging`। ডেটাবেসের মডিউল নিলে লগিং সঙ্গে আসে।
+WARN: Without `transitive` the third module gets an error, although the second one can see the first. || `transitive` না দিলে তৃতীয় মডিউলে ভুল আসে, যদিও দ্বিতীয়টা প্রথমটাকে দেখে।
+@ a house 1b base; b house #2f7d5b 3b tools; c house #2b6ca3 5b app; ~t form 3a requires transitive base; ~k key 1a exports secret to tools
+> app needs tools, tools needs base. || app-এর লাগে tools, tools-এর লাগে base। || c->b, b->a
+> transitive: so app gets base as well, without asking. || transitive: তাই app না চাইতেই base-ও পায়। || +t, *c, *a
+> base has a special door only for its friend tools. || base-এর একটা বিশেষ দরজা, শুধু বন্ধু tools-এর। || +k, *b
+? Who may use the special door? || বিশেষ দরজা কে ব্যবহার করতে পারে?
+! b Yes. Only tools. || ঠিক। শুধু tools।
+x c The app is not on the paper. || app-এর নাম কাগজে নেই।
+RUN transitive
+TERM qualified export | নির্দিষ্ট কারও জন্য | `exports ... to ...`: only for named modules. | `exports ... to ...`: শুধু নাম বলা মডিউলের জন্য।
+TERM requires transitive | এগিয়ে দেওয়া | Who needs me gets this one, too. | আমাকে যার লাগে, সে এটাও পায়।
+TERM unnamed module | নামহীন মডিউল | The home of all code without module-info. | module-info ছাড়া সব কোডের ঘর।
+
+## 16.3 "Who can do this job?": services · "কাজটা কে পারে?": সার্ভিস
+EN: A program can ask at the counter: "Is there anybody who can translate?" Modules announce themselves with `provides ... with ...`, the program asks with `uses` and finds them by `ServiceLoader`. New helpers can be added later, without touching the program.
+BN: প্রোগ্রাম কাউন্টারে জিজ্ঞেস করতে পারে: "অনুবাদ পারে এমন কেউ আছে?" মডিউল নিজেকে জানায় `provides ... with ...` দিয়ে, প্রোগ্রাম চায় `uses` দিয়ে, আর খোঁজে `ServiceLoader`। পরে নতুন সাহায্যকারী যোগ হয়, প্রোগ্রাম না ছুঁয়েই।
+TECH: Database drivers work like this. Put the PostgreSQL file into the path, and Java finds it by itself. || ডেটাবেসের ড্রাইভার এভাবেই চলে। PostgreSQL-এর ফাইল পাথে রাখলে জাভা নিজেই খুঁজে পায়।
+WARN: Forgetting `uses` in the asking module. Then `ServiceLoader` throws an error. || যে চায় তার মডিউলে `uses` ভুলে যাওয়া। তখন `ServiceLoader` ভুল দেয়।
+@ a woman 1b app: uses; d desk 3b ServiceLoader; b man 4b Bangla: provides|বাংলা: provides; c man #2f7d5b 5b French: provides|ফরাসি: provides; q sign 2a =greet? question|প্রশ্ন
+> "Who can greet?" asks the app. || app জিজ্ঞেস করে: "শুভেচ্ছা জানাতে কে পারে?" || *q, *a
+> At the counter two have put their names on the list. || কাউন্টারের তালিকায় দুজনের নাম। || *b, *c
+> Both are called. The app didn't know them before. || দুজনকেই ডাকা হলো। app আগে চিনত না। || b:"Shuprobhat!|সুপ্রভাত!"
+? Who brings the app and the helpers together? || app আর সাহায্যকারীদের কে মেলায়?
+! d Yes. ServiceLoader. || ঠিক। ServiceLoader।
+x c He is one of the helpers. || সে একজন সাহায্যকারী।
+RUN services
+TERM service | সার্ভিস | A job described by an interface. | ইন্টারফেসে বর্ণনা করা কাজ।
+TERM provides ... with | জোগান দেওয়া | "This class of mine can do it." | "আমার এই ক্লাস পারে।"
+TERM uses, ServiceLoader | চাওয়া ও খোঁজা | Asks for a service and finds all who offer it. | সার্ভিস চায়, আর যারা পারে তাদের খুঁজে আনে।
+
+## 16.4 Packing a program: jar, jlink, open modules · প্রোগ্রাম প্যাক করা: jar, jlink, open
+EN: A JAR is a suitcase for class files. `jlink` goes further: it packs your modules together with just the parts of Java they need. Then the program runs on a computer without Java. An `open` module lets frameworks look inside with reflection.
+BN: JAR হলো ক্লাস ফাইলের স্যুটকেস। `jlink` আরও এগোয়: আপনার মডিউলের সঙ্গে জাভার শুধু দরকারি অংশ প্যাক করে। তখন জাভা নেই এমন কম্পিউটারেও চলে। `open` মডিউল ফ্রেমওয়ার্ককে রিফ্লেকশন দিয়ে ভেতরে দেখতে দেয়।
+TECH: In Docker images jlink saves a lot: a full JDK has some 300 MB, a small runtime about 40 to 50. || Docker-এ jlink অনেক বাঁচায়: পুরো JDK প্রায় ৩০০ এমবি, ছোট রানটাইম ৪০-৫০।
+WARN: A jlink image is made for one operating system only. || jlink-এর প্যাকেট শুধু এক অপারেটিং সিস্টেমের জন্য।
+@ w woman 1b Traveller|যাত্রী; a parcel 2b app.jar; j house 4b all of Java|পুরো জাভা; ~s bag 3b jlink image|jlink প্যাকেট; c sign 3a =jlink packs|প্যাক করে
+> She has her program in a suitcase: a JAR. At the goal there must be a Java. || তার প্রোগ্রাম স্যুটকেসে: JAR। গন্তব্যে জাভা থাকতে হবে। || *a
+> Carry the whole house along? Too heavy. || পুরো বাড়ি সঙ্গে নেবেন? খুব ভারী। || *j
+> jlink packs the program and only the needed parts. || jlink প্রোগ্রাম আর শুধু দরকারি অংশ প্যাক করে। || +s, *c
+? What runs on a computer without Java? || জাভা নেই এমন কম্পিউটারে কোনটা চলে?
+! s Yes. The jlink image brings its own. || ঠিক। jlink-এর প্যাকেট নিজেরটা আনে।
+x a A JAR needs Java there. || JAR-এর সেখানে জাভা লাগে।
+RUN packing
+TERM JAR | জার ফাইল | One file with all classes of a program. | প্রোগ্রামের সব ক্লাস এক ফাইলে।
+TERM jlink | জেলিংক | Builds a small Java with only what you need. | শুধু যা লাগে তা নিয়ে ছোট জাভা বানায়।
+TERM open module, opens | খোলা মডিউল | Allows reflection to look inside while running. | চলার সময় রিফ্লেকশনকে ভেতরে দেখতে দেয়।
+TERM automatic module | নিজে হওয়া মডিউল | An old JAR put on the module path. | মডিউল পাথে রাখা পুরোনো JAR।

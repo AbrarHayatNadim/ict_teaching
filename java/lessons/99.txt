@@ -1,0 +1,70 @@
+# A | Handbook comments, JShell, and what came later | হাতবইয়ের মন্তব্য, JShell, আর পরে কী এলো
+Three small tools from the book's appendices, and a look at Java after version 11. || বইয়ের পরিশিষ্টের তিনটা ছোট টুল, আর জাভা ১১-র পরে কী এসেছে।
+
+## A Comments that become a handbook: javadoc · যে মন্তব্য হাতবই হয়: javadoc
+EN: A comment that begins with `/**` is for the handbook. The tool `javadoc` collects these comments and makes web pages out of them. Tags such as `@param`, `@return`, `@throws` and `@since` give it order.
+BN: `/**` দিয়ে শুরু মন্তব্য হাতবইয়ের জন্য। `javadoc` টুল এগুলো জড়ো করে ওয়েব পাতা বানায়। `@param`, `@return`, `@throws`, `@since`-এর মতো ট্যাগ সাজিয়ে দেয়।
+TECH: The whole official Java documentation is made like this. The gray box that your editor shows is javadoc, too. || জাভার পুরো সরকারি ডকুমেন্টেশন এভাবে বানানো। এডিটরে যে ধূসর বাক্স দেখেন, সেটাও javadoc।
+WARN: Don't write what everybody can see ("returns the price"). Write what one can't see: unit, limits, null. || যা দেখাই যায় তা লিখবেন না ("দাম দেয়")। যা দেখা যায় না লিখুন: একক, সীমা, null।
+@ c paper 2b your code with /** */|/** */ সহ কোড; j mill 3b javadoc; ~b open 4b handbook: HTML|হাতবই: HTML; r woman 5b Colleague|সহকর্মী; w man 1b You|আপনি
+> You explain beside the method what it does. || মেথডের পাশে বুঝিয়ে লেখেন সে কী করে। || *c
+> javadoc collects everything. || javadoc সব জড়ো করে। || *j, c->j
+> Out come web pages for the others. || বেরোয় অন্যদের জন্য ওয়েব পাতা। || +b, r:"Now I understand.|এবার বুঝলাম।"
+? Who makes the handbook? || হাতবই বানায় কে?
+! j Yes. The tool javadoc. || ঠিক। javadoc টুল।
+x r She reads it. || তিনি পড়েন।
+RUN handbook
+TERM documentation comment | হাতবইয়ের মন্তব্য | `/** ... */` above a class or method. | ক্লাস বা মেথডের ওপরে `/** ... */`।
+TERM @param, @return, @throws | ট্যাগ | What goes in, what comes out, what may go wrong. | কী ঢোকে, কী বেরোয়, কী ভুল হতে পারে।
+TERM {@code}, {@link} | লেখার ভেতরের ট্যাগ | Show as code; make a link. | কোড হিসেবে দেখাও; লিংক বানাও।
+
+## B Chatting with Java: JShell · জাভার সঙ্গে আলাপ: JShell
+EN: `jshell` answers each line at once. No class, no main, no file. Ideal for trying things out. Without a name for the result it takes `$1`, `$2`. Commands begin with a slash: `/list`, `/vars`, `/exit`.
+BN: `jshell` প্রতিটা লাইনের উত্তর সঙ্গে সঙ্গে দেয়। ক্লাস নেই, main নেই, ফাইল নেই। চেখে দেখার জন্য আদর্শ। ফলের নাম না দিলে নেয় `$1`, `$2`। কমান্ড শুরু স্ল্যাশ দিয়ে: `/list`, `/vars`, `/exit`।
+TECH: "How did `substring` count again?" Ask jshell. It is quicker than looking it up. || "`substring` যেন কীভাবে গোনে?" jshell-কে জিজ্ঞেস করুন। খোঁজার চেয়ে দ্রুত।
+WARN: When you leave, everything is gone. `/save work.jsh` keeps it. || বেরোলে সব শেষ। `/save work.jsh` রেখে দেয়।
+@ w woman 1b You|আপনি; j robot 4b jshell; ~a card 4a =180 $1; ~b card 5a =200 $2
+> "3 * 60?" No program, just the question. || "3 * 60?" প্রোগ্রাম নয়, শুধু প্রশ্ন। || w:"3 * 60"
+> "180", at once. It calls the answer $1. || "180", সঙ্গে সঙ্গে। উত্তরের নাম দেয় $1। || +a, *j
+> "$1 + 20?" You can go on with it. || "$1 + 20?" এটা নিয়ে এগোনো যায়। || w:"$1 + 20", +b
+? What name did the first answer get? || প্রথম উত্তরের নাম কী হলো?
+! a Yes. $1. || ঠিক। $1।
+x b That is the second. || ওটা দ্বিতীয়।
+RUN jshell
+TERM JShell, REPL | জেশেল | Read a line, work it out, show it, again. | এক লাইন পড়ো, হিসাব করো, দেখাও, আবার।
+TERM snippet | টুকরো | One line or piece you type in. | আপনার লেখা এক লাইন বা টুকরো।
+
+## C One file, one step · এক ফাইল, এক ধাপ
+EN: Since Java 11, `java Hello.java` compiles in memory and runs at once. No `.class` file is left. On Linux and Mac a file can even become a command, with `#!` in the first line.
+BN: জাভা ১১ থেকে `java Hello.java` মেমরিতে কম্পাইল করে সঙ্গে সঙ্গে চালায়। কোনো `.class` ফাইল থাকে না। লিনাক্স আর ম্যাকে প্রথম লাইনে `#!` দিলে ফাইলটাই কমান্ড হয়ে যায়।
+TECH: Handy for small scripts and for teaching: one step less for beginners. || ছোট স্ক্রিপ্ট আর শেখানোর জন্য দারুণ: নতুনদের এক ধাপ কম।
+WARN: Large programs with many files still need a proper build, with Maven or Gradle. || অনেক ফাইলের বড় প্রোগ্রামে এখনো ঠিকঠাক বিল্ড লাগে, Maven বা Gradle।
+@ a paper 1b Hello.java; b mill 3a javac; c tiffin 4a Hello.class; d tv 5b result|ফল; s truck 3b java Hello.java: direct|java Hello.java: সরাসরি
+> The long way: first compile, then run. || লম্বা পথ: আগে কম্পাইল, পরে চালানো। || *b, *c
+> The short way: one command. || ছোট পথ: এক কমান্ড। || *s, a->s, s->d
+> The same result, and no extra file lies about. || একই ফল, বাড়তি ফাইলও পড়ে থাকে না। || *d
+? Which way needs only one step? || কোন পথে এক ধাপ?
+! s Yes. java Hello.java. || ঠিক। java Hello.java।
+x b That is the first of two steps. || ওটা দুই ধাপের প্রথমটা।
+RUN onestep
+TERM source-file mode | এক ধাপে চালানো | `java File.java`: compile and run together. | `java File.java`: একসঙ্গে কম্পাইল ও চালানো।
+TERM shebang #! | শিব্যাং | The first line that turns a file into a command. | যে প্রথম লাইন ফাইলকে কমান্ড বানায়।
+
+## D After the book: Java 12 to 21 · বইয়ের পরে: জাভা ১২ থেকে ২১
+EN: The book ends with Java 11. What came later makes programs shorter: `switch` that gives an answer (14), text blocks with `"""` (15), `record` for simple data (16), `instanceof` that casts by itself (16), `sealed` families (17) and virtual threads (21).
+BN: বই শেষ জাভা ১১-তে। পরে যা এসেছে তাতে প্রোগ্রাম ছোট হয়: উত্তর দেওয়া `switch` (১৪), `"""` দিয়ে লেখার ব্লক (১৫), সহজ তথ্যের `record` (১৬), নিজে কাস্ট করা `instanceof` (১৬), `sealed` পরিবার (১৭), আর ভার্চুয়াল থ্রেড (২১)।
+TECH: A `record` in one line replaces a class of 40: constructor, getters, equals, hashCode and toString come by themselves. || এক লাইনের `record` ৪০ লাইনের ক্লাসের কাজ করে: কনস্ট্রাক্টর, গেটার, equals, hashCode, toString নিজেই আসে।
+WARN: These need a newer Java. On Java 11 this program does not compile. || এগুলোর নতুন জাভা লাগে। জাভা ১১-তে এই প্রোগ্রাম কম্পাইল হয় না।
+@ a paper 2b class: 40 lines|ক্লাস: ৪০ লাইন; b slip 4b record: 1 line|record: ১ লাইন; ~c gift 5b equals, toString: included|equals, toString: সঙ্গে; w woman 1b You|আপনি; y calendar 4a 2021
+> For a simple point you wrote forty lines. || সাধারণ একটা বিন্দুর জন্য চল্লিশ লাইন লিখতেন। || *a
+> Since 2021 one line is enough: record Point(int x, int y) { } || ২০২১ থেকে এক লাইনই যথেষ্ট: record Point(int x, int y) { } || *b, *y
+> The rest comes along by itself. || বাকিটা নিজেই আসে। || +c
+? Which one would you write today? || আজ কোনটা লিখবেন?
+! b Yes. The record. || ঠিক। record।
+x a It still works, but is long. || এখনো চলে, তবে লম্বা।
+CODE Newer.java rel=21
+TERM record | রেকর্ড | A class only for data, in one line. | শুধু তথ্যের ক্লাস, এক লাইনে।
+TERM switch expression | উত্তর দেওয়া switch | A switch that gives a value. | মান দেওয়া switch।
+TERM text block """ | লেখার ব্লক | A text over several lines. | কয়েক লাইনের লেখা।
+TERM sealed | বাঁধা পরিবার | Says exactly who may extend a class. | ঠিক কারা extend করতে পারে, বলে দেয়।
+TERM virtual thread | ভার্চুয়াল থ্রেড | A very cheap thread; you can have a million. | খুব সস্তা থ্রেড; দশ লাখও চলে।

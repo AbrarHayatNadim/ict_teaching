@@ -1,0 +1,4 @@
+javac -d out --module-source-path src --module app
+java -p out -m app/app.Main
+javac -d out --module-source-path src --module bangla
+java -p out -m app/app.Main

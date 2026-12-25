@@ -1,0 +1,87 @@
+# 9 | Packages and interfaces | প্যাকেজ ও ইন্টারফেস
+Folders for classes, and promises that classes can make. || ক্লাসের জন্য ফোল্ডার, আর ক্লাসের দেওয়া প্রতিশ্রুতি।
+
+## 9.1 Folders for classes: packages · ক্লাসের ফোল্ডার: প্যাকেজ
+EN: Two people may both write a class `Menu`. With packages they don't get mixed up: `kitchen.Menu` and `screen.Menu`. A package is a folder on the disk, and the first line of the file says which one.
+BN: দুজন মানুষই `Menu` ক্লাস লিখতে পারে। প্যাকেজ থাকলে গোলমাল হয় না: `kitchen.Menu` আর `screen.Menu`। প্যাকেজ হলো ডিস্কের ফোল্ডার, ফাইলের প্রথম লাইন বলে কোনটা।
+TECH: Companies turn their web address round: `com.google.gson`. That makes the name unique in the whole world. || কোম্পানিগুলো নিজের ওয়েব ঠিকানা উল্টে লেখে: `com.google.gson`। তাতে নাম সারা পৃথিবীতে আলাদা থাকে।
+WARN: Run from above the folder, with the full name: `java shop.Main`, not `cd shop; java Main`. || ফোল্ডারের ওপর থেকে পুরো নামে চালান: `java shop.Main`, `cd shop; java Main` নয়।
+@ a drawer 2b package kitchen; b drawer 4b package screen; x card 2a =Menu food|খাবার; y card 4a =Menu buttons|বোতাম; w woman 1b You|আপনি
+> Two things with the same name: Menu. || একই নামের দুটো জিনিস: Menu। || *x, *y
+> They lie in different drawers. No trouble. || তারা আলাদা ড্রয়ারে। সমস্যা নেই। || *a, *b
+> Say the full name: kitchen.Menu. || পুরো নাম বলুন: kitchen.Menu। || *a, w:"The one from the kitchen.|রান্নাঘরেরটা।"
+? Where is kitchen.Menu? || kitchen.Menu কোথায়?
+! a Yes. In the package kitchen. || ঠিক। kitchen প্যাকেজে।
+x b That is screen.Menu. || ওটা screen.Menu।
+RUN packages
+TERM package | প্যাকেজ | A folder with a name for classes that belong together. | একসঙ্গে থাকা ক্লাসের নাম দেওয়া ফোল্ডার।
+TERM import | ইমপোর্ট | Lets you use the short name of a class. | ক্লাসের ছোট নাম ব্যবহার করতে দেয়।
+TERM CLASSPATH | ক্লাসপাথ | The list of places where Java looks for classes. | জাভা যেসব জায়গায় ক্লাস খোঁজে।
+
+## 9.2 Four kinds of doors · চার রকমের দরজা
+EN: `private`: only this class. Nothing written: everybody in the same package. `protected`: the package, and children elsewhere. `public`: the whole world.
+BN: `private`: শুধু এই ক্লাস। কিছু না লিখলে: একই প্যাকেজের সবাই। `protected`: প্যাকেজ, আর অন্য জায়গার সন্তানেরাও। `public`: সারা দুনিয়া।
+TECH: Library makers keep their helpers "package-private". So they can change them any time without breaking your program. || লাইব্রেরির নির্মাতারা সাহায্যকারী ক্লাস প্যাকেজের ভেতরেই রাখে। তাই আপনার প্রোগ্রাম না ভেঙে যখন খুশি বদলাতে পারে।
+WARN: Forgetting a word means "package", not "public" and not "private". || কিছু না লিখলে মানে "প্যাকেজ", "public" নয়, "private"-ও নয়।
+@ a lock 1a private: my room|private: আমার ঘর; b door 2a nothing: the house|কিছু না: বাড়ি; c house 4a protected: also my children|protected: সন্তানেরাও; d sun 5a public: all|public: সবাই; m man 1b I|আমি; n woman 2b family|পরিবার; o child 4b child, moved away|দূরে থাকা সন্তান; p guard 5b stranger|অচেনা
+> My diary: private. Only I. || আমার ডায়েরি: private। শুধু আমি। || *a, *m
+> The kitchen: everyone in the house. || রান্নাঘর: বাড়ির সবাই। || *b, *n
+> The family land: also my son who lives elsewhere. || পারিবারিক জমি: অন্যখানে থাকা ছেলেরও। || *c, *o
+> The road in front: public. || সামনের রাস্তা: public। || *d, *p
+? What may the son use who has moved away, but not the stranger? || দূরে থাকা ছেলে পারে, অচেনা পারে না, কোনটা?
+! c Yes. protected. || ঠিক। protected।
+x d public is for the stranger, too. || public তো অচেনারও।
+x a Only I use private. || private শুধু আমার।
+RUN access
+TERM private | প্রাইভেট | Only inside the same class. | শুধু একই ক্লাসে।
+TERM default access | কিছু না লেখা | Everybody in the same package. | একই প্যাকেজের সবাই।
+TERM protected | প্রোটেক্টেড | The package, plus children in other packages. | প্যাকেজ, আর অন্য প্যাকেজের সন্তান।
+
+## 9.3 A promise: interface · প্রতিশ্রুতি: ইন্টারফেস
+EN: An interface is a list of promises: "whoever signs this can `fly()`". A class signs with `implements` and must keep every promise. A class can sign many interfaces, although it has only one parent.
+BN: ইন্টারফেস হলো প্রতিশ্রুতির তালিকা: "যে সই করবে, সে `fly()` পারে"। ক্লাস সই করে `implements` দিয়ে, আর প্রতিটা কথা রাখতে হয়। মা-বাবা একটাই হলেও ক্লাস অনেক ইন্টারফেসে সই করতে পারে।
+TECH: A wall socket is an interface: lamp, fridge or charger, all plugs fit. In Java `List` is such a socket, and `ArrayList` a plug. || দেয়ালের সকেট একটা ইন্টারফেস: বাতি, ফ্রিজ, চার্জার, সবার প্লাগ লাগে। জাভায় `List` সকেট, `ArrayList` প্লাগ।
+WARN: Methods of an interface are public. In the class you must write `public` as well. || ইন্টারফেসের মেথড public। ক্লাসেও `public` লিখতে হবে।
+@ s form 3a interface: "can fly"|interface: "উড়তে পারে"; a man 1b Pilot|পাইলট; b fan 3b Drone|ড্রোন; c cow 5b Cow|গরু; ~x stamp 2a signed|সই; ~y stamp 4a signed|সই; ~z no 5a no|না
+> The paper says: whoever signs must be able to fly(). || কাগজ বলে: যে সই করবে, তাকে fly() পারতে হবে। || *s
+> The pilot signs. The drone, too. They are no relatives at all. || পাইলট সই করল। ড্রোনও। তারা কোনো আত্মীয় নয়। || +x, +y, *a, *b
+> The cow can't sign. || গরু সই করতে পারে না। || +z
+? What do pilot and drone have in common? || পাইলট আর ড্রোনের মিল কোথায়?
+! s Yes. The same interface. || ঠিক। একই ইন্টারফেস।
+x c The cow has not signed. || গরু সই করেনি।
+CODE Flying.java
+TERM interface | ইন্টারফেস | A list of methods a class promises to have. | যেসব মেথড থাকবে বলে ক্লাস কথা দেয়।
+TERM implements | ইমপ্লিমেন্টস | "I keep these promises." | "আমি এই কথাগুলো রাখি।"
+
+## 9.4 Promises with help inside: default, static, private · সাহায্যসহ প্রতিশ্রুতি
+EN: Since Java 8 an interface may bring a ready-made body: `default`. Then a new method can be added without breaking old classes. `static` methods belong to the interface itself. `private` ones (Java 9) are helpers inside.
+BN: জাভা ৮ থেকে ইন্টারফেস তৈরি শরীরও আনতে পারে: `default`। তখন পুরোনো ক্লাস না ভেঙেই নতুন মেথড যোগ করা যায়। `static` মেথড ইন্টারফেসের নিজের। `private` (জাভা ৯) ভেতরের সাহায্যকারী।
+TECH: `list.forEach(...)` was added to all lists in the world in this way, in 2014, and nobody had to change his class. || ২০১৪ সালে `list.forEach(...)` এভাবেই সব তালিকায় যোগ হয়, কাউকে ক্লাস বদলাতে হয়নি।
+WARN: If two interfaces bring the same default method, your class must choose: `A.super.hello()`. || দুই ইন্টারফেস একই default মেথড আনলে ক্লাসকে বেছে নিতে হয়: `A.super.hello()`।
+@ i form 3a interface Greeter; a man 1b old class|পুরোনো ক্লাস; b woman 5b new class|নতুন ক্লাস; ~d gift 2a default: "Hello"|default: "হ্যালো"; ~o pen 4a its own|নিজের
+> A new promise is added: greet(). Must every old class be changed? || নতুন প্রতিশ্রুতি যোগ হলো: greet()। সব পুরোনো ক্লাস বদলাতে হবে? || *i
+> No. The interface brings a ready answer: default. || না। ইন্টারফেস তৈরি উত্তর আনে: default। || +d, a:"Hello.|হ্যালো।"
+> Whoever likes may write something of his own. || যার ইচ্ছে, নিজেরটা লিখতে পারে। || +o, b:"Assalamu alaikum!|আসসালামু আলাইকুম!"
+? What saved the old class from being changed? || পুরোনো ক্লাসকে বদলাতে হলো না কেন?
+! d Yes. The default method. || ঠিক। default মেথড।
+x o That is the new class's own version. || ওটা নতুন ক্লাসের নিজের।
+CODE Greeters.java
+TERM default method | ডিফল্ট মেথড | An interface method with a ready body. | তৈরি শরীরসহ ইন্টারফেসের মেথড।
+TERM static interface method | স্ট্যাটিক ইন্টারফেস মেথড | Called on the interface itself. | ইন্টারফেসের নামেই ডাকা হয়।
+
+## 9.5 Shared numbers, and interfaces that grow · ভাগের সংখ্যা, আর বেড়ে ওঠা ইন্টারফেস
+EN: A variable in an interface is always a constant: `public static final`, even if you don't write it. Interfaces can extend other interfaces, and they may stand inside a class.
+BN: ইন্টারফেসের ভ্যারিয়েবল সবসময় ধ্রুবক: `public static final`, না লিখলেও। ইন্টারফেস অন্য ইন্টারফেসকে extend করতে পারে, ক্লাসের ভেতরেও থাকতে পারে।
+TECH: `Collection` extends `Iterable`, `List` extends `Collection`. Step by step the promises grow. || `Collection` extend করে `Iterable`-কে, `List` করে `Collection`-কে। ধাপে ধাপে প্রতিশ্রুতি বাড়ে।
+WARN: Using interfaces only as a box for constants is out of fashion. Take an `enum` or a final class. || শুধু ধ্রুবক রাখতে ইন্টারফেস এখন আর চলে না। `enum` বা final ক্লাস নিন।
+@ a form 2a A: open()|A: open(); b form 4a B extends A: close()|B extends A: close(); l card 3a =MAX=5 constant|ধ্রুবক; m man 3b class Shop implements B; ~x door 2b open() done|open() হলো; ~y lock 4b close() done|close() হলো
+> A promises open(). || A কথা দেয় open()। || *a
+> B takes that over and adds close(). || B সেটা নেয়, যোগ করে close()। || b->a, *b
+> Whoever signs B must keep both. || যে B-তে সই করে, তাকে দুটোই রাখতে হয়। || +x, +y, *m
+> The constant can be read by all, changed by nobody. || ধ্রুবক সবাই পড়তে পারে, কেউ বদলাতে পারে না। || *l
+? Shop signs only B. Does it also have to keep open()? Tap where it comes from. || Shop শুধু B-তে সই করে। open()-ও কি রাখতে হবে? কোথা থেকে আসে?
+! a Yes. B inherited it from A. || ঠিক। B সেটা A থেকে পেয়েছে।
+x l That is only a number. || ওটা শুধু একটা সংখ্যা।
+CODE Growing.java
+TERM interface constant | ইন্টারফেসের ধ্রুবক | A variable in an interface; it can't be changed. | ইন্টারফেসের ভ্যারিয়েবল; বদলানো যায় না।
+TERM nested interface | ভেতরের ইন্টারফেস | An interface written inside a class. | ক্লাসের ভেতরে লেখা ইন্টারফেস।

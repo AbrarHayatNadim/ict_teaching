@@ -1,0 +1,11 @@
+javac -cp "$SERVLET" Basket.java
+@SERVLET_CLASSES="Basket" servlet_start
+# without a cookie jar: always a stranger
+curl http://localhost:8080/basket
+curl http://localhost:8080/basket
+# with a cookie jar (-c keeps cookies, -b brings them along)
+curl -c jar http://localhost:8080/basket
+curl -c jar -b jar http://localhost:8080/basket
+curl -c jar -b jar http://localhost:8080/basket
+grep -o -E "JSESSIONID|language.*" jar
+@servlet_stop

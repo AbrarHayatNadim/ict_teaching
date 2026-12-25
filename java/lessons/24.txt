@@ -1,0 +1,76 @@
+# 24 | Events: when somebody clicks | ইভেন্ট: কেউ ক্লিক করলে
+A program with windows waits, and answers when something happens. || উইন্ডোর প্রোগ্রাম অপেক্ষা করে, কিছু ঘটলে সাড়া দেয়।
+
+## 24.1 The bell and the listener · ঘণ্টা আর শ্রোতা
+EN: A window program doesn't run from top to bottom. It waits. A button is the source. When it is pressed, it makes an event. A listener that has put its name down is called. This is the delegation model: the button doesn't know what happens then.
+BN: উইন্ডোর প্রোগ্রাম ওপর থেকে নিচে চলে শেষ হয় না। সে অপেক্ষা করে। বোতাম হলো উৎস। চাপলে সে একটা ইভেন্ট বানায়। যে শ্রোতা নাম লিখিয়েছে, তাকে ডাকা হয়। এটাই ডেলিগেশন মডেল: তারপর কী হবে, বোতাম জানে না।
+TECH: Phone apps, web pages and games all work like this: `onClick`, `onSwipe`, `onKeyDown`. || ফোনের অ্যাপ, ওয়েব পাতা, গেম সবাই এভাবে চলে: `onClick`, `onSwipe`, `onKeyDown`।
+WARN: Forgetting to register the listener: the button is there, but nothing happens. || শ্রোতার নাম না লেখানো: বোতাম আছে, কিন্তু কিছুই হয় না।
+@ v child 1b Visitor|অতিথি; b bell 2b button: source|বোতাম: উৎস; r desk 3a list of listeners|শ্রোতার তালিকা; w woman 5b Grandma: listener|দাদি: শ্রোতা; ~e star 3b event|ইভেন্ট
+> Grandma puts her name on the list: addActionListener. || দাদি তালিকায় নাম লেখান: addActionListener। || w->r, *r
+> Someone rings. || কেউ ঘণ্টা বাজাল। || w-/r, *b
+> An event goes to everybody on the list. || তালিকার সবার কাছে ইভেন্ট যায়। || +e, e->w
+> Grandma decides what to do. The bell knows nothing of it. || দাদি ঠিক করেন কী করবেন। ঘণ্টা কিছুই জানে না। || e-/w, w:"I'm coming!|আসছি!"
+? Who decides what happens? || কী হবে, ঠিক করে কে?
+! w Yes. The listener. || ঠিক। শ্রোতা।
+x b The source only reports. || উৎস শুধু খবর দেয়।
+CODE Bell.java
+TERM event | ইভেন্ট | An object that tells what happened. | কী ঘটল, তা বলা অবজেক্ট।
+TERM event source | উৎস | The thing where it happened: a button, a window. | যেখানে ঘটল: বোতাম, উইন্ডো।
+TERM listener | শ্রোতা | An object that is called when it happens. | ঘটলে যাকে ডাকা হয়।
+
+## 24.2 Which events are there? · কী কী ইভেন্ট আছে?
+EN: For each kind there is an event class and a matching listener: `ActionEvent` (button, menu), `ItemEvent` (check box, choice), `KeyEvent` (keyboard), `MouseEvent`, `WindowEvent` (opened, closed), `TextEvent`, `FocusEvent`. In the event you find the details.
+BN: প্রতি রকমের জন্য একটা ইভেন্ট ক্লাস আর মানানসই শ্রোতা: `ActionEvent` (বোতাম, মেনু), `ItemEvent` (চেক বক্স, পছন্দ), `KeyEvent` (কিবোর্ড), `MouseEvent`, `WindowEvent` (খোলা, বন্ধ), `TextEvent`, `FocusEvent`। খুঁটিনাটি থাকে ইভেন্টের ভেতরে।
+TECH: The names follow a rule: `XyzEvent`, `XyzListener`, `addXyzListener`. If you know one, you know the others. || নামগুলো নিয়ম মানে: `XyzEvent`, `XyzListener`, `addXyzListener`। একটা জানলে বাকিগুলোও জানা।
+WARN: Without a listener for "window closing" an AWT window doesn't react to its X. || "window closing"-এর শ্রোতা না থাকলে AWT উইন্ডো X চাপলেও সাড়া দেয় না।
+@ a btn 1b button|বোতাম; b laptop 2b keyboard|কিবোর্ড; c window 4b window|উইন্ডো; d ok 5b check box|চেক বক্স; ~w card 1a =Action event|ইভেন্ট; ~x card 2a =Key event|ইভেন্ট; ~y card 4a =Window event|ইভেন্ট; ~z card 5a =Item event|ইভেন্ট
+> Press the button: ActionEvent. || বোতাম চাপলে: ActionEvent। || +w, *a
+> Press a key: KeyEvent. It knows which key. || কি চাপলে: KeyEvent। কোন কি, সে জানে। || +x, *b
+> Close the window: WindowEvent. || উইন্ডো বন্ধ: WindowEvent। || +y, *c
+> Tick a box: ItemEvent. || ঘরে টিক: ItemEvent। || +z, *d
+? Which one tells you the key that was pressed? || কোন কি চাপা হলো, কে বলে?
+! x Yes. The KeyEvent. || ঠিক। KeyEvent।
+x w That is for buttons and menus. || ওটা বোতাম আর মেনুর।
+GUI EventKinds.java click 110,41;click 176,41;click 257,41;key a;shot
+SHOT The window waits. || উইন্ডো অপেক্ষা করছে।
+SHOT After a click on the button, on the box, on the field, and typing "a". || বোতামে, ঘরে, লেখার ঘরে ক্লিক, আর "a" লেখার পরে।
+TERM ActionEvent | কাজের ইভেন্ট | Button pressed, menu chosen, Enter in a field. | বোতাম চাপা, মেনু বাছা, ঘরে Enter।
+TERM ItemEvent | বাছাইয়ের ইভেন্ট | Something was ticked or chosen. | কিছুতে টিক বা বাছাই।
+TERM WindowEvent | উইন্ডোর ইভেন্ট | A window was opened, closed, made small... | উইন্ডো খোলা, বন্ধ, ছোট করা...
+
+## 24.3 Mouse and keyboard · মাউস আর কিবোর্ড
+EN: A `MouseEvent` tells the place (`getX`, `getY`), the button and how many clicks. Moving and dragging have a listener of their own. A `KeyEvent` tells the letter, and for arrows and F-keys a code such as `VK_LEFT`.
+BN: `MouseEvent` বলে জায়গা (`getX`, `getY`), কোন বোতাম, কয়টা ক্লিক। নড়াচড়া আর টানার আলাদা শ্রোতা। `KeyEvent` বলে অক্ষর, আর তীর বা F-কির জন্য কোড, যেমন `VK_LEFT`।
+TECH: Drawing programs do just this: while the mouse is dragged, connect the last point with the new one. || আঁকার প্রোগ্রাম এটাই করে: মাউস টানার সময় আগের বিন্দু থেকে নতুন বিন্দু জোড়ো।
+WARN: Only the element with the focus gets the keys. || কিবোর্ডের খবর পায় শুধু যার ফোকাস আছে।
+@ h child 1b You|আপনি; m pen 2a mouse|মাউস; w window 3b window|উইন্ডো; ~a card 4a =40,30 pressed|চাপা; ~b card 5a =200,90 dragged to|টেনে এনে; ~l brush 4b line|দাগ
+> Press the mouse: the event says 40, 30. || মাউস চাপুন: ইভেন্ট বলে ৪০, ৩০। || *m, +a
+> Drag: more events, one place after the other. || টানুন: আরও ইভেন্ট, একের পর এক জায়গা। || +b
+> The program draws a line from each to the next. || প্রোগ্রাম একটা থেকে পরেরটায় দাগ টানে। || +l, *w
+? What does the event know? || ইভেন্ট কী জানে?
+! a Yes. The place, for example. || ঠিক। যেমন, জায়গাটা।
+x w The window gets the event. || উইন্ডো ইভেন্ট পায়।
+GUI Drawing.java drag 60,70 150,140;drag 150,140 260,70;drag 80,170 240,170;type rina;shot
+SHOT An empty window. || খালি উইন্ডো।
+SHOT Three strokes with the mouse, and a word from the keyboard. || মাউসের তিন টান, আর কিবোর্ডের একটা শব্দ।
+TERM MouseEvent | মাউসের ইভেন্ট | Pressed, released, clicked, moved, dragged, with the place. | চাপা, ছাড়া, ক্লিক, নড়া, টানা, জায়গাসহ।
+TERM KeyEvent | কিবোর্ডের ইভেন্ট | Which key, and whether Shift or Ctrl was held. | কোন কি, আর Shift বা Ctrl চাপা ছিল কি না।
+TERM focus | ফোকাস | Who gets the keyboard now. | কিবোর্ড এখন কার।
+
+## 24.4 Only what I need: adapters and nameless classes · শুধু যা লাগে: অ্যাডাপ্টার ও নামহীন ক্লাস
+EN: `MouseListener` has five methods. If you need only one, extend `MouseAdapter`: it has all five, empty. Mostly you write such a class without a name, right at the place where it is used: an anonymous inner class.
+BN: `MouseListener`-এ পাঁচটা মেথড। একটা লাগলে `MouseAdapter` extend করুন: তাতে পাঁচটাই আছে, খালি। বেশিরভাগ সময় এমন ক্লাস লেখা হয় নাম ছাড়া, ব্যবহারের জায়গাতেই: অ্যানোনিমাস ইনার ক্লাস।
+TECH: If the listener has only one method (ActionListener), a lambda is shorter still. || শ্রোতার মেথড একটাই হলে (ActionListener) ল্যাম্বডা আরও ছোট।
+WARN: A wrong name in an adapter, `mousepressed`, is simply never called. `@Override` finds that. || অ্যাডাপ্টারে নামের ভুল, `mousepressed`, কখনো ডাকাই হয় না। `@Override` সেটা ধরে।
+@ a form 2a MouseListener: 5 tasks|MouseListener: ৫ কাজ; b form 4a MouseAdapter: 5 empty|MouseAdapter: ৫টা খালি; w woman 1b You|আপনি; x card 3b =pressed the only one|শুধু একটা; ~n man #8492a2 5b nameless|নামহীন
+> The form wants five answers. You need only one. || ফর্ম চায় পাঁচ উত্তর। আপনার লাগে একটা। || *a
+> Take the form that is filled in with "nothing" already. || যে ফর্ম আগেই "কিছু না" দিয়ে ভরা, সেটা নিন। || *b
+> Change only the one line you want. || শুধু নিজের দরকারি লাইন বদলান। || *x
+> And the class doesn't even need a name. || আর ক্লাসের নামও লাগে না। || +n
+? Which one saves the four empty answers? || চারটা খালি উত্তর বাঁচায় কোনটা?
+! b Yes. The adapter. || ঠিক। অ্যাডাপ্টার।
+x a Here you must write all five. || এখানে পাঁচটাই লিখতে হয়।
+CODE Adapters.java
+TERM adapter class | অ্যাডাপ্টার ক্লাস | A listener whose methods are all empty. | যে শ্রোতার সব মেথড খালি।
+TERM anonymous inner class | নামহীন ক্লাস | A class written where it is needed, without a name. | দরকারের জায়গায় লেখা নাম ছাড়া ক্লাস।

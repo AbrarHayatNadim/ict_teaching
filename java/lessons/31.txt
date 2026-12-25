@@ -1,0 +1,56 @@
+# 31 | Swing: nicer windows | Swing: আরও সুন্দর উইন্ডো
+The successor of AWT. Its parts draw themselves and look the same on every computer. || AWT-র উত্তরসূরি। এর অংশগুলো নিজেদের নিজে আঁকে, সব কম্পিউটারে একই দেখায়।
+
+## 31.1 What is different in Swing? · Swing-এ আলাদা কী?
+EN: AWT borrows the buttons of the operating system. Swing paints its own: that is called lightweight. So it can change its clothes, the "look and feel". And each part is divided into model (the data), view (the look) and controller (the reaction).
+BN: AWT অপারেটিং সিস্টেমের বোতাম ধার নেয়। Swing নিজেরটা নিজে আঁকে: একে বলে লাইটওয়েট। তাই সে পোশাক বদলাতে পারে, "লুক অ্যান্ড ফিল"। আর প্রতিটা অংশ ভাগ করা: মডেল (তথ্য), ভিউ (চেহারা), কন্ট্রোলার (সাড়া)।
+TECH: Programs such as IntelliJ IDEA and NetBeans are built with Swing. || IntelliJ IDEA আর NetBeans-এর মতো প্রোগ্রাম Swing দিয়ে বানানো।
+WARN: All Swing names begin with J: `JButton`, not `Button`. Don't mix the two families in one window. || Swing-এর সব নাম J দিয়ে শুরু: `JButton`, `Button` নয়। এক উইন্ডোতে দুই পরিবার মেশাবেন না।
+@ m tin 1b =7 model: data|মডেল: তথ্য; v tv 3b =7 view: look|ভিউ: চেহারা; c btn 5b controller: reaction|কন্ট্রোলার: সাড়া; w woman 5a You|আপনি; ~s cloth 3a other clothes|অন্য পোশাক
+> The model holds the number 7. || মডেল রাখে সংখ্যা ৭। || *m
+> The view shows it. || ভিউ দেখায়। || m->v, *v
+> You press +. The controller tells the model. || আপনি + চাপলেন। কন্ট্রোলার মডেলকে জানায়। || w:"+1", c->m, m=8
+> The view follows. And its clothes can be changed at any time. || ভিউ সেইমতো বদলায়। পোশাক যখন খুশি বদলানো যায়। || v=8, +s
+? Where is the real value kept? || আসল মান কোথায় থাকে?
+! m Yes. In the model. || ঠিক। মডেলে।
+x v It only shows it. || এটা শুধু দেখায়।
+CODE ModelView.java
+TERM lightweight component | লাইটওয়েট | Painted by Java itself, not by the system. | সিস্টেম নয়, জাভা নিজে আঁকে।
+TERM look and feel | চেহারা | The exchangeable clothes of a program. | প্রোগ্রামের বদলানো যায় এমন পোশাক।
+TERM MVC | মডেল-ভিউ-কন্ট্রোলার | Data, look and reaction kept apart. | তথ্য, চেহারা, সাড়া আলাদা রাখা।
+
+## 31.2 A Swing window with buttons · বোতামসহ Swing উইন্ডো
+EN: `JFrame` is the window. Say what the X should do: `EXIT_ON_CLOSE`. Build everything on the event thread, with `SwingUtilities.invokeLater`. That thread paints and answers clicks, so never keep it busy for long.
+BN: `JFrame` হলো উইন্ডো। X চাপলে কী হবে বলুন: `EXIT_ON_CLOSE`। সবকিছু বানান ইভেন্ট থ্রেডে, `SwingUtilities.invokeLater` দিয়ে। এই থ্রেড আঁকে আর ক্লিকের সাড়া দেয়, তাই তাকে বেশিক্ষণ ব্যস্ত রাখবেন না।
+TECH: If a program "freezes" during a long download, somebody worked on the event thread. Cure: `SwingWorker`. || লম্বা ডাউনলোডে প্রোগ্রাম "জমে গেলে" বুঝবেন কেউ ইভেন্ট থ্রেডে কাজ করেছে। ওষুধ: `SwingWorker`।
+WARN: Without `setDefaultCloseOperation` the window vanishes, but the program goes on running. || `setDefaultCloseOperation` না দিলে উইন্ডো উধাও, কিন্তু প্রোগ্রাম চলতেই থাকে।
+@ e waiter 3b event thread|ইভেন্ট থ্রেড; a window 1b JFrame; b btn 5b click|ক্লিক; l truck 5a long job|লম্বা কাজ; ~z cloud 3a frozen|জমে গেছে; ~h cook 4b SwingWorker
+> One waiter does everything: painting and answering clicks. || এক ওয়েটারই সব করে: আঁকা আর ক্লিকের সাড়া। || *e, *a, *b
+> Give him a long job, and the window freezes. || লম্বা কাজ দিলে উইন্ডো জমে যায়। || l>4a, +z
+> Give it to a helper instead. The waiter stays free. || তার বদলে সাহায্যকারীকে দিন। ওয়েটার খালি থাকে। || -z, +h
+? Who should do the long job? || লম্বা কাজ কার করা উচিত?
+! h Yes. A SwingWorker in the background. || ঠিক। পেছনে একজন SwingWorker।
+x e Then everything freezes. || তাহলে সব জমে যায়।
+GUI SwingApp.java click 107,37;click 107,37;click 107,37;click 160,37;shot
+SHOT At the start. || শুরুতে।
+SHOT Three times + 1, once - 1. || তিনবার + 1, একবার - 1।
+TERM JFrame | জেফ্রেম | The Swing window. | Swing-এর উইন্ডো।
+TERM event dispatching thread | ইভেন্ট থ্রেড | The one thread that paints and answers events. | যে এক থ্রেড আঁকে ও ইভেন্টে সাড়া দেয়।
+TERM SwingWorker | পেছনের কর্মী | Does long jobs in the background. | লম্বা কাজ পেছনে করে।
+
+## 31.3 Painting in Swing · Swing-এ আঁকা
+EN: To draw, extend `JPanel` and override `paintComponent`. Call `super.paintComponent(g)` first; it wipes the board clean. Ask for width, height and `getInsets()`, so that you stay inside the border.
+BN: আঁকতে `JPanel` extend করে `paintComponent` ওভাররাইড করুন। আগে `super.paintComponent(g)` ডাকুন; সে বোর্ড মুছে পরিষ্কার করে। চওড়া, উঁচু আর `getInsets()` জিজ্ঞেস করুন, যাতে কিনারার ভেতরে থাকেন।
+TECH: Charts in many finance programs are such a JPanel with a loop inside `paintComponent`. || অনেক হিসাবের প্রোগ্রামের চার্ট এমনই JPanel, `paintComponent`-এর ভেতরে একটা লুপ।
+WARN: Without the super call old drawings shine through. || super না ডাকলে পুরোনো আঁকা ভেসে থাকে।
+@ b board 3b JPanel; s soap 2a super: wipe|super: মোছা; p brush 3a paintComponent; i ladder 4a getInsets: border|getInsets: কিনারা; t man 1b You|আপনি
+> First wipe the board. || আগে বোর্ড মুছুন। || *s
+> Then measure the border. || তারপর কিনারা মাপুন। || *i
+> Now draw, inside it. || এবার ভেতরে আঁকুন। || *p, *b
+? What comes first? || সবার আগে কী?
+! s Yes. super.paintComponent(g). || ঠিক। super.paintComponent(g)।
+x p First the board must be clean. || আগে বোর্ড পরিষ্কার চাই।
+GUI Bars.java
+SHOT A bar chart, drawn by one loop. || এক লুপে আঁকা বার চার্ট।
+TERM paintComponent() | নিজের আঁকা | The place for your own drawing in Swing. | Swing-এ নিজের আঁকার জায়গা।
+TERM pack() | ঠিক মাপে | Makes the window just as big as needed. | উইন্ডোকে ঠিক যতটা লাগে তত বড় করে।

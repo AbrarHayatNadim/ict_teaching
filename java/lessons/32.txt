@@ -1,0 +1,80 @@
+# 32 | The Swing toolbox | Swing-এর টুলের বাক্স
+Labels, fields, buttons, tabs, lists, trees and tables. || লেবেল, ঘর, বোতাম, ট্যাব, তালিকা, গাছ, টেবিল।
+
+## 32.1 Labels with pictures, and text fields · ছবিসহ লেবেল, আর লেখার ঘর
+EN: A `JLabel` can show text and a picture (`ImageIcon`). A `JTextField` takes one line; Enter gives an ActionEvent, and `getText()` reads it.
+BN: `JLabel` লেখা আর ছবি (`ImageIcon`) দেখাতে পারে। `JTextField` এক লাইন নেয়; Enter দিলে ActionEvent, আর `getText()` দিয়ে পড়া।
+TECH: Text in a JLabel may even be HTML: `"<html><b>bold</b>"`. || JLabel-এর লেখা HTML-ও হতে পারে: `"<html><b>bold</b>"`।
+WARN: `getText()` is always text. For calculating use `Integer.parseInt` and catch the error. || `getText()` সবসময় লেখা। হিসাবের জন্য `Integer.parseInt`, আর ভুলটা ধরুন।
+@ w woman 1b You|আপনি; f paper 2b JTextField; e btn 3b Enter; l heart 5b JLabel + icon|JLabel + ছবি; ~t card 5a =Hello_Rina setText
+> You type a name into the field. || ঘরে নাম লিখলেন। || *f, w:"Rina|Rina"
+> Enter: an event goes out. || Enter: ইভেন্ট গেল। || *e
+> The label gets a new text. Beside it is a picture. || লেবেল নতুন লেখা পেল। পাশে ছবি। || +t, *l
+? Where do you read what was typed? || যা লেখা হলো তা কোথায় পড়বেন?
+! f Yes. field.getText(). || ঠিক। field.getText()।
+x l The label only shows. || লেবেল শুধু দেখায়।
+GUI Greeting.java click 100,40;type Rina;key Return;shot
+SHOT Waiting for a name. || নামের অপেক্ষায়।
+SHOT After "Rina" and Enter. || "Rina" আর Enter-এর পরে।
+TERM JLabel, ImageIcon | ছবিসহ লেবেল | Text with a picture. | ছবিসহ লেখা।
+TERM JTextField | লেখার ঘর | One line of input. | এক লাইনের ইনপুট।
+
+## 32.2 Four kinds of buttons · চার রকমের বোতাম
+EN: `JButton` clicks. `JToggleButton` stays pressed until the next click. `JCheckBox` is a tick. `JRadioButton`s belong to a `ButtonGroup`, and only one of them is on.
+BN: `JButton` ক্লিক হয়। `JToggleButton` পরের ক্লিক পর্যন্ত চাপা থাকে। `JCheckBox` হলো টিক। `JRadioButton`-গুলো এক `ButtonGroup`-এর, শুধু একটা চালু থাকে।
+TECH: "B" for bold in a text program is a toggle button: it shows whether bold is on. || লেখার প্রোগ্রামের "B" হলো টগল বোতাম: বোল্ড চালু কি না দেখায়।
+WARN: A `ButtonGroup` is not visible and is not added to the window. Add each button. || `ButtonGroup` দেখা যায় না, উইন্ডোতেও যোগ হয় না। বোতামগুলো একে একে যোগ করুন।
+@ a bell 1b JButton: rings|JButton: বাজে; b bulb 2b JToggleButton: stays on|JToggleButton: জ্বলে থাকে; c ok 4b JCheckBox: tick|JCheckBox: টিক; d btn 5b JRadioButton: one of many|JRadioButton: অনেকের একটা; w woman 3a You|আপনি
+> A doorbell: it rings while you press. || দরজার ঘণ্টা: চাপলে বাজে। || *a
+> A lamp switch: stays on until the next press. || বাতির সুইচ: পরের চাপ পর্যন্ত জ্বলে। || *b
+> A shopping list: tick what you like. || বাজারের তালিকা: যা খুশি টিক। || *c
+> The radio: one station, never two. || রেডিও: একটা স্টেশন, দুটো নয়। || *d
+? "Quiet mode on or off." Which one? || "নীরব মোড চালু বা বন্ধ।" কোনটা?
+! b Yes. It stays pressed. || ঠিক। চাপা থাকে।
+x a That one only rings. || ওটা শুধু বাজে।
+GUI FourButtons.java click 40,40;click 112,40;click 165,40;click 288,40;shot
+SHOT Before. || আগে।
+SHOT Each button was used once. || প্রতিটা বোতাম একবার করে।
+TERM JToggleButton | টগল বোতাম | On until the next click. | পরের ক্লিক পর্যন্ত চালু।
+TERM JCheckBox, JRadioButton | টিক, একটাই | Several possible; exactly one. | কয়েকটা চলে; ঠিক একটা।
+TERM ButtonGroup | বোতামের দল | Sees to it that only one is on. | দেখে যেন একটাই চালু থাকে।
+
+## 32.3 Tabs, scrolling, lists, drop-downs · ট্যাব, স্ক্রল, তালিকা, ড্রপ-ডাউন
+EN: `JTabbedPane` puts pages behind each other, with tabs as in a folder. `JScrollPane` gives anything scroll bars. `JList` shows many entries, `JComboBox` only the chosen one and opens when clicked.
+BN: `JTabbedPane` ফোল্ডারের মতো ট্যাব দিয়ে পাতা একটার পেছনে আরেকটা রাখে। `JScrollPane` যেকোনো কিছুকে স্ক্রল বার দেয়। `JList` অনেক লাইন দেখায়, `JComboBox` শুধু বাছাটা, ক্লিকে খোলে।
+TECH: The settings window of nearly every program: tabs above, and in them lists and drop-downs. || প্রায় সব প্রোগ্রামের সেটিং উইন্ডো: ওপরে ট্যাব, ভেতরে তালিকা আর ড্রপ-ডাউন।
+WARN: A `JList` has no scroll bars of its own. Put it into a `JScrollPane`. || `JList`-এর নিজের স্ক্রল বার নেই। `JScrollPane`-এ রাখুন।
+@ t folder 1b JTabbedPane; s window 2b JScrollPane; l ladder 4b JList; c drawer 5b JComboBox; w woman 3a You|আপনি
+> Much to show? Divide it into tabs. || অনেক কিছু দেখাতে? ট্যাবে ভাগ করুন। || *t
+> Longer than the window? Let it scroll. || উইন্ডোর চেয়ে লম্বা? স্ক্রল করুন। || *s
+> See many at once: list. Save space: combo box. || একসঙ্গে অনেক: তালিকা। জায়গা বাঁচাতে: কম্বো বক্স। || *l, *c
+? 64 districts, little space. Which one? || ৬৪ জেলা, জায়গা কম। কোনটা?
+! c Yes. It opens only when needed. || ঠিক। দরকার হলেই খোলে।
+x t Tabs are for pages. || ট্যাব পাতার জন্য।
+GUI Tabs.java click 30,68;shot;click 71,30;click 192,59;shot
+SHOT First tab: a list with a scroll bar. || প্রথম ট্যাব: স্ক্রল বারসহ তালিকা।
+SHOT Lychee was chosen. || লিচু বাছা হলো।
+SHOT Second tab: a combo box, opened. || দ্বিতীয় ট্যাব: খোলা কম্বো বক্স।
+TERM JTabbedPane | ট্যাব | Pages behind each other with tabs. | ট্যাবসহ একটার পেছনে আরেকটা পাতা।
+TERM JScrollPane | স্ক্রল করা জানালা | Gives scroll bars to what is inside. | ভেতরের জিনিসকে স্ক্রল বার দেয়।
+TERM JList, JComboBox | তালিকা, ড্রপ-ডাউন | Many visible; one visible that opens. | অনেক দেখা যায়; একটা, ক্লিকে খোলে।
+
+## 32.4 Trees and tables · গাছ আর টেবিল
+EN: `JTree` shows things that contain things, such as folders. It is built from nodes. `JTable` shows rows and columns; the user can change the width of the columns and even edit the cells.
+BN: `JTree` দেখায় জিনিসের ভেতর জিনিস, যেমন ফোল্ডার। নোড দিয়ে গড়া। `JTable` সারি আর কলাম দেখায়; ব্যবহারকারী কলামের চওড়া বদলাতে পারে, ঘরও লিখতে পারে।
+TECH: For real data write your own `TableModel`. Then the table reads directly from your list of orders. || আসল তথ্যের জন্য নিজের `TableModel` লিখুন। তখন টেবিল সরাসরি অর্ডারের তালিকা থেকে পড়ে।
+WARN: Without a `JScrollPane` the table has no column titles. || `JScrollPane` ছাড়া টেবিলে কলামের শিরোনাম থাকে না।
+@ r house 3a root: house|মূল: বাড়ি; a folder 2b kitchen|রান্নাঘর; b folder 4b bedroom|শোবার ঘর; c pot 1b pot|হাঁড়ি; d calendar 5a JTable: rows + columns|JTable: সারি + কলাম
+> The house is the root of the tree. || বাড়ি গাছের মূল। || *r
+> In it are rooms: nodes. || তাতে ঘর: নোড। || r->a, r->b, *a, *b
+> In the kitchen a pot: a leaf. || রান্নাঘরে হাঁড়ি: পাতা। || a->c, *c
+> If everything has the same columns, take a table instead. || সবার কলাম একই হলে টেবিল নিন। || *d
+? Folders in folders. Which one shows them? Tap the place where it begins. || ফোল্ডারের ভেতর ফোল্ডার। গাছ শুরু কোথায়?
+! r Yes. At the root. || ঠিক। মূলে।
+x d A table has only rows and columns. || টেবিলে শুধু সারি আর কলাম।
+GUI TreeTable.java click 10,46;shot
+SHOT A tree on the left, a table on the right. || বাঁয়ে গাছ, ডানে টেবিল।
+SHOT The kitchen has been opened. || রান্নাঘর খোলা হলো।
+TERM JTree | গাছ | Shows things inside things. | জিনিসের ভেতর জিনিস দেখায়।
+TERM node, root, leaf | নোড, মূল, পাতা | A point of the tree, its beginning, its end. | গাছের একটা বিন্দু, শুরু, শেষ।
+TERM JTable, TableModel | টেবিল ও তার তথ্য | Rows and columns, and where they come from. | সারি-কলাম, আর সেগুলো কোথা থেকে আসে।

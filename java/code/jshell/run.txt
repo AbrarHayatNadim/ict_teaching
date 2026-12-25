@@ -1,0 +1,2 @@
+# each line of chat.jsh is typed into jshell
+@jshell_chat chat.jsh

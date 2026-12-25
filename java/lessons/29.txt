@@ -1,0 +1,88 @@
+# 29 | Streams: an assembly line for data | স্ট্রিম: তথ্যের কারখানার লাইন
+Say what you want, not how to loop. || কীভাবে লুপ চলবে নয়, কী চান সেটাই বলুন।
+
+## 29.1 On the conveyor belt · কনভেয়ার বেল্টে
+EN: A stream lets the elements of a list run over a belt. Stations on the way sort out (`filter`), change (`map`) or put in order (`sorted`). Only when a last station asks for the result (`forEach`, `count`) does the belt start moving. The list itself stays as it is.
+BN: স্ট্রিম তালিকার উপাদানগুলো বেল্টে চালায়। পথের স্টেশন বাছাই করে (`filter`), বদলায় (`map`) বা সাজায় (`sorted`)। শেষ স্টেশন ফল চাইলে (`forEach`, `count`) তবেই বেল্ট চলে। তালিকা নিজে যেমন ছিল তেমনই থাকে।
+TECH: `orders.stream().filter(Order::isOpen).count()` reads almost like a sentence. || `orders.stream().filter(Order::isOpen).count()` প্রায় বাক্যের মতো পড়া যায়।
+WARN: A stream can be used only once. The second time you get `IllegalStateException`. || স্ট্রিম একবারই ব্যবহার করা যায়। দ্বিতীয়বারে `IllegalStateException`।
+@ l basket 1b list|তালিকা; f guard 2b filter: > 5; m mill 3b map: × 2; e bag 5b forEach: result|forEach: ফল; a card 1a =3 ; b card 2a =8 ; c card 3a =6 
+> The belt: 3, 8 and 6 want to pass. || বেল্ট: ৩, ৮, ৬ যাবে। || *a, *b, *c
+> filter lets only those above 5 pass. 3 is out. || filter শুধু ৫-এর বড় ছাড়ে। ৩ বাদ। || -a, *f
+> map doubles: 16 and 12. || map দ্বিগুণ করে: ১৬ আর ১২। || b=16, c=12, *m
+> The last station takes them. The basket still holds 3, 8, 6. || শেষ স্টেশন নেয়। ঝুড়িতে এখনো ৩, ৮, ৬। || b>4a, c>5a, *e
+? Which station sorts out? || কোন স্টেশন বাছাই করে?
+! f Yes. filter. || ঠিক। filter।
+x m map changes each one. || map প্রতিটা বদলায়।
+CODE Belt.java
+TERM stream | স্ট্রিম | Elements running through several stations. | কয়েক স্টেশন দিয়ে যাওয়া উপাদান।
+TERM intermediate operation | মাঝের স্টেশন | filter, map, sorted: gives a stream again. | filter, map, sorted: আবার স্ট্রিম দেয়।
+TERM terminal operation | শেষ স্টেশন | forEach, count, collect: starts the belt and ends it. | forEach, count, collect: বেল্ট চালায় ও শেষ করে।
+TERM lazy | অলস | Nothing is done until a result is wanted. | ফল না চাওয়া পর্যন্ত কিছু হয় না।
+
+## 29.2 Many into one: reduce, and working in parallel · অনেক থেকে এক: reduce, আর একসঙ্গে কাজ
+EN: `reduce` presses all elements together into one: a sum, a product, the longest word. You give the beginning and the rule for two. With `parallelStream()` several processors share the work.
+BN: `reduce` সব উপাদান চেপে একটা বানায়: যোগফল, গুণফল, সবচেয়ে লম্বা শব্দ। দেন শুরুটা আর দুটোর নিয়ম। `parallelStream()` দিলে কয়েক প্রসেসর কাজ ভাগ করে।
+TECH: Google became famous with the same idea on thousands of computers: MapReduce. || গুগল একই ধারণা হাজার কম্পিউটারে চালিয়ে বিখ্যাত হয়: MapReduce।
+WARN: In parallel the order must not matter. `a - b` gives nonsense, `a + b` is fine. || একসঙ্গে চালালে ক্রমে তফাত হওয়া চলবে না। `a - b` উল্টোপাল্টা দেয়, `a + b` ঠিক।
+@ m woman 1b Mother|মা; a card 2a =2 ; b card 3a =3 ; c card 4a =4 ; p pot 3b pot: reduce|হাঁড়ি: reduce; t tin 5b =0 so far|এ পর্যন্ত
+> Begin with 0. || শুরু ০ দিয়ে। || *t
+> Take 2: 0 + 2 is 2. || ২ নিন: ০ + ২ = ২। || -a, t=2
+> Take 3: 5. || ৩ নিন: ৫। || -b, t=5
+> Take 4: 9. Three have become one. || ৪ নিন: ৯। তিনটা হলো একটা। || -c, t=9
+? Where is the one result? || এক ফলটা কোথায়?
+! t Yes. 9. || ঠিক। ৯।
+x p The pot was the tool. || হাঁড়ি ছিল টুল।
+CODE Reduce.java
+TERM reduce() | চেপে এক করা | Turns all elements into one value. | সব উপাদানকে এক মান বানায়।
+TERM identity | শুরুর মান | 0 for adding, 1 for multiplying. | যোগে ০, গুণে ১।
+TERM parallel stream | সমান্তরাল স্ট্রিম | Several processors work on it together. | কয়েক প্রসেসর একসঙ্গে কাজ করে।
+
+## 29.3 Changing on the way: map · পথে বদলানো: map
+EN: `map` makes something new out of each element: from a person the name, from a name its length. `mapToInt` gives a number stream with `sum()` and `average()`. `flatMap` unpacks boxes: many lists become one belt.
+BN: `map` প্রতিটা উপাদান থেকে নতুন কিছু বানায়: মানুষ থেকে নাম, নাম থেকে দৈর্ঘ্য। `mapToInt` দেয় সংখ্যার স্ট্রিম, তাতে `sum()` আর `average()` আছে। `flatMap` বাক্স খোলে: অনেক তালিকা হয় এক বেল্ট।
+TECH: From a list of orders to turnover: `orders.stream().mapToInt(Order::getPrice).sum()`. || অর্ডারের তালিকা থেকে বিক্রি: `orders.stream().mapToInt(Order::getPrice).sum()`।
+WARN: `map` with a method that returns nothing doesn't compile. For that there is `forEach`. || কিছু ফেরত না দেওয়া মেথডে `map` কম্পাইল হয় না। তার জন্য `forEach`।
+@ a woman 1a Asma|আসমা; b man 2a Rafi|রাফি; m mill 3b map: age|map: বয়স; x card 4b =30 ; y card 5b =7 ; ~s tin 5a =37 sum()|sum()
+> Two people go in... || দুজন মানুষ ঢোকে... || *a, *b, *m
+> ...and two numbers come out: their ages. || ...বেরোয় দুটো সংখ্যা: বয়স। || *x, *y
+> With numbers you can calculate: 37. || সংখ্যা দিয়ে হিসাব চলে: ৩৭। || +s
+? What does map make here? || এখানে map কী বানায়?
+! x Yes. A number out of a person. || ঠিক। মানুষ থেকে সংখ্যা।
+x a She goes in. || তিনি ঢোকেন।
+CODE Mapping.java
+TERM map() | রূপান্তর | One element in, one new thing out. | একটা ঢোকে, নতুন একটা বেরোয়।
+TERM mapToInt(), IntStream | সংখ্যার স্ট্রিম | A stream of plain numbers with sum and average. | সাধারণ সংখ্যার স্ট্রিম, sum আর average সহ।
+TERM flatMap() | বাক্স খোলা | Unpacks lists in lists into one stream. | তালিকার ভেতরের তালিকা খুলে এক স্ট্রিম করে।
+
+## 29.4 Packing the result: collect · ফল প্যাক করা: collect
+EN: At the end of the belt you usually want a list, a set, a map or a text. `collect(Collectors.toList())` packs it. `groupingBy` even sorts into drawers: all people by their city.
+BN: বেল্টের শেষে সাধারণত চাই তালিকা, সেট, ম্যাপ বা লেখা। `collect(Collectors.toList())` প্যাক করে। `groupingBy` ড্রয়ারেও ভাগ করে: সব মানুষ, শহর ধরে।
+TECH: A sales report by month: `groupingBy(month, summingInt(price))`. One line instead of twenty. || মাস ধরে বিক্রির হিসাব: `groupingBy(month, summingInt(price))`। বিশ লাইনের বদলে এক লাইন।
+WARN: `toMap` with two equal keys throws an exception, unless you say how to merge them. || `toMap`-এ দুই চাবি এক হলে এক্সেপশন, যদি না বলেন কীভাবে মেলাবে।
+@ b pipe 1b stream; a mango 2a mango|আম; c fish 3a fish|মাছ; d mango 4a mango|আম; x drawer 3b fruit|ফল; y drawer 5b fish|মাছ
+> Things arrive all mixed up. || সব মিশে আসে। || *a, *c, *d
+> groupingBy(kind): each goes into its drawer. || groupingBy(ধরন): প্রতিটা নিজের ড্রয়ারে যায়। || *x, *y
+> Fruit: 2. Fish: 1. A finished Map. || ফল: ২। মাছ: ১। তৈরি একটা Map। || a->x, d->x, c->y
+? Which drawer holds two things? || কোন ড্রয়ারে দুটো জিনিস?
+! x Yes. Two mangoes. || ঠিক। দুটো আম।
+x y Only one fish. || শুধু একটা মাছ।
+CODE Packing.java
+TERM collect(), Collectors | প্যাক করা | Puts the elements into a list, set, map or text. | উপাদান তালিকা, সেট, ম্যাপ বা লেখায় রাখে।
+TERM groupingBy() | ভাগ করে রাখা | A map: for each kind its elements. | একটা ম্যাপ: প্রতি ধরনের উপাদান।
+
+## 29.5 One at a time, please: iterators and streams · একটা একটা করে: ইটারেটর ও স্ট্রিম
+EN: Sometimes you want to hold the belt and take things by hand. `stream.iterator()` gives you `hasNext` and `next`. Streams can also be endless: `Stream.iterate(1, n -> n * 2)`; then you must stop with `limit`.
+BN: কখনো বেল্ট থামিয়ে হাতে একটা একটা নিতে ইচ্ছে হয়। `stream.iterator()` দেয় `hasNext` আর `next`। স্ট্রিম অন্তহীনও হতে পারে: `Stream.iterate(1, n -> n * 2)`; তখন `limit` দিয়ে থামাতে হয়।
+TECH: Reading log lines as a stream and stopping at the first error: `lines.filter(isError).findFirst()`. || লগের লাইন স্ট্রিমে পড়ে প্রথম ভুলেই থামা: `lines.filter(isError).findFirst()`।
+WARN: An endless stream without `limit` or `findFirst` never comes to an end. || অন্তহীন স্ট্রিমে `limit` বা `findFirst` না দিলে কখনো শেষ হয় না।
+@ m mill 1b iterate: × 2; a card 2a =1 ; b card 3a =2 ; c card 4a =4 ; ~d card 5a =8 ; l sign #b0312a 5b =limit 3; w woman 3b You|আপনি
+> The machine makes numbers without end: 1, 2, 4... || যন্ত্র অন্তহীন সংখ্যা বানায়: ১, ২, ৪... || *a, *b, *c
+> limit(3) stands at the belt: three are enough. || বেল্টে limit(3) দাঁড়িয়ে: তিনটাই যথেষ্ট। || *l
+> 8 is not even made. || ৮ বানানোই হয় না। || *l
+? What keeps the machine from running for ever? || যন্ত্র চিরকাল চলা থামায় কে?
+! l Yes. limit. || ঠিক। limit।
+x m The machine would go on. || যন্ত্র চলতেই থাকত।
+CODE Endless.java
+TERM limit(), skip() | এতটাই, এতটা বাদ | Only the first n; without the first n. | শুধু প্রথম n; প্রথম n বাদে।
+TERM findFirst(), anyMatch() | প্রথমটা, কেউ আছে? | Stops as soon as the answer is clear. | উত্তর পেলেই থামে।

@@ -1,0 +1,4 @@
+javadoc -quiet -d handbook -author -version Price.java
+ls handbook | head -5
+# the finished page for of(int), as plain text:
+@sed -n '/id="of(int)"/,/<\/section>/p' handbook/Price.html | sed 's/<[^>]*>/ /g; s/&nbsp;/ /g' | tr -s ' ' | grep -v '^ *$'

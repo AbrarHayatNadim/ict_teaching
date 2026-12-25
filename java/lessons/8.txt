@@ -1,0 +1,119 @@
+# 8 | Inheritance: what children get from parents | ইনহেরিটেন্স: সন্তান মা-বাবা থেকে যা পায়
+Building a new class on top of an old one, and letting each child answer in its own way. || পুরোনো ক্লাসের ওপর নতুন ক্লাস গড়া, আর প্রতিটা সন্তানকে নিজের মতো সাড়া দিতে দেওয়া।
+
+## 8.1 extends: take over and add · extends: পাও আর যোগ করো
+EN: `class Bus extends Vehicle` means: a bus can do all that a vehicle can, and something more. You write only what is new. A variable of the parent type may hold a child, because a bus is a vehicle.
+BN: `class Bus extends Vehicle` মানে: গাড়ি যা পারে বাস তার সব পারে, আরও কিছু পারে। শুধু নতুনটুকু লিখতে হয়। মা-বাবার ধরনের ভ্যারিয়েবল সন্তানকে ধরতে পারে, কারণ বাসও একটা গাড়ি।
+TECH: Every window in a Java program extends a ready-made window class. Closing, moving and resizing come for free. || জাভার প্রতিটা উইন্ডো একটা তৈরি উইন্ডো ক্লাসকে extend করে। বন্ধ, সরানো, মাপ বদলানো বিনা খরচে আসে।
+WARN: Private members of the parent exist in the child, but the child can't touch them directly. || মা-বাবার private জিনিস সন্তানের মধ্যে আছে, কিন্তু সে সরাসরি ধরতে পারে না।
+@ v car 2b Vehicle|গাড়ি; ~b bus 4b Bus extends Vehicle|Bus extends Vehicle; a card 2a =drive() can drive|চলতে পারে; ~a2 card 4a =drive() inherited|পাওয়া; ~n card 5a =doors new|নতুন; m man 1b You|আপনি
+> A vehicle can drive. That has been written already. || গাড়ি চলতে পারে। এটা আগেই লেখা। || *v, *a
+> A bus is a vehicle: it can drive at once. || বাসও গাড়ি: সে সঙ্গে সঙ্গে চলতে পারে। || +b, +a2, v->b
+> We only write what is new: the doors. || শুধু নতুনটুকু লিখি: দরজা। || +n
+? Which part did we write for the bus? || বাসের জন্য কোনটা লিখলাম?
+! n Yes. Only what is new. || ঠিক। শুধু নতুনটা।
+x a2 That was inherited. || ওটা পাওয়া।
+CODE Vehicles.java
+TERM superclass, subclass | মা-বাবা ও সন্তান ক্লাস | The class you build on, and the one built on it. | যার ওপর গড়া, আর যেটা গড়া হলো।
+TERM extends | এক্সটেন্ডস | "Is a kind of, plus something." | "এক ধরনের, সঙ্গে আরও কিছু।"
+
+## 8.2 super: calling the parent · super: মা-বাবাকে ডাকা
+EN: `super(...)` in the first line of a constructor calls the parent's constructor, so it can prepare its part. `super.name` reaches a parent's member that is covered by one of your own.
+BN: কনস্ট্রাক্টরের প্রথম লাইনে `super(...)` মা-বাবার কনস্ট্রাক্টর ডাকে, যাতে সে নিজের অংশ তৈরি করে। `super.name` দিয়ে মা-বাবার সেই জিনিসে যাওয়া যায়, যেটা নিজেরটা ঢেকে দিয়েছে।
+TECH: Your own error class begins with `super(message);`. The library does the rest. || নিজের ভুলের ক্লাস শুরু হয় `super(message);` দিয়ে। বাকিটা লাইব্রেরি করে।
+WARN: `super(...)` must be the first statement, or it won't compile (Java 11). || `super(...)` প্রথম স্টেটমেন্ট হতে হবে, নইলে কম্পাইল হবে না (জাভা ১১)।
+@ m woman 1b Mother: super|মা: super; c child 3b Rafi|রাফি; ~a cloth 2a clothes: her part|কাপড়: মায়ের অংশ; ~b bag 4b bag: his part|ব্যাগ: নিজের অংশ
+> Rafi gets ready for school. First he calls: super(...) || রাফি স্কুলের জন্য তৈরি হবে। আগে ডাকে: super(...) || c:"Mum, my clothes!|মা, আমার জামা!"
+> Mother does her part first. || মা আগে নিজের অংশ করেন। || +a, *m
+> Then he adds his own: the bag. || তারপর সে নিজেরটা যোগ করে: ব্যাগ। || +b
+? Whose part is done first? || আগে কার অংশ হয়?
+! a Yes. The parent's. || ঠিক। মা-বাবার।
+x b The child's part comes after. || সন্তানের অংশ পরে।
+CODE SuperCall.java
+TERM super(...) | মা-বাবার কনস্ট্রাক্টর | Calls the parent's constructor, in the first line. | প্রথম লাইনে মা-বাবার কনস্ট্রাক্টর ডাকে।
+TERM super.member | মা-বাবার জিনিস | Reaches a member covered by your own. | নিজেরটায় ঢাকা পড়া জিনিসে যায়।
+
+## 8.3 Grandmother, mother, daughter · দাদি, মা, মেয়ে
+EN: Inheritance can go through many levels. When you build the youngest, the constructors run from the oldest down: first the grandmother's, then the mother's, then the daughter's. A house is also built from the foundation up.
+BN: ইনহেরিটেন্স অনেক স্তরে যেতে পারে। সবচেয়ে ছোটটা বানালে কনস্ট্রাক্টর চলে বড় থেকে ছোট: আগে দাদির, তারপর মায়ের, তারপর মেয়ের। বাড়িও ভিত থেকে ওপরে ওঠে।
+TECH: A `JButton` in Swing has five ancestors above it. It has inherited hundreds of methods. || Swing-এর `JButton`-এর ওপরে পাঁচ পূর্বপুরুষ। সে শত শত মেথড পেয়েছে।
+WARN: Java allows only one parent class. For more abilities take interfaces (chapter 9). || জাভায় মা-বাবা ক্লাস একটাই। আরও ক্ষমতা লাগলে ইন্টারফেস (অধ্যায় ৯)।
+@ a woman 1b Grandmother|দাদি; b woman #2f7d5b 3b Mother|মা; c girl 5b Daughter|মেয়ে; ~x card 1a =1 first|আগে; ~y card 3a =2 then|তারপর; ~z card 5a =3 last|শেষে
+> new Daughter(): who is ready first? || new Daughter(): কে আগে তৈরি হয়? || *c
+> The grandmother's constructor. || দাদির কনস্ট্রাক্টর। || +x
+> Then the mother's. || তারপর মায়ের। || +y
+> The daughter's comes last. She stands on both. || মেয়েরটা শেষে। সে দুজনের ওপর দাঁড়িয়ে। || +z
+? Whose constructor runs first? || কার কনস্ট্রাক্টর আগে চলে?
+! a Yes. From the top down. || ঠিক। ওপর থেকে নিচে।
+x c She comes last. || তারটা শেষে।
+CODE Generations.java
+TERM multilevel hierarchy | কয়েক স্তরের পরিবার | A child class that is itself a parent. | যে সন্তান ক্লাস নিজেও মা-বাবা।
+TERM constructor chain | কনস্ট্রাক্টরের শিকল | Constructors run from the oldest ancestor down. | সবচেয়ে বড় পূর্বপুরুষ থেকে নিচে চলে।
+
+## 8.4 Each in its own way: overriding · যে যার মতো: ওভাররাইডিং
+EN: A child may write its own version of a parent's method. Call `speak()` on an animal and a cat says one thing, a cow another. Java looks at the real object, not at the kind of the variable, and it decides while running.
+BN: সন্তান মা-বাবার মেথডের নিজের সংস্করণ লিখতে পারে। প্রাণীর ওপর `speak()` ডাকলে বিড়াল এক কথা বলে, গরু আরেক। জাভা দেখে আসল অবজেক্ট, ভ্যারিয়েবলের ধরন নয়, আর ঠিক করে চলার সময়।
+TECH: A drawing program calls `shape.draw()` for a thousand shapes. New shapes can be added later, and this line never changes. || আঁকার প্রোগ্রাম হাজার আকৃতির জন্য `shape.draw()` ডাকে। পরে নতুন আকৃতি যোগ হলেও এই লাইন বদলায় না।
+WARN: Write `@Override` above it. Then the compiler tells you if you mistyped the name. || ওপরে `@Override` লিখুন। নামে ভুল হলে কম্পাইলার জানাবে।
+@ f woman 1b Farmer|কৃষাণী; a cow 3b Cow|গরু; b child 4b Child|বাচ্চা; c bell 5b Bell|ঘণ্টা; s sign 2a =speak() one word|এক কথা
+> One command for all: speak()! || সবার জন্য এক আদেশ: speak()! || *s
+> The cow answers in its own way. || গরু নিজের মতো সাড়া দেয়। || a:"Moo!|হাম্বা!"
+> The child, too. || বাচ্চাও। || b:"Hello!|হ্যালো!"
+> And the bell. The farmer needn't know who stands there. || ঘণ্টাও। কে দাঁড়িয়ে, কৃষাণীর জানার দরকার নেই। || c:"Ding!|ঢং!"
+? What is the same for all of them? || সবার জন্য কোনটা এক?
+! s Yes. The call. || ঠিক। ডাকটা।
+x a The answer is its own. || সাড়াটা নিজের।
+CODE Animals.java
+TERM overriding | ওভাররাইডিং | The child's own version of a parent's method. | মা-বাবার মেথডের সন্তানের নিজের সংস্করণ।
+TERM dynamic method dispatch | চলার সময় বাছাই | The real object decides which version runs. | কোন সংস্করণ চলবে, ঠিক করে আসল অবজেক্ট।
+TERM @Override | ওভাররাইড চিহ্ন | "Check that this really replaces a parent's method." | "মিলিয়ে দেখো, সত্যিই মা-বাবার মেথড বদলাচ্ছে।"
+
+## 8.5 A plan with gaps: abstract · ফাঁকা রাখা নকশা: abstract
+EN: Sometimes the parent knows that something must exist, but not how. `abstract double area();` has no body. The class itself is then abstract, too: you can't build it, only its children, and they must fill the gap.
+BN: কখনো মা-বাবা জানে কিছু একটা থাকতেই হবে, কিন্তু কীভাবে তা জানে না। `abstract double area();`-র শরীর নেই। ক্লাসটাও তখন abstract: সেটা বানানো যায় না, শুধু সন্তানদের যায়, আর তাদের ফাঁকা ভরতেই হয়।
+TECH: A payment system has `abstract boolean pay(int amount)`. Card, bKash and cash each fill it in differently. || পেমেন্ট সিস্টেমে থাকে `abstract boolean pay(int amount)`। কার্ড, বিকাশ, নগদ, যে যার মতো পূরণ করে।
+WARN: `new Shape()` for an abstract class is an error, but `Shape s = new Circle(2);` is fine. || abstract ক্লাসে `new Shape()` ভুল, তবে `Shape s = new Circle(2);` ঠিক আছে।
+@ f form 3a form: area = ?|ফর্ম: ক্ষেত্রফল = ?; w woman 1b Teacher|আপা; a man 3b Circle|বৃত্ত; b man #2f7d5b 5b Rectangle|আয়ত; ~x card 4a =πr² filled|পূরণ; ~y card 5a =w×h filled|পূরণ
+> The form demands an area. How? It doesn't say. || ফর্ম ক্ষেত্রফল চায়। কীভাবে, বলে না। || *f
+> The circle fills in its own formula. || বৃত্ত নিজের সূত্র লেখে। || +x, *a
+> The rectangle another one. || আয়ত অন্যটা। || +y, *b
+> The empty form alone is worth nothing: no new Shape(). || খালি ফর্মের দাম নেই: new Shape() চলে না। || *f
+? Which one can't be built with new? || কোনটা new দিয়ে বানানো যায় না?
+! f Yes. The abstract class. || ঠিক। abstract ক্লাস।
+x a The circle has filled in everything. || বৃত্ত সব পূরণ করেছে।
+CODE Shapes.java
+TERM abstract method | অ্যাবস্ট্রাক্ট মেথড | A method without a body. The children must write it. | শরীর ছাড়া মেথড। সন্তানদের লিখতেই হবে।
+TERM abstract class | অ্যাবস্ট্রাক্ট ক্লাস | A class you can't build directly. | যে ক্লাস সরাসরি বানানো যায় না।
+
+## 8.6 Don't touch: final methods and classes · হাত দেবেন না: final মেথড ও ক্লাস
+EN: `final` before a method forbids children to change it. `final` before a class forbids children altogether. `String` is such a class, so nobody can build a false String.
+BN: মেথডের আগে `final` মানে সন্তান সেটা বদলাতে পারবে না। ক্লাসের আগে `final` মানে সন্তানই হবে না। `String` এমন ক্লাস, তাই কেউ নকল String বানাতে পারে না।
+TECH: `final boolean checkPassword(...)` makes sure that no later class can simply answer "true". || `final boolean checkPassword(...)` নিশ্চিত করে, পরের কোনো ক্লাস যেন শুধু "সত্য" বলে না দেয়।
+WARN: `abstract` and `final` together make no sense: one demands children, the other forbids them. || `abstract` আর `final` একসঙ্গে অর্থহীন: একটা সন্তান চায়, অন্যটা মানা করে।
+@ m woman 1b Mother|মা; r open 2b family recipe|পারিবারিক রেসিপি; l lock 2a final; s salt 3b spices: free|মসলা: ইচ্ছেমতো; c girl 5b Daughter|মেয়ে
+> The spices you may change as you like. || মসলা ইচ্ছেমতো বদলাতে পারো। || *s
+> But this recipe is final. It stays as it is. || কিন্তু এই রেসিপি final। যেমন আছে তেমন থাকবে। || *l, *r
+> The daughter may use it, but not change it. || মেয়ে ব্যবহার করতে পারে, বদলাতে নয়। || c:"Understood.|বুঝেছি।"
+? What may the daughter change? || মেয়ে কোনটা বদলাতে পারে?
+! s Yes. This one is not final. || ঠিক। এটা final নয়।
+x r That is final. || ওটা final।
+CODE Recipe.java
+TERM final method | ফাইনাল মেথড | Can't be overridden. | ওভাররাইড করা যায় না।
+TERM final class | ফাইনাল ক্লাস | Can't be extended. | extend করা যায় না।
+
+## 8.7 The mother of all classes: Object · সব ক্লাসের মা: Object
+EN: If a class has no parent, Java gives it one: `Object`. So every object has a few skills from birth: `toString()` tells what it is, `equals()` compares, `hashCode()` gives a number for quick finding, `getClass()` names its class.
+BN: ক্লাসের মা-বাবা না থাকলে জাভা দেয় একজন: `Object`। তাই প্রতিটা অবজেক্ট জন্ম থেকে কিছু পারে: `toString()` বলে সে কী, `equals()` মেলায়, `hashCode()` দ্রুত খোঁজার নম্বর দেয়, `getClass()` ক্লাসের নাম বলে।
+TECH: If you override `equals`, override `hashCode` as well. Otherwise a `HashMap` won't find your object again. || `equals` ওভাররাইড করলে `hashCode`-ও করুন। নইলে `HashMap` আপনার অবজেক্ট আর খুঁজে পাবে না।
+WARN: Printing an object without its own `toString` shows something like `Point@1b6d3586`. || নিজের `toString` না থাকলে ছাপালে আসে `Point@1b6d3586`-এর মতো কিছু।
+@ o tree 3a Object; a cow 1b Animal; b bus 2b Vehicle; c book 4b String; d house 5b House
+> Look up any family tree: at the top there is always Object. || যেকোনো বংশলতিকা দেখুন: ওপরে সবসময় Object। || *o
+> Animals, buses, texts, houses: all of them have it as an ancestor. || প্রাণী, বাস, লেখা, বাড়ি: সবার পূর্বপুরুষ সে। || a->o, b->o, c->o, d->o
+> So all of them understand toString(). || তাই সবাই toString() বোঝে। || *a, *b, *c, *d
+? Who is the ancestor of every class? || সব ক্লাসের পূর্বপুরুষ কে?
+! o Yes. Object. || ঠিক। Object।
+x c String has Object as its parent, too. || String-এর মা-বাবাও Object।
+CODE ObjectDemo.java
+TERM Object | অবজেক্ট ক্লাস | The ancestor of all classes. | সব ক্লাসের পূর্বপুরুষ।
+TERM toString() | লেখা বানানো | What the object says about itself. | অবজেক্ট নিজের সম্পর্কে যা বলে।
+TERM equals(), hashCode() | মেলানো ও নম্বর | Same contents? And a number that fits to it. | ভেতরটা এক কি না, আর তার সঙ্গে মেলা নম্বর।

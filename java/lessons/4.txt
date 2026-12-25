@@ -1,0 +1,103 @@
+# 4 | Operators: the working signs | অপারেটর: কাজের চিহ্নগুলো
+Plus, minus, comparing, deciding, and playing with single bits. || যোগ, বিয়োগ, তুলনা, সিদ্ধান্ত, আর একেকটা বিট নিয়ে খেলা।
+
+## 4.1 Calculating, and the rest: % · হিসাব, আর ভাগশেষ: %
+EN: `+ - * /` work as at school, with one trap: a whole number divided by a whole number gives a whole number. `7 / 2` is 3. The sign `%` gives what is left over: `7 % 2` is 1.
+BN: `+ - * /` স্কুলের মতোই, একটা ফাঁদ বাদে: পূর্ণ সংখ্যাকে পূর্ণ সংখ্যা দিয়ে ভাগ দিলে পূর্ণ সংখ্যাই হয়। `7 / 2` হলো ৩। `%` দেয় ভাগশেষ: `7 % 2` হলো ১।
+TECH: `%` is everywhere: even or odd (`n % 2`), clocks (`hour % 12`), taking turns between servers (`request % 3`). || `%` সবখানে: জোড় না বিজোড় (`n % 2`), ঘড়ি (`hour % 12`), সার্ভারের পালা (`request % 3`)।
+WARN: Dividing a whole number by 0 throws `ArithmeticException`. With `double` you get `Infinity` instead. || পূর্ণ সংখ্যাকে ০ দিয়ে ভাগ দিলে `ArithmeticException`। `double` হলে আসে `Infinity`।
+@ g woman 1b Grandma|দাদি; m mango 2a 7 mangoes|৭টা আম; a child 3b Rafi|রাফি; b girl 5b Mitu|মিতু; ~x card 3a =3 7/2; ~y card 5a =3 7/2; ~r basket 2b left over|বাকি
+> Seven mangoes for two children. || দুই বাচ্চার জন্য সাতটা আম। || *m
+> Each gets three: 7 / 2 is 3. || প্রত্যেকে পেল তিনটা: 7 / 2 হলো ৩। || +x, +y
+> One is left: 7 % 2 is 1. || একটা বাকি: 7 % 2 হলো ১। || -m, +r, *r
+? Which one shows 7 % 2? || 7 % 2 কোনটা?
+! r Yes. What is left over. || ঠিক। যা বাকি রইল।
+x x That is 7 / 2. || ওটা 7 / 2।
+CODE Mangoes.java
+TERM arithmetic operators | হিসাবের চিহ্ন | `+ - * / %` | `+ - * / %`
+TERM modulus % | ভাগশেষ | What is left after dividing. | ভাগের পরে যা থাকে।
+TERM integer division | পূর্ণ সংখ্যার ভাগ | The part after the point is dropped. | দশমিকের পরের অংশ বাদ যায়।
+
+## 4.2 Short ways: += and ++ · ছোট পথ: += আর ++
+EN: `money += 50` means `money = money + 50`. `n++` adds one. If you use the value at the same moment, the place matters: `n++` gives the old value and then adds, `++n` adds first.
+BN: `money += 50` মানে `money = money + 50`। `n++` এক বাড়ায়। একই সময়ে মানটাও নিলে জায়গাটা জরুরি: `n++` আগে পুরোনো মান দেয়, পরে বাড়ায়; `++n` আগে বাড়ায়।
+TECH: Every counter in a program is a `++`: page views, likes, unread messages. || প্রোগ্রামের প্রতিটা গোনার পেছনে `++`: পাতা দেখা, লাইক, না পড়া বার্তা।
+WARN: Clever lines like `a = b++ + ++b` confuse everybody. Write two lines. || `a = b++ + ++b`-এর মতো চালাকি সবাইকে গোলমালে ফেলে। দুই লাইনে লিখুন।
+@ a man 1a Rafi: n++|রাফি: n++; b woman 1b Mitu: ++m|মিতু: ++m; n tin 3a =5 n; m tin 3b =5 m; ~x card 5a =5 got|পেল; ~y card 5b =6 got|পেল
+> Both counters stand at 5. || দুই গণনাই ৫। || *n, *m
+> Rafi takes first, then adds: he got 5, n is now 6. || রাফি আগে নেয়, পরে বাড়ায়: পেল ৫, n এখন ৬। || +x, n=6
+> Mitu adds first, then takes: she got 6. || মিতু আগে বাড়ায়, পরে নেয়: পেল ৬। || m=6, +y
+? Who got the old value? || কে পুরোনো মান পেল?
+! x Yes. n++ gives the old value. || ঠিক। n++ পুরোনো মান দেয়।
+x y ++m adds first. || ++m আগে বাড়ায়।
+CODE Shortcuts.java
+TERM compound assignment | যৌথ বসানো | `+= -= *= /= %=`: calculate and store in one step. | `+= -= *= /= %=`: এক ধাপে হিসাব ও রাখা।
+TERM increment, decrement | এক বাড়ানো, কমানো | `++` and `--`. | `++` আর `--`।
+
+## 4.3 Eight switches in one number: & | ^ ~ · এক সংখ্যায় আটটা সুইচ
+EN: Inside, a number is a row of switches, on (1) or off (0). `&` keeps what is on in both, `|` what is on in at least one, `^` what is different, and `~` turns every switch over.
+BN: ভেতরে সংখ্যা হলো সুইচের সারি, চালু (১) বা বন্ধ (০)। `&` রাখে যা দুটোতেই চালু, `|` যা অন্তত একটাতে চালু, `^` যা আলাদা, আর `~` সব সুইচ উল্টে দেয়।
+TECH: Permissions work like this: READ = 4, WRITE = 2, RUN = 1. The number 6 means "read and write". || অনুমতি এভাবে চলে: পড়া = ৪, লেখা = ২, চালানো = ১। ৬ মানে "পড়া আর লেখা"।
+WARN: `if (rights & READ)` works in C but not in Java. Write `(rights & READ) != 0`. || `if (rights & READ)` C-তে চলে, জাভায় নয়। লিখুন `(rights & READ) != 0`।
+@ m man 1b Father|বাবা; a bulb 2a 4: read|৪: পড়া; b bulb! 3a 2: write|২: লেখা; c bulb! 4a 1: run|১: চালানো; ~b2 bulb 3b 2: write|২: লেখা; n tin 5b =4 rights|অনুমতি
+> Three switches. Only the first is on: the number is 4. || তিনটা সুইচ। শুধু প্রথমটা চালু: সংখ্যা ৪। || *a, *n
+> Turn on "write" with | 2. Nothing else changes. || | 2 দিয়ে "লেখা" চালু। আর কিছু বদলায় না। || -b, b2>3a, n=6
+> Ask with & 1: is "run" on? No, it gives 0. || & 1 দিয়ে জিজ্ঞেস: "চালানো" চালু? না, ০ আসে। || *c
+? Which switch did | 2 turn on? || | 2 কোন সুইচ চালু করল?
+! b2 Yes. The switch worth 2. || ঠিক। ২-এর সুইচ।
+x a That was on before. || ওটা আগেই চালু ছিল।
+x c That is still off. || ওটা এখনো বন্ধ।
+CODE Rights.java
+TERM bit | বিট | One switch: 0 or 1. | একটা সুইচ: ০ বা ১।
+TERM bitwise operators | বিটের চিহ্ন | `& \| ^ ~` work on every bit. | `& \| ^ ~` প্রতিটা বিটে কাজ করে।
+
+## 4.4 Moving the bits: << >> >>> · বিট সরানো: << >> >>>
+EN: `<<` pushes all bits to the left; each step doubles the number. `>>` pushes to the right and halves it, keeping the minus sign. `>>>` also pushes right but always fills with 0.
+BN: `<<` সব বিট বাঁয়ে ঠেলে; প্রতি ধাপে সংখ্যা দ্বিগুণ। `>>` ডানে ঠেলে, অর্ধেক হয়, মাইনাস চিহ্ন থাকে। `>>>`-ও ডানে ঠেলে, তবে সবসময় ০ দিয়ে ভরে।
+TECH: A colour is packed as `red << 16 | green << 8 | blue`: three small numbers in one `int`. || রং এভাবে প্যাক করা হয়: `red << 16 | green << 8 | blue`: এক `int`-এ তিনটা ছোট সংখ্যা।
+WARN: Pushing too far. The bits that fall off at the end are gone. || বেশি ঠেলা। শেষ প্রান্তে যা পড়ে যায়, তা আর ফেরে না।
+@ w woman 1a You|আপনি; a cell 1b =0 8; b cell 2b =0 4; c cell 3b =1 2; d cell 4b =1 1; n tin 5a =3 number|সংখ্যা
+> 0011: a 2 and a 1 are on. That is 3. || 0011: ২ আর ১ চালু। মানে ৩। || *c, *d
+> << 1 : everybody one place to the left, a 0 comes in. || << 1 : সবাই এক ঘর বাঁয়ে, ডানে ঢোকে ০। || b=1, c=1, d=0, n=6
+> 0110 is 6: doubled! || 0110 হলো ৬: দ্বিগুণ! || *n
+> Once more: 1100 is 12. || আরেকবার: 1100 হলো ১২। || a=1, b=1, c=0, n=12
+? What does << 1 do to the number? Tap it. || << 1 সংখ্যাটাকে কী করে? ছুঁয়ে দেখান।
+! n Yes. It doubles. || ঠিক। দ্বিগুণ করে।
+x d This place gets a 0. || এই ঘরে ০ আসে।
+CODE Shifts.java
+TERM left shift << | বাঁয়ে সরানো | Moves bits left; doubles for each step. | বিট বাঁয়ে; প্রতি ধাপে দ্বিগুণ।
+TERM right shift >> | ডানে সরানো | Moves bits right and keeps the sign. | বিট ডানে, চিহ্ন একই থাকে।
+TERM unsigned right shift >>> | চিহ্ন ছাড়া ডানে | Moves bits right and fills with zeros. | বিট ডানে, ফাঁকায় শূন্য।
+
+## 4.5 Comparing and deciding: == && || ! · তুলনা আর সিদ্ধান্ত
+EN: `== != < > <= >=` compare and give true or false. `&&` means "and", `||` means "or", `!` means "not". `&&` is lazy in a good way: if the first part is false, it doesn't look at the second.
+BN: `== != < > <= >=` তুলনা করে, দেয় সত্য বা মিথ্যা। `&&` মানে "এবং", `||` মানে "অথবা", `!` মানে "না"। `&&` ভালো অর্থে অলস: প্রথমটা মিথ্যা হলে দ্বিতীয়টা দেখেই না।
+TECH: `if (user != null && user.isActive())` is safe, because the second question is asked only if there is a user. || `if (user != null && user.isActive())` নিরাপদ, কারণ ব্যবহারকারী থাকলেই দ্বিতীয় প্রশ্নটা হয়।
+WARN: `=` stores, `==` compares. `if (x = 5)` does not even compile in Java. || `=` রাখে, `==` মেলায়। `if (x = 5)` জাভায় কম্পাইলই হয় না।
+@ g guard 1b Doorman|দারোয়ান; a sign 2a =ticket? question 1|প্রশ্ন ১; b sign 4a =age>5? question 2|প্রশ্ন ২; c child 2b Visitor|অতিথি; ~x no 3b stop|থামো; ~d bulb 4b not needed|দরকার নেই
+> To go in you need a ticket && age over 5. || ঢুকতে লাগে টিকিট && বয়স ৫-এর বেশি। || *a, *b
+> First question: a ticket? No. || প্রথম প্রশ্ন: টিকিট? না। || *a, +x
+> The answer is clear already. He doesn't ask the age at all. || উত্তর পরিষ্কার। বয়স আর জিজ্ঞেসই করে না। || +d, g:"No ticket, no entry.|টিকিট নেই, ঢোকা নেই।"
+? Which question was never asked? || কোন প্রশ্ন করাই হলো না?
+! b Yes. && stops at the first "no". || ঠিক। প্রথম "না"-তেই && থামে।
+x a This one was asked first. || এটা আগে করা হয়েছে।
+CODE Entry.java
+TERM relational operators | তুলনার চিহ্ন | `== != < > <= >=` give a boolean. | `== != < > <= >=` দেয় boolean।
+TERM short-circuit && and \|\| | আগেই থামা | The second part is skipped if the first already decides. | প্রথমটাতেই উত্তর হলে দ্বিতীয়টা দেখে না।
+TERM & and \| with booleans | সবটা দেখা | The same answer, but both sides are always worked out. | উত্তর একই, তবে দুই পাশই সবসময় হিসাব হয়।
+
+## 4.6 A small question in one line, and who goes first · এক লাইনের ছোট প্রশ্ন, আর কে আগে
+EN: `a > b ? a : b` asks a question and takes one of two values. In longer lines `*` and `/` go before `+` and `-`, then comes comparing, then `&&`, then `||`, and `=` is last. When in doubt, use brackets.
+BN: `a > b ? a : b` প্রশ্ন করে দুই মানের একটা নেয়। লম্বা লাইনে `*` আর `/` আগে, তারপর `+` আর `-`, তারপর তুলনা, তারপর `&&`, তারপর `||`, আর `=` সবার শেষে। সন্দেহ হলে বন্ধনী দিন।
+TECH: `count + (count == 1 ? " item" : " items")` is how shops write "1 item" and "2 items". || `count + (count == 1 ? " item" : " items")` দিয়ে দোকান লেখে "1 item" আর "2 items"।
+WARN: Putting one `?` inside another. Three levels deep nobody can read it. Use `if`. || এক `?`-এর ভেতর আরেকটা। তিন স্তর হলে কেউ পড়তে পারে না। `if` নিন।
+@ m woman 1b Mother|মা; r cloud 2a rain?|বৃষ্টি?; u umbrella 3b yes: umbrella|হ্যাঁ: ছাতা; g glasses 4b no: sunglasses|না: রোদচশমা; b bag 5b bag|ব্যাগ
+> rain ? umbrella : sunglasses || rain ? umbrella : sunglasses || *r, *u, *g
+> It rains. Take what stands before the colon. || বৃষ্টি হচ্ছে। কোলনের আগেরটা নিন। || u>5a, *b
+> Only one of the two goes into the bag. || দুটোর একটাই ব্যাগে যায়। || *g
+? If it is dry, what goes into the bag? || শুকনো থাকলে ব্যাগে কী যায়?
+! g Yes. The part after the colon. || ঠিক। কোলনের পরেরটা।
+x u That is for "true". || ওটা "সত্য" হলে।
+CODE Choose.java
+TERM ternary operator ?: | তিন অংশের চিহ্ন | question ? value if true : value if false | প্রশ্ন ? সত্য হলে মান : মিথ্যা হলে মান
+TERM precedence | অগ্রাধিকার | Which sign is worked out first. | কোন চিহ্নের কাজ আগে।

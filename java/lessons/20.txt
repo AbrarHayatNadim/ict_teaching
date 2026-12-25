@@ -1,0 +1,118 @@
+# 20 | More helpers: java.util | আরও সাহায্যকারী: java.util
+Dates, random numbers, reading input, neat printing, and the box that may be empty. || তারিখ, এলোমেলো সংখ্যা, ইনপুট পড়া, সুন্দর ছাপা, আর যে বাক্স খালি হতে পারে।
+
+## 20.1 Cutting words and rows of bits · শব্দ কাটা আর বিটের সারি
+EN: `StringTokenizer` cuts a text into pieces at signs you name. It is the old way; `split` is the newer one. A `BitSet` is a long row of yes-or-no switches that takes very little space.
+BN: `StringTokenizer` আপনার বলা চিহ্নে লেখা টুকরো করে। এটা পুরোনো উপায়; নতুনটা `split`। `BitSet` হলো হ্যাঁ-না সুইচের লম্বা সারি, জায়গা খুব কম নেয়।
+TECH: One million "seen or not seen" answers fit into about 125 KB with a BitSet. || BitSet-এ দশ লাখ "দেখেছি কি না" উত্তর ধরে প্রায় ১২৫ কেবিতে।
+WARN: Two separators in a row: a StringTokenizer skips the empty piece, `split` keeps it. || পাশাপাশি দুই চিহ্ন: StringTokenizer খালি টুকরো বাদ দেয়, `split` রাখে।
+@ w woman 1b Cutter|কাটেন যিনি; a sign 2a =a;b one text|এক লেখা; ~x card 3a =a ; ~y card 4a =b ; p bulb 2b day 0|দিন ০; q bulb! 3b day 1|দিন ১; r bulb! 4b day 2|দিন ২; ~r2 bulb 5b day 2|দিন ২
+> Text with a sign between. || মাঝে চিহ্ন দেওয়া লেখা। || *a
+> The tokenizer gives one piece after the other. || টোকেনাইজার একে একে টুকরো দেয়। || +x, +y
+> Below, a BitSet: a switch for each day. Was the shop open? || নিচে BitSet: প্রতিদিনের একটা সুইচ। দোকান খোলা ছিল? || *p, *q, *r
+> set(2): switch number 2 goes on. || set(2): ২ নম্বর সুইচ চালু। || -r, r2>4b
+? Which day is still off? || কোন দিন এখনো বন্ধ?
+! q Yes. Bit 1. || ঠিক। বিট ১।
+x r2 This one was switched on. || এটা চালু হয়েছে।
+CODE Pieces2.java
+TERM token | টোকেন | One piece of a cut text. | কাটা লেখার একটা টুকরো।
+TERM BitSet | বিটসেট | A row of bits that grows by itself. | নিজে বাড়া বিটের সারি।
+
+## 20.2 A box that may be empty: Optional · যে বাক্স খালি হতে পারে: Optional
+EN: A method that perhaps finds nothing should not return `null`, but an `Optional`: a box that says on the outside "maybe empty". You ask `isPresent()`, or say at once what to do otherwise: `orElse("nobody")`.
+BN: যে মেথড হয়তো কিছু পাবে না, সে `null` না দিয়ে দিক `Optional`: একটা বাক্স, গায়ে লেখা "খালি হতে পারে"। জিজ্ঞেস করুন `isPresent()`, বা সঙ্গে সঙ্গে বলুন না থাকলে কী হবে: `orElse("nobody")`।
+TECH: `customers.findById(7)` in Spring returns an Optional. You can't forget the case "not found". || Spring-এ `customers.findById(7)` দেয় Optional। "পাওয়া যায়নি" ভুলে যাওয়ার উপায় নেই।
+WARN: `get()` on an empty box throws `NoSuchElementException`. || খালি বাক্সে `get()` দিলে `NoSuchElementException`।
+@ w woman 1b You|আপনি; p guard 3b find()|find(); a gift 2a full box|ভরা বাক্স; b basket 5a empty box|খালি বাক্স; ~o card 5b =nobody orElse
+> "Find Rina!" You get a box, and inside is Rina. || "রিনাকে খোঁজো!" পেলেন বাক্স, ভেতরে রিনা। || *a
+> "Find Zorro!" You also get a box. It is empty. || "জোরোকে খোঁজো!" এবারও বাক্স। খালি। || *b
+> No nasty surprise: you said before what to take then. || বিপদ নেই: আগেই বলে রেখেছেন তখন কী নেবেন। || +o
+? What does orElse give for the empty box? || খালি বাক্সে orElse কী দেয়?
+! o Yes. Your replacement. || ঠিক। আপনার বিকল্প।
+x a That one was full. || ওটা ভরা ছিল।
+CODE Maybe.java
+TERM Optional | হয়তো আছে | A box that holds a value or nothing. | যে বাক্সে মান আছে, বা নেই।
+TERM orElse() | নইলে এটা | The value to take if the box is empty. | বাক্স খালি হলে যে মান নেবেন।
+
+## 20.3 Date, Calendar, Locale and money · Date, Calendar, Locale ও টাকা
+EN: `Date` is a moment, `Calendar` splits it into year, month and day and can calculate. `TimeZone` knows the time in other places. `Locale` says for which country and language something is printed. For new programs take `java.time` (30.5).
+BN: `Date` একটা মুহূর্ত, `Calendar` সেটা বছর, মাস, দিনে ভাগ করে, হিসাবও পারে। `TimeZone` অন্য জায়গার সময় জানে। `Locale` বলে কোন দেশ আর ভাষার জন্য ছাপা হবে। নতুন প্রোগ্রামে `java.time` নিন (৩০.৫)।
+TECH: The same number is 1,234.5 in English and 1.234,5 in German. Locale decides. || একই সংখ্যা ইংরেজিতে 1,234.5, জার্মানে 1.234,5। ঠিক করে Locale।
+WARN: In `Calendar` months count from 0: December is 11. || `Calendar`-এ মাস গোনা ০ থেকে: ডিসেম্বর ১১।
+@ c calendar 2b 16 Dec 1971|১৬ ডিসেম্বর ১৯৭১; m card 2a =11 MONTH; k clock 3b Dhaka|ঢাকা; l clock 4b London|লন্ডন; x card 3a =12:00 ; y card 4a =6:00 ; w woman 1b You|আপনি
+> A day in the calendar. The month says 11, but it is December. || ক্যালেন্ডারে একটা দিন। মাসে লেখা ১১, কিন্তু ডিসেম্বর। || *c, *m
+> Noon in Dhaka... || ঢাকায় দুপুর... || *k, *x
+> ...is still six in the morning in London. TimeZone knows. || ...লন্ডনে তখনো সকাল ছয়টা। TimeZone জানে। || *l, *y
+? Which value is counted from 0? || কোন মান ০ থেকে গোনা?
+! m Yes. The month. || ঠিক। মাস।
+x x The hour is normal. || ঘণ্টা স্বাভাবিক।
+CODE OldDates.java
+TERM Date, Calendar | তারিখ, ক্যালেন্ডার | The old classes for time. | সময়ের পুরোনো ক্লাস।
+TERM TimeZone | সময় অঞ্চল | The clock of a region. | কোনো অঞ্চলের ঘড়ি।
+TERM Locale | দেশ ও ভাষা | How numbers, dates and texts look somewhere. | কোথায় সংখ্যা, তারিখ, লেখা কেমন দেখায়।
+
+## 20.4 Dice and alarm clock: Random and Timer · ছক্কা আর অ্যালার্ম: Random ও Timer
+EN: `Random` throws dice: `nextInt(6) + 1`. With the same seed the same row comes again. A `Timer` does a `TimerTask` later, once or again and again.
+BN: `Random` ছক্কা মারে: `nextInt(6) + 1`। একই সিড দিলে একই সারি আবার আসে। `Timer` একটা `TimerTask` পরে করে, একবার বা বারবার।
+TECH: For passwords and lottery numbers use `SecureRandom`. `Random` can be predicted. || পাসওয়ার্ড আর লটারির জন্য `SecureRandom` নিন। `Random` আগাম বলা যায়।
+WARN: A Timer keeps the program alive until you call `cancel()`. || `cancel()` না ডাকা পর্যন্ত Timer প্রোগ্রামকে চালু রাখে।
+@ d card 2a =4 dice|ছক্কা; r mill 2b Random; t bell 4a TimerTask; c clock 4b Timer; w woman 1b You|আপনি; ~x lock 5b cancel()
+> nextInt(6) gives 0 to 5. Add 1, and it is a dice. || nextInt(6) দেয় ০ থেকে ৫। ১ যোগ করলেই ছক্কা। || *r, *d
+> Throw again. || আবার মারুন। || d=1
+> The Timer rings after the time you set. || Timer আপনার বলা সময় পরে বাজে। || *c, *t
+> cancel(): the clock is switched off. || cancel(): ঘড়ি বন্ধ। || +x
+? What stops the Timer for good? || Timer একেবারে থামায় কে?
+! x Yes. cancel(). || ঠিক। cancel()।
+x t That is the job. || ওটা কাজটা।
+CODE* DiceTimer.java
+TERM Random | র‍্যান্ডম | Makes numbers that look like chance. | দেখতে এলোমেলো সংখ্যা বানায়।
+TERM Timer, TimerTask | টাইমার | A clock and the job it does later. | ঘড়ি, আর পরে করার কাজ।
+
+## 20.5 Neat forms: Formatter · সুন্দর ফর্ম: Formatter
+EN: `String.format` and `printf` use the same signs. `%d` whole numbers, `%.2f` two digits after the point, `%s` text, `%n` new line. Between `%` and the letter you can put a width, `-` for left, `0` for zeros, `,` for thousands.
+BN: `String.format` আর `printf` একই চিহ্ন ব্যবহার করে। `%d` পূর্ণ সংখ্যা, `%.2f` দশমিকের পর দুই ঘর, `%s` লেখা, `%n` নতুন লাইন। `%` আর অক্ষরের মাঝে বসে ঘরের মাপ, বাঁয়ের জন্য `-`, শূন্যের জন্য `0`, হাজারের জন্য `,`।
+TECH: Invoice number `String.format("INV-%05d", 42)` gives INV-00042. || ইনভয়েস নম্বর `String.format("INV-%05d", 42)` দেয় INV-00042।
+WARN: `%d` with a double throws `IllegalFormatConversionException`. || double-এর সঙ্গে `%d` দিলে `IllegalFormatConversionException`।
+@ m man 1b Clerk|কেরানি; a card 2b =42 number|সংখ্যা; f stamp 2a "%05d"; ~r sign 3a =00042 result|ফল; b card 4b =1234567 number|সংখ্যা; g stamp 4a "%,d"; ~s sign 5a =1,234,567 result|ফল
+> The form %05d: five places, filled with zeros. || ফর্ম %05d: পাঁচ ঘর, শূন্য দিয়ে ভরা। || *f, *a
+> 42 becomes 00042. || ৪২ হলো 00042। || +r
+> The form %,d puts commas in. || ফর্ম %,d কমা বসায়। || *g, *b, +s
+? Which form fills with zeros? || কোন ফর্ম শূন্য দিয়ে ভরে?
+! f Yes. The 0 before the width. || ঠিক। মাপের আগের 0।
+x g That one makes commas. || ওটা কমা দেয়।
+CODE Forms.java
+TERM format specifier | ফর্মের চিহ্ন | `%` + width + letter. | `%` + মাপ + অক্ষর।
+TERM Formatter | ফরম্যাটার | The class behind printf and String.format. | printf আর String.format-এর পেছনের ক্লাস।
+TERM argument index | কোন নম্বর মান | `%2$s`: take the second value. | `%2$s`: দ্বিতীয় মানটা নাও।
+
+## 20.6 The patient reader: Scanner · ধৈর্যশীল পাঠক: Scanner
+EN: A `Scanner` reads words, numbers and lines from the keyboard, a file or a text. Always ask before you take: `hasNextInt()`, then `nextInt()`.
+BN: `Scanner` কিবোর্ড, ফাইল বা লেখা থেকে শব্দ, সংখ্যা, লাইন পড়ে। নেওয়ার আগে সবসময় জিজ্ঞেস করুন: `hasNextInt()`, তারপর `nextInt()`।
+TECH: Fine for small tools and exercises. For very big input a BufferedReader is much quicker. || ছোট টুল আর অনুশীলনে ভালো। খুব বড় ইনপুটে BufferedReader অনেক দ্রুত।
+WARN: After `nextInt()` the line end is still there. The next `nextLine()` gives an empty line. || `nextInt()`-এর পরে লাইনের শেষ চিহ্ন রয়ে যায়। পরের `nextLine()` দেয় খালি লাইন।
+@ r waiter 1b Scanner; a card 2a =3 ; b card 3a =cups ; c card 4a =12.5 ; x tin 2b =_ int n; y tin 3b =_ String s; z tin 4b =_ double d
+> hasNextInt()? Yes, a 3. || hasNextInt()? হ্যাঁ, ৩। || *a, x=3
+> next() takes the next word. || next() পরের শব্দ নেয়। || *b, y=cups
+> nextDouble() takes the number with a point. || nextDouble() দশমিক সংখ্যা নেয়। || *c, z=12.5
+? What would hasNextInt() say about "cups"? Tap the word. || "cups" নিয়ে hasNextInt() কী বলত? শব্দটা ছুঁয়ে দেখান।
+! b Yes: false. It is no number. || ঠিক: false। এটা সংখ্যা নয়।
+x a 3 is an int. || ৩ একটা int।
+CODE Reading.java <3 cups 12.5\nA whole line\n
+TERM Scanner | স্ক্যানার | Reads words, numbers and lines. | শব্দ, সংখ্যা, লাইন পড়ে।
+TERM delimiter | আলাদা করার চিহ্ন | What stands between the pieces. | টুকরোগুলোর মাঝে যা থাকে।
+
+## 20.7 One program, many languages: ResourceBundle · এক প্রোগ্রাম, অনেক ভাষা: ResourceBundle
+EN: Don't write texts into the program. Write keys, and keep the texts in a bundle for each language. Java takes the one that fits the user's `Locale`. Other small packages here: `zip`, `logging`, `regex`, `function`, `stream`, `concurrent`.
+BN: প্রোগ্রামের ভেতরে লেখা বসাবেন না। চাবি লিখুন, আর প্রতি ভাষার লেখা রাখুন আলাদা বান্ডলে। ব্যবহারকারীর `Locale` দেখে জাভা ঠিকটা নেয়। এখানকার আরও ছোট প্যাকেজ: `zip`, `logging`, `regex`, `function`, `stream`, `concurrent`।
+TECH: An app in 40 languages has one program and 40 small text files. Translators never see the code. || ৪০ ভাষার অ্যাপে প্রোগ্রাম একটা, লেখার ছোট ফাইল ৪০টা। অনুবাদক কোড দেখেই না।
+WARN: A missing key throws `MissingResourceException`. || চাবি না থাকলে `MissingResourceException`।
+@ p mill 3b program: "greet"|প্রোগ্রাম: "greet"; a book 2a Texts (English)|Texts (ইংরেজি); b book #2f7d5b 4a Texts_bn; u woman 1b Karen, English|কারেন, ইংরেজি; v woman #2f7d5b 5b Rina, Bangla|রিনা, বাংলা
+> The program knows only the key: greet. || প্রোগ্রাম শুধু চাবি জানে: greet। || *p
+> Karen comes: the English book. || কারেন এলো: ইংরেজি বই। || p->a, u:"Hello"
+> Rina comes: the Bangla book. The same key. || রিনা এলো: বাংলা বই। একই চাবি। || p-/a, p->b, v:"শুভ সকাল"
+? What must you add for a third language? || তৃতীয় ভাষার জন্য কী যোগ করতে হবে? কীসের মতো কিছু?
+! b Yes. Only another book. || ঠিক। শুধু আরেকটা বই।
+x p The program stays as it is. || প্রোগ্রাম যেমন আছে তেমনই থাকে।
+CODE Languages.java
+TERM ResourceBundle | ভাষার বান্ডল | Texts for one language, found by keys. | এক ভাষার লেখা, চাবি দিয়ে খোঁজা হয়।
+TERM internationalization (i18n) | বহুভাষী করা | Making a program ready for many languages. | প্রোগ্রামকে অনেক ভাষার জন্য তৈরি করা।

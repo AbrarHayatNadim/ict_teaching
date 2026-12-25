@@ -1,0 +1,91 @@
+# 28 | Teamwork made easy: the concurrency tools | দলের কাজ সহজ: কনকারেন্সির টুল
+Ready-made helpers for threads: permits, meeting points, thread pools and safe counters. || থ্রেডের জন্য তৈরি সাহায্যকারী: অনুমতিপত্র, মিলনস্থল, থ্রেডের দল, নিরাপদ গণনা।
+
+## 28.1 Only so many at once: Semaphore · একসঙ্গে এতজনই: Semaphore
+EN: Three toilets, ten guests. A `Semaphore` hands out permits: `acquire()` takes one or waits, `release()` gives it back. With one permit it works like a lock.
+BN: তিনটা টয়লেট, দশজন অতিথি। `Semaphore` অনুমতিপত্র দেয়: `acquire()` একটা নেয় বা অপেক্ষা করে, `release()` ফেরত দেয়। একটা অনুমতিপত্র থাকলে তালার মতো কাজ করে।
+TECH: "At most 10 downloads at the same time" is a semaphore with 10 permits. || "একসঙ্গে সর্বোচ্চ ১০টা ডাউনলোড" মানে ১০ অনুমতিপত্রের semaphore।
+WARN: Forgetting `release()` when an exception comes. Put it into `finally`. || এক্সেপশন এলে `release()` বাদ পড়া। `finally`-তে রাখুন।
+@ s guard 1b Semaphore; n tin 1a =2 permits|অনুমতিপত্র; a car 2b car A|গাড়ি A; b car #b0413e 3b car B|গাড়ি B; c car #2f7d5b 4b car C|গাড়ি C; p sign #2b6ca3 5a =P 2 places|২ জায়গা
+> A car park with two places: two permits. || দুই জায়গার গাড়ি রাখার মাঠ: দুটো অনুমতিপত্র। || *n, *p
+> A and B come: acquire(). No permit is left. || A আর B এলো: acquire()। আর অনুমতিপত্র নেই। || n=0, *a, *b
+> C must wait. || C-কে অপেক্ষা করতে হয়। || *c
+> A leaves: release(). At once C may go in. || A গেল: release()। সঙ্গে সঙ্গে C ঢোকে। || -a, *c
+? Why did C have to wait? Tap the reason. || C কেন অপেক্ষা করল? কারণটা ছুঁয়ে দেখান।
+! n Yes. No permits were left. || ঠিক। অনুমতিপত্র শেষ ছিল।
+x b B did nothing wrong. || B-র কোনো দোষ নেই।
+CODE* CarPark.java
+TERM Semaphore | সেমাফোর | Hands out a fixed number of permits. | নির্দিষ্ট সংখ্যক অনুমতিপত্র দেয়।
+TERM java.util.concurrent | কনকারেন্ট প্যাকেজ | The package with all these tools. | এসব টুলের প্যাকেজ।
+
+## 28.2 Meeting points: latch, barrier, exchanger, phaser · মিলনস্থল: latch, barrier, exchanger, phaser
+EN: `CountDownLatch`: the door opens when the count is 0 (three friends must arrive). `CyclicBarrier`: all wait for each other and then go on together, again and again. `Exchanger`: two swap something. `Phaser`: work in phases, everybody finishes one before the next begins.
+BN: `CountDownLatch`: গোনা ০ হলে দরজা খোলে (তিন বন্ধু আসতে হবে)। `CyclicBarrier`: সবাই একে অন্যের অপেক্ষা করে একসঙ্গে এগোয়, বারবার। `Exchanger`: দুজন কিছু অদলবদল করে। `Phaser`: ধাপে ধাপে কাজ, সবাই এক ধাপ শেষ করলে পরেরটা।
+TECH: A server starts taking visitors only after the database, the cache and the settings are ready: a latch with 3. || ডেটাবেস, ক্যাশ আর সেটিং তৈরি হলে তবেই সার্ভার দর্শক নেয়: ৩-এর latch।
+WARN: A latch works only once. For repeating take a CyclicBarrier or a Phaser. || latch একবারই চলে। বারবারের জন্য CyclicBarrier বা Phaser।
+@ d door 5b bus door|বাসের দরজা; n tin 5a =3 latch; a girl 1b Asma|আসমা; b man 2b Rafi|রাফি; c woman 3b Mitu|মিতু
+> The bus leaves when all three are here. Count: 3. || তিনজন এলে বাস ছাড়বে। গোনা: ৩। || *n, *d
+> Asma comes: countDown(). 2. || আসমা এলো: countDown()। ২। || n=2, *a
+> Rafi comes. 1. || রাফি এলো। ১। || n=1, *b
+> Mitu comes. 0! The door opens, off we go. || মিতু এলো। ০! দরজা খোলে, রওনা। || n=0, *c, *d
+? What did the bus wait for? || বাস কীসের অপেক্ষায় ছিল?
+! n Yes. For the count to be 0. || ঠিক। গোনা ০ হওয়ার।
+x a Asma alone wasn't enough. || শুধু আসমা যথেষ্ট ছিল না।
+CODE* Meeting.java
+TERM CountDownLatch | উল্টো গোনার দরজা | Opens when the count reaches 0, once. | গোনা ০ হলে খোলে, একবার।
+TERM CyclicBarrier | সবার অপেক্ষা | All wait until everybody is there, again and again. | সবাই না আসা পর্যন্ত অপেক্ষা, বারবার।
+TERM Exchanger, Phaser | অদলবদল, ধাপ | Two threads swap; many work in phases. | দুই থ্রেড অদলবদল করে; অনেকে ধাপে কাজ করে।
+
+## 28.3 Hiring a team: Executor, Callable, Future · দল ভাড়া: Executor, Callable, Future
+EN: Don't make a thread for every little job. Keep a small team, the thread pool, and hand in the jobs. A `Callable` is a job with an answer. You get a `Future` at once, a receipt; with `get()` you fetch the answer when it is ready.
+BN: প্রতিটা ছোট কাজে নতুন থ্রেড নয়। ছোট একটা দল রাখুন, থ্রেড পুল, আর কাজ জমা দিন। `Callable` হলো উত্তরসহ কাজ। সঙ্গে সঙ্গে পাবেন `Future`, একটা রসিদ; তৈরি হলে `get()` দিয়ে উত্তর নেবেন।
+TECH: Web servers work like this: 200 threads serve ten thousands of visitors, one request after the other. || ওয়েব সার্ভার এভাবেই চলে: ২০০ থ্রেড হাজার হাজার দর্শককে একের পর এক সেবা দেয়।
+WARN: Without `shutdown()` the team waits for ever and the program doesn't end. || `shutdown()` না দিলে দল চিরকাল অপেক্ষা করে, প্রোগ্রাম শেষ হয় না।
+@ w woman 1b You|আপনি; d desk 2b Executor: counter|Executor: কাউন্টার; a cook 4b worker 1|কর্মী ১; b cook 5b worker 2|কর্মী ২; ~r slip 2a Future: receipt|Future: রসিদ; ~x tin 4a =5050 answer|উত্তর
+> A laundry with two workers. You hand in your job. || দুই কর্মীর লন্ড্রি। আপনি কাজ জমা দিলেন। || *d
+> At once you get a receipt: the Future. You can do other things. || সঙ্গে সঙ্গে রসিদ: Future। অন্য কাজ করতে পারেন। || +r
+> A free worker takes the job. || খালি কর্মী কাজ নেয়। || *a, +x
+> get(): show the receipt and take the answer. || get(): রসিদ দেখিয়ে উত্তর নিন। || *r, x>3a
+? What do you get immediately? || সঙ্গে সঙ্গে কী পান?
+! r Yes. A Future. || ঠিক। Future।
+x x That comes only when it is finished. || ওটা আসে কাজ শেষ হলে।
+CODE* Laundry.java
+TERM ExecutorService, thread pool | কর্মীর দল | A team of threads that takes jobs. | কাজ নেওয়া থ্রেডের দল।
+TERM Callable | উত্তরসহ কাজ | A job that returns something. | যে কাজ কিছু ফেরত দেয়।
+TERM Future | রসিদ | A receipt for an answer that comes later. | পরে আসা উত্তরের রসিদ।
+
+## 28.4 Safe shelves, locks and counters · নিরাপদ তাক, তালা, গণনা
+EN: `ConcurrentHashMap` and `CopyOnWriteArrayList` may be used by many threads at once. `BlockingQueue` waits by itself when it is empty or full. `ReentrantLock` is a lock with more skills than synchronized, such as `tryLock`. `AtomicInteger` counts correctly without any lock.
+BN: `ConcurrentHashMap` আর `CopyOnWriteArrayList` অনেক থ্রেড একসঙ্গে ব্যবহার করতে পারে। `BlockingQueue` খালি বা ভরা হলে নিজেই অপেক্ষা করে। `ReentrantLock` synchronized-এর চেয়ে বেশি পারে, যেমন `tryLock`। `AtomicInteger` তালা ছাড়াই ঠিক গোনে।
+TECH: Counting clicks of a page from many threads: `AtomicLong.incrementAndGet()`. Quick and right. || অনেক থ্রেড থেকে পাতার ক্লিক গোনা: `AtomicLong.incrementAndGet()`। দ্রুত, নির্ভুল।
+WARN: A Lock must be opened by hand: `finally { lock.unlock(); }`. || Lock হাতে খুলতে হয়: `finally { lock.unlock(); }`।
+@ a drawer 1b ConcurrentHashMap; b pipe 2b BlockingQueue; c lock 4b ReentrantLock; d tin 5b =0 AtomicInteger; x man 3a Thread 1|থ্রেড ১; y woman 5a Thread 2|থ্রেড ২
+> Two threads want the same things all the time. || দুই থ্রেড সবসময় একই জিনিস চায়। || *x, *y
+> The shelf copes with it by itself. || তাক নিজেই সামলায়। || *a
+> The queue lets them wait when it is empty. || সারি খালি হলে নিজেই অপেক্ষা করায়। || *b
+> And the counter never loses a step. || আর গণনা এক ধাপও হারায় না। || d=2, *d
+? Which one is best for only counting? || শুধু গোনার জন্য কোনটা?
+! d Yes. AtomicInteger. || ঠিক। AtomicInteger।
+x c A lock works too, but is more effort. || তালাও চলে, তবে ঝামেলা বেশি।
+CODE* SafeThings.java
+TERM concurrent collections | নিরাপদ কালেকশন | Maps, lists and queues for many threads. | অনেক থ্রেডের জন্য ম্যাপ, তালিকা, সারি।
+TERM ReentrantLock | তালা | A lock you close and open by hand. | হাতে বন্ধ ও খোলা তালা।
+TERM atomic operation | এক ধাপের কাজ | Happens in one piece; nobody can come between. | এক টানে হয়; মাঝে কেউ ঢুকতে পারে না।
+
+## 28.5 Cut it in half: Fork/Join · অর্ধেক করো: Fork/Join
+EN: A big job is cut into halves, and those again, until each piece is small enough. Then all processors work on the pieces, and the answers are put together. That is "divide and conquer".
+BN: বড় কাজ অর্ধেক করা হয়, সেগুলো আবার, যতক্ষণ না প্রতিটা টুকরো যথেষ্ট ছোট। তারপর সব প্রসেসর টুকরোগুলোতে কাজ করে, উত্তর জোড়া হয়। এটাই "ভাগ করো, জয় করো"।
+TECH: `parallelSort` and parallel streams use exactly this pool in the background. || `parallelSort` আর parallel stream পেছনে ঠিক এই পুলই ব্যবহার করে।
+WARN: Too small pieces cost more than they save. Some thousand steps for each piece is a good beginning. || খুব ছোট টুকরোয় লাভের চেয়ে খরচ বেশি। প্রতি টুকরোয় কয়েক হাজার ধাপ ভালো শুরু।
+@ a card 3a =1-1000 whole job|পুরো কাজ; ~b card 2b =1-500 half|অর্ধেক; ~c card 4b =501-1000 half|অর্ধেক; ~x cook 1b worker|কর্মী; ~y cook 5b worker|কর্মী
+> Add up 1 to 1000. Too much for one. || ১ থেকে ১০০০ যোগ। একজনের জন্য বেশি। || *a
+> fork: cut into two halves. || fork: দুই ভাগে কাটো। || +b, +c, a->b, a->c
+> Two workers calculate at the same time. || দুই কর্মী একসঙ্গে হিসাব করে। || +x, +y, *b, *c
+> join: the two answers together are the whole. || join: দুই উত্তর মিলে পুরোটা। || b=125250, c=375250, a=500500
+? What does fork do? Tap a result of it. || fork কী করে? তার একটা ফল ছুঁয়ে দেখান।
+! b Yes. A half. || ঠিক। একটা অর্ধেক।
+x a That was the whole job. || ওটা পুরো কাজ।
+CODE* Halves.java
+TERM Fork/Join | ভাগ করা, জোড়া | Split a job, then put the results together. | কাজ ভাগ করা, তারপর ফল জোড়া।
+TERM RecursiveTask, RecursiveAction | ভাগ হওয়া কাজ | A job that can split itself, with or without a result. | নিজেকে ভাগ করতে পারা কাজ, ফলসহ বা ছাড়া।
+TERM divide and conquer | ভাগ করো, জয় করো | Make big problems small. | বড় সমস্যা ছোট করো।

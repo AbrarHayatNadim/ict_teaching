@@ -1,0 +1,6 @@
+javac -cp "$SERVLET" Hello.java
+# now Tomcat starts, and curl plays the browser
+@SERVLET_CLASSES="Hello" servlet_start
+curl http://localhost:8080/hello
+curl http://localhost:8080/hello
+@servlet_stop

@@ -1,0 +1,94 @@
+# 2 | A first look at Java | জাভা, প্রথম দেখা
+The big ideas, your first program, and the small pieces a program is made of. || বড় ধারণাগুলো, আপনার প্রথম প্রোগ্রাম, আর প্রোগ্রাম যেসব ছোট টুকরো দিয়ে গড়া।
+
+## 2.1 Thinking in objects · অবজেক্ট দিয়ে ভাবা
+EN: Look around the kitchen: a rice cooker, a fridge, a fan. Each has things it knows (hot or cold) and things it can do (cook, cool). Java programs are built the same way. Three ideas help: hide the inside (encapsulation), take over from a parent (inheritance), and one word that fits many things (polymorphism).
+BN: রান্নাঘরে তাকান: রাইস কুকার, ফ্রিজ, ফ্যান। প্রতিটা কিছু জানে (গরম না ঠান্ডা), কিছু পারে (রান্না, ঠান্ডা করা)। জাভা প্রোগ্রাম এভাবেই গড়া। তিনটা ধারণা কাজে লাগে: ভেতরটা ঢেকে রাখা (এনক্যাপসুলেশন), মা-বাবা থেকে পাওয়া (ইনহেরিটেন্স), আর এক শব্দে অনেক জিনিস (পলিমরফিজম)।
+TECH: In a delivery app there are objects such as Order, Rider and Customer. Each team can work on its own object without breaking the others. || ডেলিভারি অ্যাপে থাকে Order, Rider, Customer-এর মতো অবজেক্ট। প্রতিটা দল নিজের অবজেক্ট নিয়ে কাজ করে, অন্যেরটা না ভেঙে।
+@ g woman 1b You|আপনি; b btn 3a start|চালু; k pot 3b rice cooker|রাইস কুকার; ~w cog 4b wires inside|ভেতরের তার; ~s pot 5b new model|নতুন মডেল; ~t sign 5a =cook() same button|একই বোতাম
+> You press a button. You need not know the wires inside: encapsulation. || আপনি বোতাম চাপেন। ভেতরের তার জানার দরকার নেই: এনক্যাপসুলেশন। || *b, *k
+> The new model can do all that the old one could, and a bit more: inheritance. || নতুন মডেল পুরোনোটার সব পারে, আরও একটু বেশি: ইনহেরিটেন্স। || +s, k->s
+> "Cook!" works for both, each in its own way: polymorphism. || "রান্না করো!" দুটোতেই চলে, যে যার মতো: পলিমরফিজম। || +t, *k, *s
+? What do you touch, without knowing what is inside? || ভেতরের কথা না জেনেই আপনি কী ছোঁন?
+! b Yes. That is encapsulation. || ঠিক। এটাই এনক্যাপসুলেশন।
+x s This one inherits from the old model. || এটা পুরোনো মডেল থেকে পেয়েছে।
+CODE Kitchen.java
+TERM encapsulation | এনক্যাপসুলেশন | Data and the code that works on it in one closed box. | তথ্য আর তার কাজ এক বন্ধ বাক্সে।
+TERM inheritance | ইনহেরিটেন্স | A new kind takes over everything from an older one. | নতুন ধরন পুরোনোটার সবকিছু পায়।
+TERM polymorphism | পলিমরফিজম | One name, many forms: each object answers in its own way. | এক নাম, অনেক রূপ: প্রতিটা অবজেক্ট নিজের মতো সাড়া দেয়।
+TERM abstraction | অ্যাবস্ট্রাকশন | Using a thing without thinking of all its details. | খুঁটিনাটি না ভেবে জিনিস ব্যবহার করা।
+
+## 2.2 Your first program · আপনার প্রথম প্রোগ্রাম
+EN: Every Java program lives in a class, and it starts in `main`. `System.out.println` writes a line on the screen. Save the file under the name of the class, compile with `javac Hello.java`, run with `java Hello`.
+BN: প্রতিটা জাভা প্রোগ্রাম থাকে একটা ক্লাসে, আর শুরু হয় `main` থেকে। `System.out.println` পর্দায় এক লাইন লেখে। ফাইলের নাম হবে ক্লাসের নামে, কম্পাইল `javac Hello.java`, চালানো `java Hello`।
+TECH: Since Java 11 you can do both at once: `java Hello.java`. That is handy for small tools. || জাভা ১১ থেকে দুটো একসঙ্গে করা যায়: `java Hello.java`। ছোট টুলের জন্য সুবিধা।
+WARN: File name and class name must match exactly, capital letters too. `hello.java` for `class Hello` is an error. || ফাইলের নাম আর ক্লাসের নাম হুবহু এক হতে হবে, বড় হাতের অক্ষরও। `public class Hello` থাকলে `hello.java` ভুল।
+@ d door 2b main: the front door|main: সদর দরজা; h house #2b6ca3 3b class Hello; j man 1b JVM; ~s tv 5b =Hello screen|পর্দা
+> A program is a house. It has a name: Hello. || প্রোগ্রাম একটা বাড়ি। নাম তার: Hello। || *h
+> The JVM comes and looks for one door only: main. || JVM এসে খোঁজে একটাই দরজা: main। || *d, j:"Where is main?|main কোথায়?"
+> Inside it finds an order: println. The text appears on the screen. || ভেতরে পায় একটা নির্দেশ: println। লেখা পর্দায় আসে। || +s
+? Where does every program begin? || প্রতিটা প্রোগ্রাম কোথা থেকে শুরু হয়?
+! d Yes. At main. || ঠিক। main থেকে।
+x s The screen only shows the result. || পর্দা শুধু ফল দেখায়।
+CODE Hello.java
+TERM class | ক্লাস | The unit every Java program is built of. | জাভা প্রোগ্রাম যে একক দিয়ে গড়া।
+TERM main() | মেইন মেথড | The method where the program starts. | যে মেথড থেকে প্রোগ্রাম শুরু হয়।
+TERM System.out.println() | পর্দায় লেখা | Writes a text and goes to a new line. | লেখা দেখায়, তারপর নতুন লাইনে যায়।
+TERM javac | জাভাসি | The compiler: turns .java into .class. | কম্পাইলার: .java থেকে .class বানায়।
+
+## 2.3 A box with a name: variables · নাম দেওয়া কৌটা: ভ্যারিয়েবল
+EN: A variable is a tin with a label. First you say what kind of thing goes in (`int` = whole number), then its name. You can change what is inside, but not the kind.
+BN: ভ্যারিয়েবল হলো লেবেল লাগানো কৌটা। আগে বলতে হয় কী ধরনের জিনিস থাকবে (`int` = পূর্ণ সংখ্যা), তারপর নাম। ভেতরের জিনিস বদলানো যায়, ধরন যায় না।
+TECH: `+` with a text joins: `"Total: " + 120` becomes `Total: 120`. You see this in log messages everywhere. || লেখার সঙ্গে `+` জোড়া লাগায়: `"Total: " + 120` হয় `Total: 120`। লগের বার্তায় সবখানে এটা দেখবেন।
+WARN: Using a variable before giving it a value. Java refuses to compile that. || মান দেওয়ার আগেই ভ্যারিয়েবল ব্যবহার। জাভা কম্পাইলই করবে না।
+@ w woman 1b Rina|রিনা; k tin 2b =_ kg|কেজি; p tin 3b =_ price|দাম; t tin 5b =_ total|মোট; ~c calc 4a kg × price|কেজি × দাম
+> Three empty tins, each for a whole number. || তিনটা খালি কৌটা, প্রতিটা পূর্ণ সংখ্যার জন্য। || *k, *p, *t
+> kg = 3; price = 60; || kg = 3; price = 60; || k=3, p=60
+> total = kg * price; the answer goes into the third tin. || total = kg * price; উত্তর যায় তৃতীয় কৌটায়। || +c, t=180
+> The price changes to 70. The total stays 180 until you calculate again! || দাম হলো ৭০। আবার হিসাব না করা পর্যন্ত মোট ১৮০-ই থাকে! || p=70, -c
+? Which tin still holds an old answer? || কোন কৌটায় এখনো পুরোনো উত্তর?
+! t Yes. Nobody has calculated again. || ঠিক। কেউ আবার হিসাব করেনি।
+x p The price is new. || দাম নতুন।
+CODE RiceBill.java
+TERM variable | ভ্যারিয়েবল | A named place for a value. | মান রাখার নাম দেওয়া জায়গা।
+TERM declaration | ঘোষণা | Saying kind and name: `int kg;` | ধরন আর নাম বলা: `int kg;`
+TERM + with text | লেখা জোড়া | Joins texts and numbers into one text. | লেখা আর সংখ্যা জুড়ে এক লেখা বানায়।
+
+## 2.4 If, for, and blocks · if, for আর ব্লক
+EN: `if` does something only when a condition is true. `for` repeats something a number of times. Curly brackets `{ }` tie several lines into one block, so that all of them belong to the `if` or the `for`.
+BN: শর্ত সত্য হলেই `if` কিছু করে। `for` কিছু একটা কয়েকবার করে। বাঁকা বন্ধনী `{ }` কয়েকটা লাইন এক ব্লকে বাঁধে, যাতে সবগুলো `if` বা `for`-এর অংশ হয়।
+TECH: "For every order of today: if it is unpaid, send a reminder." Most business programs are this sentence, again and again. || "আজকের প্রতিটা অর্ডার: দাম বাকি থাকলে মনে করিয়ে দাও।" বেশিরভাগ ব্যবসার প্রোগ্রাম এই বাক্যটাই, বারবার।
+WARN: A `;` right after `if (...)` ends it at once. The next line is then always done. || `if (...)`-এর ঠিক পরেই `;` দিলে সেখানেই শেষ। পরের লাইন তখন সবসময় চলে।
+@ m woman 1b Teacher|আপা; n tin 2a =1 i; q sign 4a =i==3? question|প্রশ্ন; a child 2b 1|১; b child 3b 2|২; c child 4b 3|৩; ~g gift 5b prize|পুরস্কার
+> for: go along the row, child after child. || for: সারি ধরে একে একে যাও। || *a, m:"Number 1!|এক নম্বর!"
+> i becomes 2. Is it 3? No, no prize. || i হলো ২। ৩ কি? না, পুরস্কার নেই। || n=2, *b, *q
+> i becomes 3. Yes! The block in { } is done: clap, and give the prize. || i হলো ৩। হ্যাঁ! { }-এর ব্লকটা হলো: হাততালি, আর পুরস্কার। || n=3, *c, +g
+> No more children. The loop ends. || আর কেউ নেই। লুপ শেষ। || n=4
+? Which part decides whether there is a prize? || পুরস্কার হবে কি না, কে ঠিক করে?
+! q Yes. The if. || ঠিক। if।
+x n The counter only counts. || গণনাকারী শুধু গোনে।
+CODE Prize.java
+TERM if | যদি | Does something only when the condition is true. | শর্ত সত্য হলেই কিছু করে।
+TERM for | ফর লুপ | Repeats: start, condition, step. | বারবার করে: শুরু, শর্ত, ধাপ।
+TERM block { } | ব্লক | Several lines that belong together. | একসঙ্গে থাকা কয়েক লাইন।
+
+## 2.5 The small pieces, and a huge library · ছোট টুকরো, আর বিশাল লাইব্রেরি
+EN: A program is made of names you choose, values, comments, signs like `;` and `( )`, and about 60 keywords that belong to Java. Everything else comes from the class library: thousands of ready-made tools.
+BN: প্রোগ্রাম গড়া হয় আপনার দেওয়া নাম, মান, মন্তব্য, `;` আর `( )`-এর মতো চিহ্ন, আর জাভার নিজের প্রায় ৬০টা কিওয়ার্ড দিয়ে। বাকি সব আসে ক্লাস লাইব্রেরি থেকে: হাজার হাজার তৈরি টুল।
+TECH: By custom, class names begin with a capital letter (`RiceBill`) and variables with a small one (`totalPrice`). Every Java team in the world writes like this. || রীতি হলো ক্লাসের নাম বড় হাতের অক্ষরে শুরু (`RiceBill`), ভ্যারিয়েবল ছোট হাতের (`totalPrice`)। সারা দুনিয়ার জাভা দল এভাবেই লেখে।
+WARN: Names are case-sensitive: `total` and `Total` are two different names. || নামে বড়-ছোট হাতের অক্ষর আলাদা: `total` আর `Total` দুটো আলাদা নাম।
+@ w woman 1b You|আপনি; a card 2a =int keyword|কিওয়ার্ড; b card 3a =rice name|নাম; c card 4a =60 value|মান; d card 5a =//... comment|মন্তব্য; l cupboard 4b class library|ক্লাস লাইব্রেরি; ~t calc 3b Math
+> int belongs to Java. You can't use it as a name. || int জাভার শব্দ। নাম হিসেবে চলে না। || *a
+> rice is your own name. 60 is a value. || rice আপনার দেওয়া নাম। ৬০ মান। || *b, *c
+> A comment is only for people. The computer skips it. || মন্তব্য শুধু মানুষের জন্য। কম্পিউটার এড়িয়ে যায়। || *d
+> Need a square root? Take Math out of the cupboard. || বর্গমূল লাগবে? আলমারি থেকে Math নিন। || +t, *l
+? Which piece does the computer ignore? || কম্পিউটার কোন টুকরো দেখে না?
+! d Yes. Comments are for people. || ঠিক। মন্তব্য মানুষের জন্য।
+x b A name is important to it. || নাম তার কাছে জরুরি।
+x a int tells it the kind. || int ধরনটা বলে।
+CODE Pieces.java
+TERM identifier | আইডেন্টিফায়ার | A name you choose. | আপনার দেওয়া নাম।
+TERM keyword | কিওয়ার্ড | A word that belongs to Java, such as `class` or `if`. | জাভার নিজের শব্দ, যেমন `class` বা `if`।
+TERM literal | লিটারাল | A value written directly: `60`, `"tea"`. | সরাসরি লেখা মান: `60`, `"tea"`।
+TERM comment | মন্তব্য | A note for people: `//`, `/* */` or `/** */`. | মানুষের জন্য নোট: `//`, `/* */` বা `/** */`।
+TERM class library | ক্লাস লাইব্রেরি | The ready-made classes that come with Java. | জাভার সঙ্গে আসা তৈরি ক্লাস।

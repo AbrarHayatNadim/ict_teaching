@@ -1,0 +1,79 @@
+# 26 | AWT controls, layouts and menus | AWT-র বোতাম, লেআউট ও মেনু
+Buttons, lists and text fields, and who decides where they stand. || বোতাম, তালিকা, লেখার ঘর, আর কে ঠিক করে কোনটা কোথায়।
+
+## 26.1 Buttons, labels and check boxes · বোতাম, লেবেল, চেক বক্স
+EN: A `Label` only shows text. A `Button` reports a click. A `Checkbox` can be ticked. If several check boxes belong to a `CheckboxGroup`, only one of them can be chosen, like the station buttons on an old radio.
+BN: `Label` শুধু লেখা দেখায়। `Button` ক্লিকের খবর দেয়। `Checkbox`-এ টিক দেওয়া যায়। কয়েকটা চেক বক্স এক `CheckboxGroup`-এ থাকলে শুধু একটাই বাছা যায়, পুরোনো রেডিওর স্টেশনের বোতামের মতো।
+TECH: Ticks for "several are possible" (toppings), round ones for "exactly one" (size). People expect that everywhere. || "একাধিক চলে" হলে টিক (টপিং), "ঠিক একটা" হলে গোল (মাপ)। মানুষ সবখানে এটাই আশা করে।
+WARN: Never compare a button by its text if the program will be translated. Compare the object: `e.getSource() == yes`. || অনুবাদ হবে এমন প্রোগ্রামে বোতামের লেখা মেলাবেন না। অবজেক্ট মেলান: `e.getSource() == yes`।
+@ w waiter 1b Waiter|ওয়েটার; a ok 2b sugar|চিনি; b ok 3b milk|দুধ; c btn 4b small|ছোট; d ok 5b large|বড়; s sign 2a =tick both possible|দুটোই চলে; r sign 4a =group only one|শুধু একটা
+> Sugar and milk: tick what you like, both as well. || চিনি, দুধ: যা খুশি টিক দিন, দুটোও চলে। || *s, *a, *b
+> Small or large: here only one is possible. || ছোট না বড়: এখানে শুধু একটা। || *r, *c, *d
+> Choosing "large" switches "small" off by itself. || "বড়" বাছলে "ছোট" নিজেই নিভে যায়। || *d
+? Where can only one be chosen? || কোথায় শুধু একটা বাছা যায়?
+! r Yes. In a CheckboxGroup. || ঠিক। CheckboxGroup-এ।
+x s Here you may take several. || এখানে কয়েকটা চলে।
+GUI TeaOrder.java click 60,74;click 212,111;click 212,148;shot
+SHOT The form at the start. || শুরুতে ফর্ম।
+SHOT Sugar ticked, large chosen, Order pressed. || চিনিতে টিক, বড় বাছা, Order চাপা।
+TERM Label, Button | লেবেল, বোতাম | A text; something to press. | লেখা; চাপার জিনিস।
+TERM Checkbox | চেক বক্স | Can be ticked. | টিক দেওয়া যায়।
+TERM CheckboxGroup | এক দল | Only one of the group is on. | দলের শুধু একটা চালু।
+
+## 26.2 Lists, scroll bars and text · তালিকা, স্ক্রল বার, লেখা
+EN: `Choice` is a list that opens when you press it. `List` shows several lines at once. `Scrollbar` chooses a value by sliding. `TextField` takes one line, `TextArea` many.
+BN: `Choice` চাপলে খোলা তালিকা। `List` একসঙ্গে কয়েক লাইন দেখায়। `Scrollbar` টেনে মান বাছার জন্য। `TextField` এক লাইন নেয়, `TextArea` অনেক।
+TECH: `setEchoChar('*')` hides what is typed: that is all there is to a password field. || `setEchoChar('*')` লেখা ঢেকে দেয়: পাসওয়ার্ডের ঘর এটুকুই।
+WARN: Don't let people type what they could choose. Typing "Dahka" is easily done. || যা বাছা যায়, তা লেখাবেন না। "Dahka" লিখে ফেলা সহজ।
+@ w woman 1b You|আপনি; a drawer 2b Choice: opens|Choice: খোলে; b ladder 3b List: all visible|List: সব দেখা যায়; c scale 4b Scrollbar: slide|Scrollbar: টানা; d paper 5b TextField: type|TextField: লেখা
+> Few known answers? A Choice saves space. || জানা কয়েকটা উত্তর? Choice জায়গা বাঁচায়। || *a
+> Everything to be seen at once? A List. || সব একসঙ্গে দেখাতে? List। || *b
+> A value between low and high, such as volume? Slide. || কম থেকে বেশির মাঝে মান, যেমন আওয়াজ? টানুন। || *c
+> A name nobody can guess? A TextField. || আন্দাজ করা যায় না এমন নাম? TextField। || *d
+? The volume of the radio. Which one? || রেডিওর আওয়াজ। কোনটা?
+! c Yes. Sliding fits. || ঠিক। টানাই মানায়।
+x d Typing "37" would be tiresome. || "37" লেখা বিরক্তিকর।
+GUI Controls.java click 100,36;type Rina;click 30,86;click 332,208;click 332,208;shot
+SHOT A text field above, a list on the left, a scroll bar below. || ওপরে লেখার ঘর, বাঁয়ে তালিকা, নিচে স্ক্রল বার।
+SHOT Each action is reported in the text area. || প্রতিটা কাজের খবর লেখার জায়গায়।
+TERM Choice, List | পছন্দ, তালিকা | Choose from given answers. | দেওয়া উত্তর থেকে বাছা।
+TERM Scrollbar | স্ক্রল বার | Choose a value by sliding. | টেনে মান বাছা।
+TERM TextField, TextArea | লেখার ঘর | One line, or many lines. | এক লাইন, বা অনেক লাইন।
+
+## 26.3 Who puts the furniture: layout managers · আসবাব কে সাজায়: লেআউট ম্যানেজার
+EN: You don't say "button at 40, 60". You choose a layout manager. `FlowLayout`: one after the other, like words in a line. `BorderLayout`: north, south, east, west, centre. `GridLayout`: equal boxes. `CardLayout`: one card on top. `GridBagLayout`: a table with cells of different sizes.
+BN: আপনি বলেন না "বোতাম ৪০, ৬০-এ"। একজন লেআউট ম্যানেজার বাছেন। `FlowLayout`: একের পর এক, লাইনের শব্দের মতো। `BorderLayout`: উত্তর, দক্ষিণ, পূর্ব, পশ্চিম, মাঝ। `GridLayout`: সমান ঘর। `CardLayout`: ওপরে এক তাস। `GridBagLayout`: নানা মাপের ঘরের ছক।
+TECH: So the window still looks right when it is made bigger, or when a German word is twice as long. || তাই উইন্ডো বড় করলেও ঠিক দেখায়, জার্মান শব্দ দ্বিগুণ লম্বা হলেও।
+WARN: In a BorderLayout, `add(x)` without a direction always goes to the centre and covers what was there. || BorderLayout-এ দিক না বলে `add(x)` দিলে সবসময় মাঝে যায়, আগেরটা ঢেকে দেয়।
+@ m man 1a BorderLayout; n board 3a =N north|উত্তর; w board 2b =W west|পশ্চিম; c board 3b =C centre|মাঝ; e board 4b =E east|পূর্ব; s woman 1b You|আপনি
+> You bring furniture. The manager knows the places. || আপনি আসবাব আনেন। জায়গা জানে ম্যানেজার। || m:"Where to?|কোথায়?"
+> "This to the north." It gets the whole width. || "এটা উত্তরে।" পুরো চওড়াটা পায়। || *n
+> West and east stay narrow. || পশ্চিম আর পূর্ব সরু থাকে। || *w, *e
+> The centre takes all the rest. || মাঝটা বাকি সব নেয়। || *c
+? Which place grows when the window grows? || উইন্ডো বড় হলে কোন জায়গা বাড়ে?
+! c Yes. The centre. || ঠিক। মাঝটা।
+x w The edges keep their width. || কিনারা নিজের মাপে থাকে।
+GUI Layouts.java
+SHOT Flow, Border, Grid and GridBag. || Flow, Border, Grid আর GridBag।
+TERM layout manager | লেআউট ম্যানেজার | Decides place and size of the elements. | উপাদানের জায়গা আর মাপ ঠিক করে।
+TERM Panel | প্যানেল | A box without border that holds elements. | কিনারা ছাড়া বাক্স, উপাদান ধরে।
+TERM Insets | ভেতরের ফাঁকা | Free space along the edges. | কিনারার খালি জায়গা।
+
+## 26.4 Menus and dialogs · মেনু আর ডায়ালগ
+EN: A `MenuBar` holds `Menu`s, a menu holds `MenuItem`s, and each reports an ActionEvent. A `Dialog` is a small window that asks something. If it is modal, everything else waits until it is closed.
+BN: `MenuBar` ধরে `Menu`, মেনু ধরে `MenuItem`, প্রতিটা ActionEvent দেয়। `Dialog` হলো ছোট উইন্ডো, কিছু জিজ্ঞেস করে। modal হলে বন্ধ না হওয়া পর্যন্ত বাকি সব অপেক্ষা করে।
+TECH: "Do you want to save the changes?" is a modal dialog. So nobody closes a file by mistake. || "বদল জমা রাখবেন?" হলো modal ডায়ালগ। তাই কেউ ভুলে ফাইল বন্ধ করে না।
+WARN: Too many modal questions, and people click "Yes" without reading. || বেশি modal প্রশ্ন করলে মানুষ না পড়েই "হ্যাঁ" চাপে।
+@ b board 2a =File MenuBar; m paper 2b Menu: New, Open, Quit|Menu: New, Open, Quit; w woman 1b You|আপনি; ~d window 4b Dialog: really quit?|Dialog: সত্যিই বেরোবেন?; ~l lock 5a modal: rest waits|modal: বাকিরা অপেক্ষায়
+> Press File: the menu opens like a food card. || File চাপুন: খাবারের তালিকার মতো মেনু খোলে। || *b, *m
+> You choose Quit. || আপনি বাছলেন Quit। || w:"Quit|Quit"
+> A small window asks. As long as it is open, nothing else works. || ছোট উইন্ডো জিজ্ঞেস করে। খোলা থাকা পর্যন্ত আর কিছু চলে না। || +d, +l
+? What makes the rest wait? || বাকি সব অপেক্ষা করায় কে?
+! l Yes. The dialog is modal. || ঠিক। ডায়ালগটা modal।
+x m The menu closes by itself. || মেনু নিজেই বন্ধ হয়।
+GUI MenuDialog.java click 20,32;shot;click 30,72;shot
+SHOT A window with a menu bar. || মেনু বারসহ উইন্ডো।
+SHOT The menu is open. || মেনু খোলা।
+SHOT Quit was chosen: the dialog asks. || Quit বাছা হলো: ডায়ালগ জিজ্ঞেস করছে।
+TERM MenuBar, Menu, MenuItem | মেনুর তিন স্তর | The bar, one menu, one line in it. | বার, এক মেনু, তার এক লাইন।
+TERM modal | মোডাল | The rest waits until this window is closed. | এটা বন্ধ না হওয়া পর্যন্ত বাকিরা অপেক্ষায়।

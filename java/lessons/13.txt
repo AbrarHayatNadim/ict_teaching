@@ -1,0 +1,122 @@
+# 13 | Reading, writing, and some small words | পড়া, লেখা, আর কিছু ছোট শব্দ
+Talking to the keyboard, the screen and files, plus keywords you meet now and then. || কিবোর্ড, পর্দা, ফাইলের সঙ্গে কথা, আর মাঝে মাঝে দেখা মেলে এমন কিওয়ার্ড।
+
+## 13.1 Water pipes for data: streams · তথ্যের পানির নল: স্ট্রিম
+EN: Java imagines input and output as water in a pipe: a stream. It doesn't matter whether a file, the keyboard or the network is at the other end. There are pipes for raw bytes (pictures, sound) and pipes for characters (text in any language).
+BN: জাভা ইনপুট আর আউটপুটকে নলের পানির মতো ভাবে: স্ট্রিম। অন্য প্রান্তে ফাইল, কিবোর্ড না নেটওয়ার্ক, তাতে কিছু যায় আসে না। কাঁচা বাইটের নল আছে (ছবি, শব্দ), অক্ষরের নলও আছে (যেকোনো ভাষার লেখা)।
+TECH: Three pipes are open from the start: `System.in`, `System.out` and `System.err`, as in C. || শুরু থেকেই তিনটা নল খোলা: `System.in`, `System.out`, `System.err`, C-এর মতোই।
+WARN: Reading Bangla text through a byte pipe. One letter is three bytes there. Use a Reader. || বাইটের নলে বাংলা পড়া। সেখানে এক অক্ষর তিন বাইট। Reader নিন।
+@ f folder 1a file|ফাইল; k laptop 1b keyboard|কিবোর্ড; p pipe 3a byte stream|বাইট স্ট্রিম; q pipe 3b character stream|অক্ষরের স্ট্রিম; m mill 5b program|প্রোগ্রাম
+> A picture flows in as raw bytes. || ছবি আসে কাঁচা বাইট হয়ে। || f->p, *p
+> A text flows in as characters, also Bangla ones. || লেখা আসে অক্ষর হয়ে, বাংলাও। || k->q, *q
+> The program only turns the tap. What is behind the pipe doesn't matter. || প্রোগ্রাম শুধু কল খোলে। নলের পেছনে কী, তাতে কিছু যায় আসে না। || *m
+? A letter in Bangla. Which pipe? || বাংলায় লেখা চিঠি। কোন নল?
+! q Yes. A character stream. || ঠিক। অক্ষরের স্ট্রিম।
+x p That one is for raw data. || ওটা কাঁচা তথ্যের জন্য।
+CODE Pipes.java
+TERM stream | স্ট্রিম | Data flowing from a source or to a target. | উৎস থেকে আসা বা লক্ষ্যে যাওয়া তথ্যের ধারা।
+TERM byte stream | বাইট স্ট্রিম | InputStream, OutputStream: raw data. | InputStream, OutputStream: কাঁচা তথ্য।
+TERM character stream | অক্ষরের স্ট্রিম | Reader, Writer: text. | Reader, Writer: লেখা।
+
+## 13.2 What did she type? · তিনি কী লিখলেন?
+EN: Wrap `System.in` into a `BufferedReader`, and you can read whole lines with `readLine()`. At the end of the input it gives `null`.
+BN: `System.in`-কে `BufferedReader`-এ মুড়লে `readLine()` দিয়ে পুরো লাইন পড়া যায়। ইনপুট শেষ হলে দেয় `null`।
+TECH: Programs that process big text files read exactly like this, line by line, so that a 10 GB file needs almost no memory. || বড় ফাইলের প্রোগ্রাম ঠিক এভাবেই লাইন ধরে পড়ে, তাই ১০ জিবি ফাইলেও মেমরি প্রায় লাগে না।
+WARN: `line == "stop"` is wrong. Texts are compared with `equals`. || `line == "stop"` ভুল। লেখা মেলান `equals` দিয়ে।
+@ g woman 1b Grandma|দাদি; a card 2a =rice line 1|লাইন ১; b card 3a =oil line 2|লাইন ২; c card 4a =stop line 3|লাইন ৩; r waiter 3b readLine(); ~n tin 5b =0 items|জিনিস
+> She types line after line. || তিনি লাইনের পর লাইন লেখেন। || +n, *a, *b, *c
+> readLine() brings the first: rice. || readLine() আনে প্রথমটা: rice। || -a, n=1
+> Then the second. || তারপর দ্বিতীয়টা। || -b, n=2
+> "stop" ends the list. || "stop" এলে তালিকা শেষ। || *c, r:"Two items.|দুটো জিনিস।"
+? What ended the reading? || পড়া শেষ করল কে?
+! c Yes. The agreed word. || ঠিক। আগে ঠিক করা শব্দ।
+x n It only counts. || এটা শুধু গোনে।
+CODE ShoppingList.java <rice\noil\nstop\nsoap\n
+TERM BufferedReader | বাফারসহ পাঠক | Reads text in big pieces and gives you lines. | বড় টুকরো পড়ে আপনাকে লাইন দেয়।
+TERM readLine() | লাইন পড়া | One line without the line end, or null. | লাইনের শেষ চিহ্ন ছাড়া এক লাইন, বা null।
+
+## 13.3 Writing to the screen · পর্দায় লেখা
+EN: `print` and `println` are enough for small programs. `printf` fills a form with blanks, as in C. In real programs text goes through a `PrintWriter`, which is made for all languages.
+BN: ছোট প্রোগ্রামে `print` আর `println` যথেষ্ট। `printf` ফাঁকা ঘরের ফর্ম ভরে, C-এর মতো। আসল প্রোগ্রামে লেখা যায় `PrintWriter` দিয়ে, যেটা সব ভাষার জন্য বানানো।
+TECH: Web servers hand you a `PrintWriter`; what you print there appears in the visitor's browser. || ওয়েব সার্ভার আপনাকে একটা `PrintWriter` দেয়; সেখানে যা ছাপেন, দর্শকের ব্রাউজারে আসে।
+WARN: A PrintWriter collects first. Without `true` or `flush()` the text may never appear. || PrintWriter আগে জমায়। `true` বা `flush()` না দিলে লেখা না-ও আসতে পারে।
+@ m man 1b You|আপনি; w pen 2a PrintWriter; b tin 3b =_ buffer|বাফার; s tv 5b =_ screen|পর্দা; ~f btn 4a flush()
+> You write "Hello". It lands in the buffer first. || আপনি লিখলেন "Hello"। আগে জমা হয় বাফারে। || b=Hello, *w
+> The screen is still empty! || পর্দা এখনো খালি! || *s
+> flush(): now everything goes out. || flush(): এবার সব বেরোয়। || +f, b=_, s=Hello
+? What pushes the text out at once? || কোনটা লেখা সঙ্গে সঙ্গে বের করে?
+! f Yes. flush(), or autoflush with true. || ঠিক। flush(), বা true দিয়ে নিজে নিজে।
+x b The buffer holds it back. || বাফার আটকে রাখে।
+CODE Printing.java
+TERM PrintWriter | প্রিন্টরাইটার | Prints text for people, in any language. | যেকোনো ভাষায় মানুষের জন্য লেখা ছাপে।
+TERM flush() | বের করে দেওয়া | Empties the buffer now. | বাফার এখনই খালি করে।
+TERM printf() | প্রিন্টএফ | Prints with a form: `%d`, `%s`, `%.2f`. | ফর্ম ধরে ছাপে: `%d`, `%s`, `%.2f`।
+
+## 13.4 Reading and writing files · ফাইল পড়া আর লেখা
+EN: Open, use, close. `FileOutputStream` writes bytes, `FileInputStream` reads them back; `read()` gives -1 at the end. All of it can go wrong, so Java demands that you deal with `IOException`.
+BN: খোলো, ব্যবহার করো, বন্ধ করো। `FileOutputStream` বাইট লেখে, `FileInputStream` পড়ে; শেষে `read()` দেয় -1। সবকিছুতেই ভুল হতে পারে, তাই জাভা `IOException`-এর ব্যবস্থা চায়।
+TECH: Copying a photo is this loop: read a piece, write a piece, until -1. || ছবি কপি মানে এই লুপ: একটু পড়ো, একটু লেখো, -1 না আসা পর্যন্ত।
+WARN: `new FileOutputStream("diary.txt")` empties an old file at once. To add at the end write `(name, true)`. || `new FileOutputStream("diary.txt")` পুরোনো ফাইল সঙ্গে সঙ্গে খালি করে। শেষে যোগ করতে লিখুন `(name, true)`।
+@ w woman 1b You|আপনি; f folder 3b tea.txt; ~o pen 2a FileOutputStream; ~i lens 4a FileInputStream; ~a card 3a =cha content|ভেতরে; ~l lock 5b closed|বন্ধ
+> Open for writing. The file is made new. || লেখার জন্য খোলা। ফাইল নতুন হলো। || +o, *f
+> Write, and close it. || লিখে বন্ধ করুন। || +a, +l, -o
+> Open again, for reading. Byte after byte, until -1. || আবার খোলা, পড়ার জন্য। বাইটের পর বাইট, -1 পর্যন্ত। || -l, +i, *a
+> Close again. || আবার বন্ধ। || -i, +l
+? What must never be forgotten at the end? || শেষে কী ভোলা যাবে না?
+! l Yes. Closing. || ঠিক। বন্ধ করা।
+x a The content is in the file. || লেখা তো ফাইলে আছে।
+CODE FileDemo.java
+TERM FileInputStream, FileOutputStream | ফাইলের বাইট নল | Read and write the bytes of a file. | ফাইলের বাইট পড়ে ও লেখে।
+TERM IOException | আই-ও ভুল | Trouble with reading or writing. | পড়া বা লেখার বিপদ।
+
+## 13.5 The door that closes itself · যে দরজা নিজে বন্ধ হয়
+EN: `try (FileReader f = new FileReader(...)) { ... }` closes the file by itself, whatever happens. No `finally`, no forgetting. It works for everything that is `AutoCloseable`, and also for several things at once.
+BN: `try (FileReader f = new FileReader(...)) { ... }` ফাইল নিজেই বন্ধ করে, যা-ই হোক। `finally` লাগে না, ভোলাও যায় না। `AutoCloseable` এমন সবকিছুতে চলে, একসঙ্গে কয়েকটাতেও।
+TECH: Database connections are opened like this today. Before, forgotten connections brought down many servers. || আজ ডেটাবেসের সংযোগ এভাবেই খোলা হয়। আগে ভুলে যাওয়া সংযোগে অনেক সার্ভার বসে যেত।
+WARN: Things are closed in reverse order: the last opened is closed first. || বন্ধ হয় উল্টো ক্রমে: শেষে যেটা খোলা, সেটা আগে।
+@ f fridge 3b fridge|ফ্রিজ; c child 1b Rafi|রাফি; ~o door 4b door open|দরজা খোলা; ~s lock 4a closes itself|নিজে বন্ধ হয়; ~e star #c0392b 2a phone rings!|ফোন বাজল!
+> Rafi opens the fridge. || রাফি ফ্রিজ খুলল। || +o
+> The phone rings and he runs away. An exception! || ফোন বাজল, সে দৌড়াল। এক্সেপশন! || +e, c>2b
+> With an ordinary door everything would spoil now. || সাধারণ দরজা হলে সব নষ্ট হতো। || *f
+> This door closes by itself. || এই দরজা নিজেই বন্ধ হয়। || -o, +s
+? What did Rafi not have to do? || রাফিকে কী করতে হয়নি?
+! s Yes. Closing happened by itself. || ঠিক। বন্ধ হলো নিজেই।
+x f He did open it. || খুলেছিল তো সে-ই।
+CODE SelfClosing.java
+TERM try-with-resources | নিজে বন্ধ হওয়া try | Closes what was opened in the brackets. | বন্ধনীতে যা খোলা, তা নিজেই বন্ধ করে।
+TERM AutoCloseable | নিজে বন্ধ হওয়ার যোগ্য | The interface with the method close(). | close() মেথডসহ ইন্টারফেস।
+
+## 13.6 instanceof, transient, volatile, native · instanceof, transient, volatile, native
+EN: `x instanceof Cow` asks: is this really a cow? Then a cast is safe. `transient` says: don't store this field with the object. `volatile` says: other threads change this. `native` marks a method written in C. `strictfp` made decimals equal everywhere; since Java 17 that is always so.
+BN: `x instanceof Cow` জিজ্ঞেস করে: এটা কি সত্যিই গরু? হলে কাস্ট নিরাপদ। `transient` বলে: অবজেক্ট জমা রাখার সময় এই ফিল্ড বাদ। `volatile` বলে: অন্য থ্রেড এটা বদলায়। `native` হলো C-তে লেখা মেথড। `strictfp` দশমিক হিসাব সবখানে এক করত; জাভা ১৭ থেকে সবসময়ই তাই।
+TECH: A password field should be `transient`, so that it never ends up in a file. || পাসওয়ার্ডের ফিল্ড `transient` হওয়া উচিত, যাতে কখনো ফাইলে না যায়।
+WARN: A wrong cast throws `ClassCastException`. Ask with instanceof first. || ভুল কাস্টে `ClassCastException`। আগে instanceof দিয়ে জিজ্ঞেস করুন।
+@ g guard 1b instanceof; b gift 3b Object x: what is inside?|Object x: ভেতরে কী?; ~c cow 4b a Cow!|একটা গরু!; q sign 2a =Cow? question|প্রশ্ন; ~k key 4a cast: safe now|কাস্ট: এখন নিরাপদ
+> A wrapped object. We only know: Object. || মোড়ানো অবজেক্ট। শুধু জানি: Object। || *b
+> Ask first: is it a Cow? || আগে জিজ্ঞেস: এটা কি Cow? || *q, g:"Let me see.|দেখি।"
+> Yes. Now you may cast and milk it. || হ্যাঁ। এবার কাস্ট করে দুধ দোয়ানো যায়। || +c, +k
+? What makes the cast safe? || কাস্ট নিরাপদ হলো কীসে?
+! q Yes. Asking with instanceof. || ঠিক। instanceof দিয়ে জিজ্ঞেস করে।
+x b The box alone tells nothing. || বাক্স নিজে কিছু বলে না।
+CODE Asking.java
+TERM instanceof | কোন ধরনের | Is this object of that kind? | অবজেক্টটা কি ওই ধরনের?
+TERM transient | জমা নয় | This field is not stored with the object. | এই ফিল্ড অবজেক্টের সঙ্গে জমা হয় না।
+TERM native | অন্য ভাষার | A method written in C or C++. | C বা C++-এ লেখা মেথড।
+TERM strictfp | কড়া দশমিক | The same decimal results on all machines. | সব যন্ত্রে দশমিকের একই ফল।
+
+## 13.7 assert, static import, this() · assert, static import, this()
+EN: `assert age >= 0;` is a check while developing. It works only when you start with `java -ea`. `import static` lets you write `sqrt(9)` without `Math.`. And `this(...)` in a constructor calls another constructor of the same class.
+BN: `assert age >= 0;` বানানোর সময়ের পরীক্ষা। শুধু `java -ea` দিয়ে চালালে কাজ করে। `import static` দিলে `Math.` ছাড়াই `sqrt(9)` লেখা যায়। আর কনস্ট্রাক্টরে `this(...)` একই ক্লাসের আরেক কনস্ট্রাক্টর ডাকে।
+TECH: Teams run their tests with `-ea` and the finished program without. So the checks cost nothing for customers. || দলগুলো টেস্ট চালায় `-ea` দিয়ে, আসল প্রোগ্রাম ছাড়া। তাই গ্রাহকের কোনো খরচ নেই।
+WARN: Never put real work into an assert: `assert save();`. Without `-ea` nothing is saved. || assert-এ আসল কাজ রাখবেন না: `assert save();`। `-ea` না থাকলে কিছুই জমা হয় না।
+@ g guard 3a assert; w woman 1b Developer|ডেভেলপার; e btn 2a -ea: on|-ea: চালু; ~x star #c0392b 4a AssertionError; a card 3b =-5 age|বয়স; u child 5b Customer|গ্রাহক
+> While building: -ea switches the guard on. || বানানোর সময়: -ea পাহারাদার চালু করে। || *e, *g
+> age = -5? He sounds the alarm at once. || age = -5? সে সঙ্গে সঙ্গে জানায়। || +x, *a
+> The mistake is repaired. At the customer's the guard sleeps. || ভুল ঠিক হলো। গ্রাহকের কাছে পাহারাদার ঘুমায়। || -x, a=70, *u
+? What switches the checks on? || পরীক্ষা চালু করে কে?
+! e Yes. java -ea. || ঠিক। java -ea।
+x u The customer doesn't notice them. || গ্রাহক টেরও পায় না।
+CODE Checks.java jvm=-ea
+TERM assert | নিশ্চিত করা | A check for developers, on only with -ea. | ডেভেলপারের পরীক্ষা, শুধু -ea দিলে চলে।
+TERM static import | স্ট্যাটিক ইমপোর্ট | Use static names without the class name. | ক্লাসের নাম ছাড়া static নাম ব্যবহার।
+TERM this(...) | নিজের কনস্ট্রাক্টর | Calls another constructor of the same class. | একই ক্লাসের আরেক কনস্ট্রাক্টর ডাকে।

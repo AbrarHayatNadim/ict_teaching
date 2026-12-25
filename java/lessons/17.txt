@@ -1,0 +1,89 @@
+# 17 | Working with text: String and StringBuilder | লেখা নিয়ে কাজ: String ও StringBuilder
+Making, cutting, comparing and joining texts, and the fast way to build long ones. || লেখা বানানো, কাটা, মেলানো, জোড়া, আর লম্বা লেখা দ্রুত গড়ার উপায়।
+
+## 17.1 A text is carved in stone · লেখা পাথরে খোদাই
+EN: A `String` never changes. Every method that seems to change it gives you a new text, and the old one stays. You join with `+`, ask for `length()`, and make texts from characters.
+BN: `String` কখনো বদলায় না। যে মেথড বদলাচ্ছে বলে মনে হয়, সে আসলে নতুন লেখা দেয়, পুরোনোটা থাকে। `+` দিয়ে জোড়া, `length()` দিয়ে মাপ, আর অক্ষর থেকেও লেখা বানানো যায়।
+TECH: Because Strings never change, many threads may read them together safely. || String বদলায় না বলে অনেক থ্রেড একসঙ্গে নিরাপদে পড়তে পারে।
+WARN: `s.toUpperCase();` alone does nothing useful. Write `s = s.toUpperCase();`. || শুধু `s.toUpperCase();` লিখে লাভ নেই। লিখুন `s = s.toUpperCase();`।
+@ m man 1b Mason|মিস্ত্রি; a board 2b =cha stone 1|পাথর ১; ~b board 4b =CHA stone 2|পাথর ২; s sign 3a =toUpper order|আদেশ; ~v card 1a =s name|নাম
+> The word cha is carved in stone. || cha শব্দটা পাথরে খোদাই। || *a
+> "In capitals, please!" He can't change the stone... || "বড় হাতের অক্ষরে!" পাথর তো বদলানো যায় না... || *s
+> ...so he makes a second one. || ...তাই দ্বিতীয়টা বানায়। || +b
+> Now you decide which stone the name s stands for. || এবার ঠিক করুন s নামটা কোন পাথরের। || +v, v->b
+? Which stone was changed? The answer: none. Tap the new one. || কোন পাথর বদলাল? একটাও না। নতুনটা ছুঁয়ে দেখান।
+! b Yes. A new String was made. || ঠিক। নতুন String হয়েছে।
+x a This one is just as before. || এটা আগের মতোই।
+CODE Stone.java
+TERM immutable | অপরিবর্তনীয় | Can't be changed after it is made. | বানানোর পরে বদলানো যায় না।
+TERM concatenation | জোড়া লাগানো | Joining texts with `+`. | `+` দিয়ে লেখা জোড়া।
+
+## 17.2 Looking inside, and comparing · ভেতরে দেখা, আর মেলানো
+EN: `charAt(0)` gives the first letter. `equals` compares exactly, `equalsIgnoreCase` ignores capitals. `startsWith` and `endsWith` look at the edges. `compareTo` tells which one comes first in the dictionary: below 0 means "before".
+BN: `charAt(0)` দেয় প্রথম অক্ষর। `equals` হুবহু মেলায়, `equalsIgnoreCase` বড়-ছোট হাতের তফাত ধরে না। `startsWith` আর `endsWith` দুই প্রান্ত দেখে। `compareTo` বলে অভিধানে কে আগে: ০-র কম মানে "আগে"।
+TECH: `file.endsWith(".jpg")` decides whether an upload is a picture. `equalsIgnoreCase` is used for e-mail addresses. || `file.endsWith(".jpg")` দেখে আপলোডটা ছবি কি না। ইমেইল ঠিকানায় `equalsIgnoreCase` চলে।
+WARN: `==` compares the objects, not the letters. Use `equals`. || `==` অবজেক্ট মেলায়, অক্ষর নয়। `equals` নিন।
+@ t woman 1b Teacher|আপা; a card 2b =Asma first|প্রথম; b card 3b =asma second|দ্বিতীয়; c card 5b =Rina third|তৃতীয়; ~x ok 2a equalsIgnoreCase; ~y no 3a equals; ~z card 4a =<0 compareTo
+> Asma and asma. The same? || Asma আর asma। একই? || *a, *b
+> equals says no: A is not a. || equals বলে না: A আর a এক নয়। || +y
+> equalsIgnoreCase says yes. || equalsIgnoreCase বলে হ্যাঁ। || +x
+> Asma compared with Rina: below 0, Asma comes first. || Asma আর Rina: ০-র কম, Asma আগে। || +z, *a, *c
+? Who comes later in the dictionary, Asma or Rina? || অভিধানে কে পরে, Asma না Rina?
+! c Yes. R after A. || ঠিক। A-র পরে R।
+x a A stands at the beginning. || A শুরুতেই।
+CODE Compare.java
+TERM charAt() | নির্দিষ্ট অক্ষর | The letter at a place, counted from 0. | ০ থেকে গোনা জায়গার অক্ষর।
+TERM compareTo() | কে আগে | Below 0: before. 0: equal. Above 0: after. | ০-র কম: আগে। ০: সমান। বেশি: পরে।
+TERM startsWith(), endsWith() | শুরু ও শেষ | Does the text begin or end like this? | লেখা কি এভাবে শুরু বা শেষ?
+
+## 17.3 Finding, cutting, replacing · খোঁজা, কাটা, বদলানো
+EN: `indexOf` finds a place (-1: not there). `substring(from, to)` cuts a piece out; the end is not included. `replace` exchanges, `strip` removes spaces at both ends.
+BN: `indexOf` জায়গা খোঁজে (-1: নেই)। `substring(from, to)` টুকরো কাটে; শেষেরটা বাদ থাকে। `replace` বদলায়, `strip` দুই প্রান্তের ফাঁকা সরায়।
+TECH: Taking an e-mail address apart: everything before `@` is the name, everything after it the server. || ইমেইল ঠিকানা ভাঙা: `@`-এর আগেরটা নাম, পরেরটা সার্ভার।
+WARN: `substring(2, 5)` gives 3 letters: places 2, 3 and 4. || `substring(2, 5)` দেয় ৩টা অক্ষর: ২, ৩, ৪ নম্বর।
+@ a cell 1b =r 0; b cell 2b =@ 1; c cell 3b =b 2; d cell 4b =d 3; w woman 1a Cutter|কাটেন যিনি; ~i sign 2a =1 indexOf; ~s pen 4a substring(2)
+> Where is the @? || @ কোথায়? || *b
+> indexOf('@') says: at place 1. || indexOf('@') বলে: ১ নম্বরে। || +i, *b
+> substring(2): everything from place 2 on. That is "bd". || substring(2): ২ নম্বর থেকে সব। মানে "bd"। || +s, *c, *d
+? What does substring(0, 1) give? || substring(0, 1) কী দেয়?
+! a Yes. Only place 0; the end is not included. || ঠিক। শুধু ০ নম্বর; শেষেরটা বাদ।
+x b Place 1 is the end and stays out. || ১ নম্বর শেষ, তাই বাদ।
+CODE Cutting.java
+TERM indexOf() | কোথায় আছে | The place of a letter or text, or -1. | অক্ষর বা লেখার জায়গা, বা -1।
+TERM substring() | টুকরো | From a place up to, but without, another. | এক জায়গা থেকে আরেকটার আগ পর্যন্ত।
+TERM strip(), trim() | ফাঁকা সরানো | Remove spaces at both ends. | দুই প্রান্তের ফাঁকা সরায়।
+
+## 17.4 Splitting, joining, turning into text · ভাগ করা, জোড়া, লেখা বানানো
+EN: `split(",")` makes an array out of a text, `String.join` makes a text out of many. `String.valueOf(42)` turns anything into text. Java 11 brought `repeat`, `isBlank` and `lines`.
+BN: `split(",")` লেখা থেকে অ্যারে বানায়, `String.join` অনেকগুলো থেকে এক লেখা। `String.valueOf(42)` যেকোনো কিছুকে লেখা বানায়। জাভা ১১ এনেছে `repeat`, `isBlank` আর `lines`।
+TECH: Reading a CSV file in its simplest form: for each line `split(",")`. || CSV ফাইল পড়ার সবচেয়ে সহজ রূপ: প্রতি লাইনে `split(",")`।
+WARN: `split(".")` gives nothing: the point has a special meaning there (30.1). Write `split("\\.")`. || `split(".")` কিছুই দেয় না: ওখানে ফোঁটার বিশেষ মানে (৩০.১)। লিখুন `split("\\.")`।
+@ k man 1b You|আপনি; a sign 3a =a,b,c one text|এক লেখা; p pen 1a split(","); x card 2b =a ; y card 3b =b ; z card 4b =c ; ~j sign #2b6ca3 5a =a-b-c join
+> One long text with commas. || কমা দেওয়া এক লম্বা লেখা। || *a
+> split cuts at every comma: three pieces. || split প্রতি কমায় কাটে: তিন টুকরো। || *p, *x, *y, *z
+> join puts them together again, with a sign of your choice. || join আবার জোড়ে, আপনার পছন্দের চিহ্ন দিয়ে। || +j
+? Which text did join make? || join কোন লেখা বানাল?
+! j Yes. With a dash between. || ঠিক। মাঝে ড্যাশ।
+x a That was the beginning. || ওটা ছিল শুরু।
+CODE SplitJoin.java
+TERM split() | ভাগ করা | Cuts a text into an array. | লেখা কেটে অ্যারে বানায়।
+TERM String.join() | জোড়া | Joins texts with a sign between them. | মাঝে চিহ্ন দিয়ে লেখা জোড়ে।
+TERM valueOf() | লেখা বানানো | Turns a value into text. | মানকে লেখা বানায়।
+
+## 17.5 Clay instead of stone: StringBuilder · পাথরের বদলে কাদামাটি: StringBuilder
+EN: If you change a text many times, take clay: `StringBuilder`. `append` adds at the end, `insert` in the middle, `delete` removes, `reverse` turns it round. `StringBuffer` can do the same and is safe for several threads, but slower.
+BN: লেখা বারবার বদলাতে হলে কাদামাটি নিন: `StringBuilder`। `append` শেষে যোগ করে, `insert` মাঝে, `delete` সরায়, `reverse` উল্টে দেয়। `StringBuffer`-ও তাই পারে, কয়েক থ্রেডে নিরাপদ, তবে ধীর।
+TECH: Joining 100,000 lines with `+` in a loop copies everything again each time. With a StringBuilder it takes a blink. || লুপে `+` দিয়ে ১ লাখ লাইন জোড়া মানে প্রতিবার সব আবার কপি। StringBuilder-এ চোখের পলক।
+WARN: Comparing two builders with `equals` doesn't compare the text. Call `toString()` first. || দুই বিল্ডার `equals` দিয়ে মেলালে লেখা মেলে না। আগে `toString()`।
+@ p man 1b Potter|কুমার; c bowl 3b clay: StringBuilder|কাদা: StringBuilder; t sign 3a =cha text|লেখা; a card 2a =append at the end|শেষে; b card 4a =insert in the middle|মাঝে; d card 5a =reverse round|উল্টো
+> The clay says: cha. || কাদায় লেখা: cha। || *c, *t
+> append("!"): the same clay, now longer. || append("!"): একই কাদা, এখন লম্বা। || t=cha!, *a
+> insert(0, "o "): something in front. || insert(0, "o "): সামনে কিছু। || t=o_cha!, *b
+> No new object was made all the time. || একবারও নতুন অবজেক্ট হয়নি। || *c
+? Which one adds at the end? || কোনটা শেষে যোগ করে?
+! a Yes. append. || ঠিক। append।
+x b insert goes to a place you name. || insert যায় আপনার বলা জায়গায়।
+CODE Clay.java
+TERM StringBuilder | স্ট্রিংবিল্ডার | A text that can be changed. | বদলানো যায় এমন লেখা।
+TERM StringBuffer | স্ট্রিংবাফার | The same, safe for several threads. | একই, কয়েক থ্রেডে নিরাপদ।
+TERM capacity | ধারণক্ষমতা | The room already reserved inside. | ভেতরে আগে থেকে রাখা জায়গা।

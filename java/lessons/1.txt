@@ -1,0 +1,91 @@
+# 1 | Where Java came from | জাভা কোথা থেকে এলো
+A short history: why Java was made, how it runs everywhere, and what makes it special. || ছোট একটা ইতিহাস: জাভা কেন বানানো হলো, কীভাবে সবখানে চলে, আর কী তাকে আলাদা করে।
+
+## 1.1 The family: C, C++, Java · পরিবার: C, C++, জাভা
+EN: Languages have parents too. C gave Java its way of writing. C++ gave it the idea of objects. Java kept the good things and left out many dangerous ones, such as free pointers. If you have read the C lessons, much of Java will look familiar.
+BN: ভাষারও মা-বাবা আছে। জাভা লেখার ধরন পেয়েছে C থেকে, অবজেক্টের ধারণা C++ থেকে। ভালোটা রেখেছে, বিপজ্জনক অনেক কিছু বাদ দিয়েছে, যেমন খোলা পয়েন্টার। C-এর পাঠ পড়ে থাকলে জাভার অনেকটাই চেনা লাগবে।
+TECH: Microsoft's C# is a close relative of Java. A programmer who knows one can read the other almost at once. || মাইক্রোসফটের C# জাভার কাছের আত্মীয়। একটা জানলে অন্যটা প্রায় সঙ্গে সঙ্গেই পড়া যায়।
+WARN: Java and JavaScript are not the same language. Only the names are alike. || জাভা আর জাভাস্ক্রিপ্ট এক ভাষা নয়। শুধু নামে মিল।
+@ a man 1b C, 1970s|C, ১৯৭০-এর দশক; b man #2f7d5b 3b C++, 1980s|C++, ১৯৮০-এর দশক; ~c child 5b Java, 1995|জাভা, ১৯৯৫; ~p slip 2a way of writing|লেখার ধরন; ~q gift 4a objects|অবজেক্ট; ~r bin 4b left out|বাদ
+> Grandfather C: short, fast, and strict with himself. || দাদা C: সংক্ষিপ্ত, দ্রুত। || *a, a:"int x = 5;|int x = 5;"
+> Father C++ added objects. He got strong, but complicated. || বাবা C++ যোগ করলেন অবজেক্ট। শক্তিশালী, কিন্তু জটিল। || +p, *b
+> The child Java took the writing and the objects... || সন্তান জাভা নিল লেখার ধরন আর অবজেক্ট... || +c, +q, *p
+> ...and threw away what often broke things. || ...আর যা বারবার বিপদ করত, ফেলে দিল। || +r
+? Who brought the idea of objects into the family? || পরিবারে অবজেক্টের ধারণা কে আনল?
+! b Yes. C++ did, and Java took it over. || ঠিক। C++, জাভা সেটা নিয়েছে।
+x a C has no objects. || C-তে অবজেক্ট নেই।
+CODE Family.java
+TERM Java | জাভা | A programming language from 1995, made by James Gosling's team at Sun. | ১৯৯৫ সালের প্রোগ্রামিং ভাষা, সান কোম্পানিতে জেমস গসলিংয়ের দলের বানানো।
+TERM object-oriented | অবজেক্টভিত্তিক | Programs are built from objects that hold data and can do things. | প্রোগ্রাম গড়া হয় অবজেক্ট দিয়ে, যাদের তথ্য আছে, কাজও পারে।
+
+## 1.2 Write once, run anywhere: bytecode · একবার লেখো, সবখানে চালাও: বাইটকোড
+EN: The Java compiler does not write for one kind of computer. It writes bytecode, a half-finished meal. On every computer sits a helper, the JVM, who finishes it for that machine. So the same file runs on Windows, Mac and Linux.
+BN: জাভার কম্পাইলার কোনো এক ধরনের কম্পিউটারের জন্য লেখে না। সে লেখে বাইটকোড, আধা রান্না করা খাবার। প্রতিটা কম্পিউটারে আছে এক সাহায্যকারী, JVM, যে সেটা ওই যন্ত্রের মতো করে শেষ করে। তাই একই ফাইল চলে উইন্ডোজ, ম্যাক, লিনাক্সে।
+TECH: While a program runs, the JVM watches which parts are used most and turns those into fast machine code. This is the JIT compiler. || প্রোগ্রাম চলার সময় JVM দেখে কোন অংশ বেশি চলে, আর সেটাকে দ্রুত মেশিন কোড বানায়। এর নাম JIT কম্পাইলার।
+WARN: The JVM itself is different for each system. You download the Java for your own computer, but your programs stay the same. || JVM নিজে প্রতিটা সিস্টেমে আলাদা। নিজের কম্পিউটারের জাভাটাই নামাতে হয়, তবে আপনার প্রোগ্রাম একই থাকে।
+@ s paper 1b Hello.java; j mill 2b javac: compiler|javac: কম্পাইলার; ~b tiffin 3a Hello.class: bytecode|Hello.class: বাইটকোড; ~w laptop 4b Windows + JVM; ~l tv 5b Linux + JVM; ~m phone 5a Mac + JVM
+> You write Hello.java, in words people can read. || আপনি লেখেন Hello.java, মানুষের পড়ার মতো। || *s
+> javac turns it into bytecode: a packed, half-cooked meal. || javac সেটাকে বাইটকোড বানায়: প্যাক করা আধা রান্না। || +b, *j
+> Every computer has its own JVM to finish the cooking. || প্রতিটা কম্পিউটারের নিজের JVM আছে, রান্না শেষ করার জন্য। || +w, +l, +m
+> The same box works for all of them. || একই বাক্স সবার জন্য চলে। || b->w, b->l, b->m
+? What is the same on every computer? || সব কম্পিউটারে কোনটা একই থাকে?
+! b Yes. The bytecode file. || ঠিক। বাইটকোডের ফাইল।
+x w Each system has its own JVM. || প্রতি সিস্টেমের নিজের JVM।
+CODE WhereAmI.java
+TERM bytecode | বাইটকোড | The half-finished form of a Java program, the same for all machines. | জাভা প্রোগ্রামের আধা তৈরি রূপ, সব যন্ত্রে এক।
+TERM JVM | জেভিএম | Java Virtual Machine: the helper that runs bytecode. | জাভা ভার্চুয়াল মেশিন: যে বাইটকোড চালায়।
+TERM JIT | জিট | Turns often-used bytecode into fast machine code while running. | চলার সময় বেশি ব্যবহৃত বাইটকোডকে দ্রুত মেশিন কোড বানায়।
+TERM portability | বহনযোগ্যতা | The same program works on many kinds of computers. | একই প্রোগ্রাম নানা রকম কম্পিউটারে চলে।
+
+## 1.3 Java and the Internet: safety, applets, servlets · জাভা ও ইন্টারনেট: নিরাপত্তা, অ্যাপলেট, সার্ভলেট
+EN: In 1995 Java became famous for applets: little programs inside a web page. They ran inside a fence, so they could not harm your files. Applets are gone today. What stayed is the other side: servlets, Java programs on the server that build the pages you see.
+BN: ১৯৯৫ সালে জাভা বিখ্যাত হয় অ্যাপলেট দিয়ে: ওয়েব পাতার ভেতরের ছোট প্রোগ্রাম। চলত বেড়ার ভেতরে, তাই আপনার ফাইলের ক্ষতি করতে পারত না। অ্যাপলেট আজ আর নেই। রয়ে গেছে অন্য দিকটা: সার্ভলেট, সার্ভারের জাভা প্রোগ্রাম, যা আপনার দেখা পাতা বানায়।
+TECH: Many banks, airlines and shops run their servers in Java. When you check your balance, a Java program often answers. || অনেক ব্যাংক, এয়ারলাইন, দোকানের সার্ভার চলে জাভায়। ব্যালান্স দেখলে প্রায়ই একটা জাভা প্রোগ্রাম উত্তর দেয়।
+WARN: Old books and videos teach applets first. Skip them: modern browsers can't run them. || পুরোনো বই আর ভিডিওতে আগে অ্যাপলেট শেখায়। বাদ দিন: এখনকার ব্রাউজারে চলে না।
+@ u woman 1b You|আপনি; ph phone 2b browser|ব্রাউজার; ~ap tab 2a applet|অ্যাপলেট; ~f lock 3a fence|বেড়া; s router 4b server|সার্ভার; ~sv cook 5b servlet|সার্ভলেট; ~pg paper 3b your page|আপনার পাতা
+> 1995: small programs came along with the web page. || ১৯৯৫: ওয়েব পাতার সঙ্গে ছোট প্রোগ্রাম আসত। || +ap, *ph
+> A fence kept them away from your files. || বেড়া তাদের আপনার ফাইল থেকে দূরে রাখত। || +f
+> Today applets are gone... || আজ অ্যাপলেট নেই... || -ap, -f
+> ...and Java works in the server's kitchen, making a page for you. || ...জাভা কাজ করে সার্ভারের রান্নাঘরে, আপনার জন্য পাতা বানায়। || +sv, +pg, *sv
+? Where does Java work today, when you open a web shop? || আজ ওয়েব দোকান খুললে জাভা কোথায় কাজ করে?
+! sv Yes. On the server, out of sight. || ঠিক। সার্ভারে, চোখের আড়ালে।
+x ph That was the time of applets. || সেটা ছিল অ্যাপলেটের যুগ।
+CODE TinyPage.java
+TERM applet | অ্যাপলেট | An old kind of Java program inside a web page. Not used any more. | ওয়েব পাতার ভেতরের পুরোনো ধরনের জাভা প্রোগ্রাম। এখন চলে না।
+TERM servlet | সার্ভলেট | A Java program on a server that answers visitors. | সার্ভারের জাভা প্রোগ্রাম, যা দর্শকদের উত্তর দেয়।
+TERM security | নিরাপত্তা | The JVM checks bytecode before it runs it. | চালানোর আগে JVM বাইটকোড পরীক্ষা করে।
+
+## 1.4 The famous words about Java · জাভাকে নিয়ে বিখ্যাত শব্দগুলো
+EN: Java's makers described it in a list of words: simple, secure, portable, object-oriented, robust, multithreaded and more. "Robust" means it does not fall over easily. "Multithreaded" means it can do several things at the same time.
+BN: জাভার নির্মাতারা কয়েকটা শব্দে ভাষাটাকে বোঝান: সহজ, নিরাপদ, বহনযোগ্য, অবজেক্টভিত্তিক, মজবুত, মাল্টিথ্রেডেড আরও কিছু। "মজবুত" মানে সহজে ভেঙে পড়ে না। "মাল্টিথ্রেডেড" মানে একসঙ্গে কয়েকটা কাজ পারে।
+TECH: Robust in practice: Java checks every array index and cleans up unused memory by itself. In C both are your own job. || মজবুত মানে কাজে: জাভা প্রতিটা অ্যারের ইনডেক্স পরীক্ষা করে, আর অব্যবহৃত মেমরি নিজেই পরিষ্কার করে। C-তে দুটোই আপনার কাজ।
+WARN: "Interpreted" does not mean slow. With the JIT compiler Java is fast enough for stock exchanges. || "ইন্টারপ্রেটেড" মানে ধীর নয়। JIT কম্পাইলার থাকায় জাভা শেয়ারবাজার চালানোর মতো দ্রুত।
+@ c truck 3b Java|জাভা; a lock 1a secure|নিরাপদ; b house 2a robust|মজবুত; d bag 3a portable|বহনযোগ্য; e pot 4a many tasks|অনেক কাজ একসঙ্গে; f heart 5a simple|সহজ; m man 1b Buyer|ক্রেতা
+> Imagine buying a truck. What do you ask? || ধরুন ট্রাক কিনছেন। কী জিজ্ঞেস করবেন? || *c
+> Is it safe, and does it hold out? Secure and robust. || নিরাপদ তো? টিকবে তো? নিরাপদ ও মজবুত। || *a, *b
+> Does it drive on every road? Portable. || সব রাস্তায় চলে? বহনযোগ্য। || *d
+> Can it carry several loads at once? Multithreaded. || একসঙ্গে কয়েকটা বোঝা নেয়? মাল্টিথ্রেডেড। || *e, *f
+? A wrong step does not bring it down. Which word? || একটা ভুলেই ভেঙে পড়ে না। কোন শব্দ?
+! b Yes. Robust. || ঠিক। মজবুত।
+x d Portable means that it runs on every machine. || বহনযোগ্য মানে সব যন্ত্রে চলে।
+x e That is multithreaded. || সেটা মাল্টিথ্রেডেড।
+CODE Robust.java
+TERM robust | মজবুত | Mistakes are found early and do not silently destroy data. | ভুল আগেই ধরা পড়ে, চুপচাপ তথ্য নষ্ট করে না।
+TERM multithreaded | মাল্টিথ্রেডেড | Can do several things at the same time. | একসঙ্গে কয়েকটা কাজ পারে।
+TERM architecture-neutral | যন্ত্রনিরপেক্ষ | Does not depend on one kind of processor. | এক ধরনের প্রসেসরের ওপর নির্ভর করে না।
+
+## 1.5 How Java keeps growing · জাভা কীভাবে বাড়ছে
+EN: Java 1.0 came in 1996. Big steps were Java 5 (generics), Java 8 (lambdas) and Java 9 (modules). Since 2018 there is a new version every six months. Every few years one of them is an LTS version, which gets repairs for many years.
+BN: জাভা ১.০ আসে ১৯৯৬ সালে। বড় ধাপ ছিল জাভা ৫ (জেনেরিক), জাভা ৮ (ল্যাম্বডা), জাভা ৯ (মডিউল)। ২০১৮ সাল থেকে প্রতি ছয় মাসে নতুন সংস্করণ। কয়েক বছর পরপর একটা হয় LTS, যেটা অনেক বছর মেরামত পায়।
+TECH: Companies usually stay on LTS versions: 8, 11, 17, 21, 25. The book describes Java 11, and all programs here run on 11 and later, unless a lesson says otherwise. || কোম্পানিগুলো সাধারণত LTS সংস্করণে থাকে: ৮, ১১, ১৭, ২১, ২৫। বইটা জাভা ১১ নিয়ে। এখানকার সব প্রোগ্রাম ১১ বা পরের সংস্করণে চলে, পাঠে আলাদা বলা না থাকলে।
+@ a calendar 3a every 6 months|প্রতি ৬ মাসে; v card 1b =11 LTS; b card 2b =12 ; c card 3b =13 ; d card 4b =... ; e card 5b =17 LTS; m man 1a User|ব্যবহারকারী
+> Like a bus timetable: a new version leaves every six months, ready or not. || বাসের সময়সূচির মতো: প্রতি ছয় মাসে একটা নতুন সংস্করণ ছাড়ে। || *a
+> Small buses: 12, 13 and so on. Nice to try. || ছোট বাস: ১২, ১৩ এমন। চেখে দেখার জন্য। || *b, *c
+> Big ones with long service: LTS. Most people wait for these. || বড় বাস, লম্বা সেবা: LTS। বেশিরভাগ মানুষ এটার অপেক্ষা করে। || *v, *e
+? A hospital wants years of repairs. Which one fits? || হাসপাতাল অনেক বছরের মেরামত চায়। কোনটা মানায়?
+! e Yes. An LTS version. || ঠিক। LTS সংস্করণ।
+x b This one is replaced after six months. || এটা ছয় মাস পরেই বদলে যায়।
+CODE Version.java
+TERM LTS | এলটিএস | Long-term support: a version that is repaired for years. | লম্বা সময়ের সেবা: যে সংস্করণ বছরের পর বছর মেরামত পায়।
+TERM JDK | জেডিকে | Java Development Kit: compiler, JVM and library together. | জাভা ডেভেলপমেন্ট কিট: কম্পাইলার, JVM আর লাইব্রেরি একসঙ্গে।
+TERM feature release | ফিচার সংস্করণ | The version that comes every six months. | প্রতি ছয় মাসে আসা সংস্করণ।

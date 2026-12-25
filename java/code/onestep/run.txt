@@ -1,0 +1,4 @@
+java Hello.java Grandma
+ls
+chmod +x add
+./add 3 4 5

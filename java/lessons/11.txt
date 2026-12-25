@@ -1,0 +1,107 @@
+# 11 | Several things at once: threads | একসঙ্গে কয়েকটা কাজ: থ্রেড
+One program, many hands. How they share the work without bumping into each other. || এক প্রোগ্রাম, অনেক হাত। ঠোকাঠুকি না করে কীভাবে কাজ ভাগ করে।
+
+## 11.1 A second pair of hands · দ্বিতীয় জোড়া হাত
+EN: A thread is one line of work. Every program starts with one, the main thread. To get a second, give a `Thread` a job (a `Runnable`) and call `start()`. Or extend `Thread` and write `run()`. While one waits, the other can work.
+BN: থ্রেড হলো কাজের একটা ধারা। প্রতিটা প্রোগ্রাম একটা দিয়ে শুরু, main থ্রেড। দ্বিতীয়টা পেতে `Thread`-কে একটা কাজ (`Runnable`) দিয়ে `start()` ডাকুন। বা `Thread` extend করে `run()` লিখুন। একজন অপেক্ষা করলে অন্যজন কাজ করে।
+TECH: While a video plays, another thread loads the next part. That is why it doesn't stop. || ভিডিও চলার সময় আরেক থ্রেড পরের অংশ নামায়। তাই থামে না।
+WARN: Calling `run()` yourself starts no thread. It is an ordinary call. You need `start()`. || নিজে `run()` ডাকলে থ্রেড শুরু হয় না, সাধারণ ডাক হয়। লাগবে `start()`।
+@ a cook 1b main thread|main থ্রেড; r pot 2b rice|ভাত; ~b cook 4b second thread|দ্বিতীয় থ্রেড; f fish 5b fish|মাছ; ~x btn 3a start()
+> One cook alone: first the rice, then the fish. || একা এক রাঁধুনি: আগে ভাত, পরে মাছ। || *a, *r
+> start(): a helper comes. || start(): সাহায্যকারী এলো। || +x, +b
+> Now both work at the same time. || এখন দুজন একসঙ্গে কাজ করে। || *r, *f, *a, *b
+? What brought the helper? || সাহায্যকারী কে আনল?
+! x Yes. start(). || ঠিক। start()।
+x a He was there from the beginning. || সে শুরু থেকেই ছিল।
+CODE* TwoCooks.java
+TERM thread | থ্রেড | One line of work inside a program. | প্রোগ্রামের ভেতরে কাজের একটা ধারা।
+TERM Runnable | রানেবল | A job with a method `run()`. | `run()` মেথডসহ একটা কাজ।
+TERM start() | শুরু | Starts the new thread, which then calls run(). | নতুন থ্রেড শুরু করে, সে run() ডাকে।
+TERM Thread.sleep() | ঘুম | Lets the thread rest for some milliseconds. | থ্রেডকে কয়েক মিলিসেকেন্ড থামায়।
+
+## 11.2 Waiting for each other: join · একে অন্যের অপেক্ষা: join
+EN: `t.join()` means: "I wait here until t is finished". `isAlive()` asks if it still works. A priority from 1 to 10 is only a wish; the operating system decides.
+BN: `t.join()` মানে: "t শেষ না হওয়া পর্যন্ত আমি এখানে অপেক্ষা করি"। `isAlive()` জিজ্ঞেস করে সে এখনো কাজ করছে কি না। ১ থেকে ১০ অগ্রাধিকার শুধু একটা ইচ্ছা; ঠিক করে অপারেটিং সিস্টেম।
+TECH: Adding up a year: twelve threads for twelve months, then join them all, then print the total. || সারা বছরের হিসাব: বারো মাসে বারো থ্রেড, তারপর সবাইকে join, তারপর মোট ছাপা।
+WARN: Reading the result before `join()`. Perhaps it isn't there yet. || `join()`-এর আগে ফল পড়া। হয়তো তখনো তৈরি হয়নি।
+@ m woman 1b Mother: main|মা: main; a child 3b Rafi|রাফি; b girl 5b Mitu|মিতু; ~x ok 3a finished|শেষ; ~y ok 5a finished|শেষ; ~d plate 2b dinner|রাতের খাবার
+> The children do their homework. Mother waits: join(). || বাচ্চারা বাড়ির কাজ করে। মা অপেক্ষায়: join()। || m:"I'll wait.|অপেক্ষা করছি।"
+> Rafi is finished. Mitu is still alive, I mean: busy. || রাফি শেষ। মিতু এখনো ব্যস্ত (isAlive)। || +x, *b
+> Both finished. Only now is there dinner. || দুজনেই শেষ। এবারই রাতের খাবার। || +y, +d
+? Who was waiting with join()? || join() দিয়ে কে অপেক্ষা করছিল?
+! m Yes. The thread that calls join. || ঠিক। যে থ্রেড join ডাকে।
+x b She was working. || সে কাজ করছিল।
+CODE* Joining.java
+TERM join() | যোগ দেওয়া | Waits until another thread has finished. | আরেক থ্রেড শেষ হওয়া পর্যন্ত অপেক্ষা।
+TERM isAlive() | কাজ চলছে? | Is this thread still running? | থ্রেডটা এখনো চলছে কি না।
+TERM priority | অগ্রাধিকার | A wish from 1 to 10 for more computer time. | বেশি সময় পাওয়ার ইচ্ছা, ১ থেকে ১০।
+
+## 11.3 One at a time: synchronized · একবারে একজন: synchronized
+EN: If two threads change the same thing at the same moment, something gets lost. `synchronized` puts a key on the door: whoever has the key goes in, the others wait. Every object in Java has such a key, its monitor.
+BN: দুই থ্রেড একই মুহূর্তে একই জিনিস বদলালে কিছু হারায়। `synchronized` দরজায় একটা চাবি রাখে: যার হাতে চাবি সে ঢোকে, বাকিরা অপেক্ষা করে। জাভার প্রতিটা অবজেক্টের এমন চাবি আছে, নাম মনিটর।
+TECH: Two people take money from one account at the same second. Without a lock both see 500 and both get 500. || দুজন একই সেকেন্ডে এক অ্যাকাউন্ট থেকে টাকা তোলে। তালা না থাকলে দুজনেই ৫০০ দেখে, দুজনেই ৫০০ পায়।
+WARN: All methods that touch the shared data must be synchronized, not only one. || ভাগের তথ্য ছোঁয় এমন সব মেথডই synchronized হতে হবে, একটা নয়।
+@ d door 3b synchronized; k key 3a one key|একটাই চাবি; a man 1b Thread A|থ্রেড A; b woman 2b Thread B|থ্রেড B; n tin 5b =5 count|গণনা
+> Both want to change the count. || দুজনেই গণনা বদলাতে চায়। || *n
+> A takes the key and goes in. B waits outside. || A চাবি নিয়ে ঢুকল। B বাইরে অপেক্ষায়। || a>4b, k>4a, n=6
+> A comes out and hangs the key back. || A বেরিয়ে চাবি ঝুলিয়ে রাখল। || a>1b, k>3a
+> Now B. The count is right: 7. || এবার B। গণনা ঠিক: ৭। || b>4b, k>4a, n=7
+? What makes sure that only one is inside? || একবারে একজন, কে নিশ্চিত করে?
+! k Yes. There is only one key. || ঠিক। চাবি একটাই।
+x n The count can't protect itself. || গণনা নিজেকে রক্ষা করতে পারে না।
+CODE* Counter.java
+TERM race condition | দৌড়ের গোলমাল | The result depends on who is faster. | কে দ্রুত, তার ওপর ফল নির্ভর করে।
+TERM synchronized | একবারে একজন | Only the thread with the key may go in. | যার হাতে চাবি, শুধু সেই থ্রেড ঢোকে।
+TERM monitor (lock) | তালা | The key that every object has. | প্রতিটা অবজেক্টের চাবি।
+
+## 11.4 "Wake me when it's ready": wait and notify · "তৈরি হলে জাগিও": wait ও notify
+EN: A cook and a waiter share one counter. If there is no plate, the waiter must not ask again and again. He calls `wait()` and sleeps. The cook puts a plate there and calls `notify()`: wake up!
+BN: রাঁধুনি আর ওয়েটারের একটাই কাউন্টার। থালা না থাকলে ওয়েটার বারবার জিজ্ঞেস করবে না। সে `wait()` ডেকে ঘুমায়। রাঁধুনি থালা রেখে `notify()` ডাকে: জাগো!
+TECH: This is the producer and consumer pattern. Message queues between big systems, such as Kafka, are the same idea. || এর নাম প্রডিউসার ও কনজিউমার। Kafka-র মতো বড় সিস্টেমের বার্তার সারিও একই ধারণা।
+WARN: Put `wait()` into a `while`, not an `if`. A thread may wake up without a reason. || `wait()` রাখুন `while`-এ, `if`-এ নয়। থ্রেড কারণ ছাড়াও জাগতে পারে।
+@ c cook 1b Cook|রাঁধুনি; t table 3b counter|কাউন্টার; w waiter 5b Waiter|ওয়েটার; ~p plate 3a plate|থালা; ~z cloud 5a zzz: wait()|ঘুম: wait(); ~b bell 2a notify()
+> No plate on the counter. The waiter sleeps: wait(). || কাউন্টারে থালা নেই। ওয়েটার ঘুমায়: wait()। || +z
+> The cook puts one there and rings: notify(). || রাঁধুনি একটা রেখে ঘণ্টা দেয়: notify()। || +p, +b
+> The waiter wakes up and takes it. || ওয়েটার জেগে নিয়ে যায়। || -z, -b, p>4b
+> Now the cook waits until the counter is free again. || এবার রাঁধুনি অপেক্ষা করে, কাউন্টার খালি হওয়া পর্যন্ত। || *t
+? What does the waiter do while there is no plate? || থালা না থাকলে ওয়েটার কী করে? সেটা এখন কে করছে?
+! c Yes. Now it is the cook who waits. || ঠিক। এবার রাঁধুনি অপেক্ষায়।
+x w He has just got his plate. || সে তো এখনই থালা পেল।
+CODE* Kitchen2.java
+TERM wait() | অপেক্ষা | Gives the key back and sleeps. | চাবি ফেরত দিয়ে ঘুমায়।
+TERM notify(), notifyAll() | জাগানো | Wakes one sleeper, or all of them. | একজনকে বা সবাইকে জাগায়।
+TERM producer and consumer | প্রডিউসার ও কনজিউমার | One makes, the other uses, at their own speed. | একজন বানায়, অন্যজন ব্যবহার করে, যে যার গতিতে।
+
+## 11.5 Nobody can move: deadlock · কেউ নড়তে পারে না: ডেডলক
+EN: A has the spoon and wants the pot. B has the pot and wants the spoon. Both wait for ever: a deadlock. The cure is simple: everybody takes the things in the same order.
+BN: A-র হাতে চামচ, চায় হাঁড়ি। B-র হাতে হাঁড়ি, চায় চামচ। দুজনেই চিরকাল অপেক্ষায়: ডেডলক। ওষুধ সহজ: সবাই একই ক্রমে জিনিস নেবে।
+TECH: Databases look for such circles and stop one of the two: "deadlock found, try restarting transaction". || ডেটাবেস এমন চক্র খুঁজে দুজনের একজনকে থামায়: "deadlock found, try restarting transaction"।
+WARN: It may work a thousand times and freeze on the next. Tests hardly find it. || হাজারবার ঠিক চলে পরেরবার আটকাতে পারে। টেস্টে সহজে ধরা পড়ে না।
+@ a man 1b A; b woman 5b B; s spoon 2a spoon|চামচ; p pot 4a pot|হাঁড়ি; ~x no 3b stuck|আটকে গেছে; ~o card 3a =1,2 same order|একই ক্রম
+> A takes the spoon, B the pot. || A নিল চামচ, B নিল হাঁড়ি। || a->s, b->p
+> Now each wants what the other one has. || এবার দুজনেই চায় অন্যেরটা। || a:"The pot, please!|হাঁড়িটা দাও!"
+> Nobody lets go. Nothing moves any more. || কেউ ছাড়ে না। কিছুই নড়ে না। || +x
+> A rule helps: always the spoon first, then the pot. || নিয়ম করলে হয়: সবসময় আগে চামচ, পরে হাঁড়ি। || -x, +o, b-/p
+? What prevents the deadlock? || ডেডলক কীসে ঠেকে?
+! o Yes. The same order for all. || ঠিক। সবার একই ক্রম।
+x p The pot was half of the problem. || হাঁড়ি ছিল সমস্যার অর্ধেক।
+CODE* SameOrder.java
+TERM deadlock | ডেডলক | Two threads wait for each other for ever. | দুই থ্রেড চিরকাল একে অন্যের অপেক্ষায়।
+TERM lock order | নেওয়ার ক্রম | All take the locks in the same order. | সবাই একই ক্রমে তালা নেয়।
+
+## 11.6 Pause, stop, and the states of a thread · থামা, শেষ, আর থ্রেডের অবস্থা
+EN: The old methods `suspend`, `resume` and `stop` are dangerous. Instead you ask politely: a flag that the thread itself looks at. `getState()` tells how a thread is: NEW, RUNNABLE, WAITING, TIMED_WAITING, BLOCKED, TERMINATED.
+BN: পুরোনো মেথড `suspend`, `resume`, `stop` বিপজ্জনক। তার বদলে ভদ্রভাবে বলুন: একটা ফ্ল্যাগ, যেটা থ্রেড নিজেই দেখে। `getState()` বলে থ্রেডের অবস্থা: NEW, RUNNABLE, WAITING, TIMED_WAITING, BLOCKED, TERMINATED।
+TECH: The "Cancel" button of a download sets such a flag. The thread sees it, deletes the half file and ends. || ডাউনলোডের "বাতিল" বোতাম এমন ফ্ল্যাগ বসায়। থ্রেড দেখে, আধা ফাইল মোছে, শেষ হয়।
+WARN: The flag must be `volatile`, or the thread may never see the change. || ফ্ল্যাগ `volatile` হতে হবে, নইলে থ্রেড বদলটা নাও দেখতে পারে।
+@ a child 1b NEW; b man 2b RUNNABLE; c man #8492a2 3b WAITING; d bin 5b TERMINATED; f sign #b0312a 3a =stop=no flag|ফ্ল্যাগ
+> Just made, not started: NEW. || এইমাত্র বানানো, শুরু হয়নি: NEW। || *a
+> After start() it works: RUNNABLE. || start()-এর পরে কাজ করে: RUNNABLE। || a->b
+> Sometimes it waits for something: WAITING. || কখনো কিছুর অপেক্ষা: WAITING। || b->c
+> We raise the flag. It sees it, tidies up and ends: TERMINATED. || ফ্ল্যাগ তুললাম। সে দেখে গুছিয়ে শেষ: TERMINATED। || f=stop=yes, c->d
+? How do we stop a thread today? || আজ থ্রেড থামাই কীভাবে?
+! f Yes. With a flag that it looks at itself. || ঠিক। একটা ফ্ল্যাগ, যেটা সে নিজে দেখে।
+x d That is the state afterwards. || ওটা পরের অবস্থা।
+CODE* Polite.java
+TERM thread state | থ্রেডের অবস্থা | NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED. | NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED।
+TERM stop flag | থামার ফ্ল্যাগ | A volatile boolean the thread checks itself. | volatile boolean, থ্রেড নিজেই দেখে।

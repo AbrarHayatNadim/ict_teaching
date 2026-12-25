@@ -1,0 +1,106 @@
+# 6 | Classes and objects | ক্লাস ও অবজেক্ট
+The heart of Java: drawing a plan, and building things from it. || জাভার প্রাণ: নকশা আঁকা, আর সেখান থেকে জিনিস বানানো।
+
+## 6.1 The plan and the house · নকশা আর বাড়ি
+EN: A class is a plan, an object is a house built from it. From one plan you can build many houses. Each has its own colour and its own number of rooms.
+BN: ক্লাস হলো নকশা, অবজেক্ট হলো সেই নকশায় বানানো বাড়ি। এক নকশায় অনেক বাড়ি হয়। প্রতিটার নিজের রং, নিজের ঘরের সংখ্যা।
+TECH: In a shop program there is one class `Product` and thousands of product objects, one for each thing on sale. || দোকানের প্রোগ্রামে একটাই ক্লাস `Product`, আর হাজার হাজার পণ্যের অবজেক্ট, প্রতিটা জিনিসের একটা।
+WARN: Mixing them up. You can't live in a plan: first `new`, then use it. || গুলিয়ে ফেলা। নকশায় থাকা যায় না: আগে `new`, তারপর ব্যবহার।
+@ p paper 2a class House: the plan|class House: নকশা; m man 1b Builder|মিস্ত্রি; ~a house 3b mine|আমারটা; ~b house #2b6ca3 5b yours|আপনারটা; ~x card 3a =3 rooms|ঘর; ~y card 5a =5 rooms|ঘর
+> The plan says: a house has rooms. Nobody can live in it yet. || নকশা বলে: বাড়িতে ঘর থাকে। এতে এখনো থাকা যায় না। || *p
+> new House(): the first real house. || new House(): প্রথম আসল বাড়ি। || +a, +x
+> new House() again: a second one, with its own rooms. || আবার new House(): দ্বিতীয়টা, নিজের ঘরসহ। || +b, +y
+> Changing one does not change the other. || একটা বদলালে অন্যটা বদলায় না। || y=6, *b
+? Which one is the class? || ক্লাস কোনটা?
+! p Yes. The plan. || ঠিক। নকশা।
+x a This is an object. || এটা অবজেক্ট।
+CODE Houses.java
+TERM object (instance) | অবজেক্ট | A real thing built from a class. | ক্লাস থেকে বানানো আসল জিনিস।
+TERM instance variable (field) | অবজেক্টের ভ্যারিয়েবল | A value every object has for itself. | প্রতিটা অবজেক্টের নিজের মান।
+TERM dot operator | ডট | Goes into the object: `mine.rooms`. | অবজেক্টের ভেতরে যায়: `mine.rooms`।
+
+## 6.2 A name is a string to a balloon · নাম হলো বেলুনের সুতো
+EN: `House a = new House();` makes two things: the object in memory, and `a`, which only holds on to it. `b = a` does not copy the house. Now two names lead to the same house.
+BN: `House a = new House();` দুটো জিনিস বানায়: মেমরিতে অবজেক্ট, আর `a`, যেটা শুধু তাকে ধরে থাকে। `b = a` বাড়ি কপি করে না। তখন দুই নাম একই বাড়িতে যায়।
+TECH: This is quick and saves memory: passing a huge list to a method passes only the reference. || এটা দ্রুত, মেমরিও বাঁচায়: বিশাল তালিকা মেথডে দিলে যায় শুধু রেফারেন্স।
+WARN: A name that holds nothing is `null`. Using it gives `NullPointerException`, the most famous error in Java. || যে নাম কিছু ধরে নেই, সে `null`। ব্যবহার করলে `NullPointerException`, জাভার সবচেয়ে বিখ্যাত ভুল।
+@ a child 1b a; b child 2b b; h house 4b the object|অবজেক্ট; ~r sign 4a =4 rooms|ঘর; ~n no 2a null
+> a holds one house. || a ধরে আছে একটা বাড়ি। || a->h, +r
+> b = a; now b holds the same house. || b = a; এখন b-ও একই বাড়ি ধরে। || b->h
+> b builds one more room. a sees it, too! || b একটা ঘর বাড়াল। a-ও সেটা দেখে! || r=5, a:"Oh, 5 rooms!|আরে, ৫টা ঘর!"
+> b = null; b lets go. The house stays, a still holds it. || b = null; b ছেড়ে দিল। বাড়ি থাকে, a ধরে আছে। || b-/h, +n
+? How many houses were there? Tap it. || বাড়ি ছিল কয়টা? ছুঁয়ে দেখান।
+! h Yes. Only one, with two names. || ঠিক। একটাই, দুই নামে।
+x b b was only a second name. || b শুধু দ্বিতীয় নাম।
+CODE TwoNames.java
+TERM reference | রেফারেন্স | What an object variable holds: the way to the object. | অবজেক্ট ভ্যারিয়েবলে যা থাকে: অবজেক্টে যাওয়ার পথ।
+TERM null | নাল | "Holds nothing." | "কিছু ধরে নেই।"
+TERM NullPointerException | নাল পয়েন্টার ভুল | Using a name that holds nothing. | কিছু ধরে নেই এমন নাম ব্যবহার।
+
+## 6.3 What an object can do: methods · অবজেক্ট কী পারে: মেথড
+EN: A method is a skill of the object. It has a name, may take values in the brackets, and may give an answer back with `return`. `void` means "no answer".
+BN: মেথড হলো অবজেক্টের দক্ষতা। তার নাম আছে, বন্ধনীতে মান নিতে পারে, আর `return` দিয়ে উত্তর দিতে পারে। `void` মানে "উত্তর নেই"।
+TECH: `account.withdraw(500)` checks the balance, changes it, and says true or false. The screen, the website and the ATM all use the same method. || `account.withdraw(500)` ব্যালান্স দেখে, বদলায়, আর সত্য বা মিথ্যা বলে। পর্দা, ওয়েবসাইট, এটিএম একই মেথড ব্যবহার করে।
+WARN: Every way through a method that promises an answer must reach a `return`. || যে মেথড উত্তর দেওয়ার কথা দেয়, তার প্রতিটা পথে `return` থাকতে হবে।
+@ w woman 1b You|আপনি; f fridge 3b box|বাক্স; q card 2a =volume() question|প্রশ্ন; a card 3a =2×3×4 inside|ভেতরে; ~r card 2b =24 return
+> The object knows its own width, height and depth. || অবজেক্ট নিজের চওড়া, উচ্চতা, গভীরতা জানে। || *f, *a
+> You ask: box.volume() || আপনি জিজ্ঞেস করেন: box.volume() || *q, q->f
+> It calculates by itself and returns 24. || সে নিজেই হিসাব করে ফেরত দেয় ২৪। || q-/f, +r
+? What is the return value? || ফেরত আসা মান কোনটা?
+! r Yes. 24 comes back to you. || ঠিক। ২৪ আপনার কাছে ফেরে।
+x q That is the call. || ওটা ডাক।
+CODE BoxVolume.java
+TERM method | মেথড | A skill of a class: code with a name. | ক্লাসের দক্ষতা: নামসহ কোড।
+TERM parameter, argument | প্যারামিটার, আর্গুমেন্ট | The name inside the method, and the value you give. | মেথডের ভেতরের নাম, আর আপনি যে মান দেন।
+TERM return, void | ফেরত, ভয়েড | Gives an answer back. void: no answer. | উত্তর ফেরত দেয়। void: উত্তর নেই।
+
+## 6.4 Ready from the first second: constructors · শুরু থেকেই তৈরি: কনস্ট্রাক্টর
+EN: A constructor runs when `new` builds an object. It has the same name as the class and no return type. It makes sure that no object starts its life half finished.
+BN: `new` যখন অবজেক্ট বানায়, তখন কনস্ট্রাক্টর চলে। তার নাম ক্লাসের নামেই, ফেরতের ধরন নেই। এতে কোনো অবজেক্ট আধা তৈরি অবস্থায় শুরু হয় না।
+TECH: `new Connection("db.server", 5432)` must know its address from the first moment. The constructor demands it. || `new Connection("db.server", 5432)`-কে শুরু থেকেই ঠিকানা জানতে হয়। কনস্ট্রাক্টর সেটা চায়।
+WARN: As soon as you write a constructor with arguments, `new Box()` without arguments stops working. || আর্গুমেন্টসহ কনস্ট্রাক্টর লিখলেই আর্গুমেন্ট ছাড়া `new Box()` আর চলে না।
+@ m woman 1b Mother|মা; c card 2a =new new Child("Rina")|new Child("Rina"); ~k girl 3b newborn|নবজাতক; ~n card 3a =Rina name|নাম; ~a card 4b =0 age|বয়স
+> new: someone comes into the world. || new: কেউ পৃথিবীতে এলো। || *c, +k
+> At once the constructor gives a name... || সঙ্গে সঙ্গে কনস্ট্রাক্টর নাম দেয়... || +n
+> ...and age 0. Nobody runs around without a name. || ...আর বয়স ০। নাম ছাড়া কেউ ঘোরে না। || +a, m:"Welcome, Rina!|স্বাগতম, রিনা!"
+? When does the constructor run? Tap the moment. || কনস্ট্রাক্টর কখন চলে? মুহূর্তটা ছুঁয়ে দেখান।
+! c Yes. With new. || ঠিক। new-এর সঙ্গে।
+x a The age was set by it. || বয়স তারই দেওয়া।
+CODE Born.java
+TERM constructor | কনস্ট্রাক্টর | Runs with `new` and prepares the object. | `new`-এর সঙ্গে চলে, অবজেক্ট তৈরি করে।
+TERM default constructor | ডিফল্ট কনস্ট্রাক্টর | The empty one Java adds if you write none. | আপনি না লিখলে জাভা যে খালি কনস্ট্রাক্টর দেয়।
+TERM parameterized constructor | মানসহ কনস্ট্রাক্টর | One that takes values. | যেটা মান নেয়।
+
+## 6.5 this, and the cleaner who comes by himself · this, আর নিজে আসা ঝাড়ুদার
+EN: `this` means "I myself, this object". You need it when a parameter has the same name as a field: `this.name = name`. And when no name leads to an object any more, the garbage collector takes it away. You never have to call `free` as in C.
+BN: `this` মানে "আমি নিজে, এই অবজেক্ট"। প্যারামিটার আর ফিল্ডের নাম এক হলে লাগে: `this.name = name`। আর কোনো নামই যখন অবজেক্টকে ধরে নেই, গার্বেজ কালেক্টর সেটা সরিয়ে নেয়। C-এর মতো `free` ডাকতে হয় না।
+TECH: Memory leaks still happen in Java: if a list keeps holding old objects, the cleaner may not touch them. || জাভাতেও মেমরি লিক হয়: কোনো তালিকা পুরোনো অবজেক্ট ধরে রাখলে ঝাড়ুদার ছুঁতে পারে না।
+WARN: `name = name;` in a constructor changes nothing. It copies the parameter into itself. || কনস্ট্রাক্টরে `name = name;` কিছুই করে না। প্যারামিটারকে নিজের মধ্যেই কপি করে।
+@ a woman 1b name a|নাম a; h house 3b object 1|অবজেক্ট ১; ~k house #2b6ca3 4b object 2|অবজেক্ট ২; ~g truck 3a garbage collector|গার্বেজ কালেক্টর
+> a holds object 1. || a ধরে অবজেক্ট ১। || a->h
+> a = new ...: now a holds object 2. || a = new ...: এখন a ধরে অবজেক্ট ২। || a-/h, +k, a->k
+> Nobody holds object 1 any more. Nobody can ever find it again. || অবজেক্ট ১ কেউ ধরে নেই। কেউ আর খুঁজেও পাবে না। || *h
+> The cleaner comes when he has time and takes it away. || ঝাড়ুদার সময় হলে এসে নিয়ে যায়। || +g, -h
+? Which object may not be taken away? || কোন অবজেক্ট সরানো যাবে না?
+! k Yes. a still holds it. || ঠিক। a এখনো ধরে আছে।
+x g He is the cleaner. || তিনি ঝাড়ুদার।
+CODE Myself.java
+TERM this | দিস | The object whose method is running. | যে অবজেক্টের মেথড চলছে, সে নিজে।
+TERM variable hiding | নাম ঢেকে যাওয়া | A parameter with the same name covers the field. | একই নামের প্যারামিটার ফিল্ডকে ঢেকে দেয়।
+TERM garbage collection | গার্বেজ কালেকশন | Java removes objects that nobody can reach. | যাকে কেউ ধরে নেই, জাভা সেই অবজেক্ট সরায়।
+
+## 6.6 A pile of plates: a stack class · থালার স্তূপ: স্ট্যাক ক্লাস
+EN: Now everything together: a class with data inside and two buttons, `push` (put on top) and `pop` (take from the top). Last in, first out. Whoever uses it doesn't need to know how it is stored.
+BN: এবার সব একসঙ্গে: ভেতরে তথ্যসহ একটা ক্লাস, আর দুটো বোতাম, `push` (ওপরে রাখা) আর `pop` (ওপর থেকে নেওয়া)। শেষে যে ঢোকে, আগে সে বেরোয়। ভেতরে কীভাবে রাখা, ব্যবহারকারীর জানতে হয় না।
+TECH: The "back" button of your browser is a stack of pages, and "undo" is a stack of changes. || ব্রাউজারের "পেছনে" বোতাম হলো পাতার স্ট্যাক, আর "আনডু" হলো বদলের স্ট্যাক।
+WARN: Popping from an empty stack. A good class checks this and tells you. || খালি স্ট্যাক থেকে pop। ভালো ক্লাস এটা দেখে আর জানায়।
+@ w woman 1b You|আপনি; a cell 2b =_ 0; b cell 3b =_ 1; c cell 4b =_ 2; t sign 5a =top:_-1 top|ওপরে কে
+> push(10): the first plate. || push(10): প্রথম থালা। || a=10, t=top:_0
+> push(20): on top of it. || push(20): তার ওপরে। || b=20, t=top:_1
+> pop(): the top one comes back, 20. || pop(): ওপরেরটা ফেরে, ২০। || b=_, t=top:_0, w:"I got 20.|পেলাম ২০।"
+? Which plate comes with the next pop? || পরের pop-এ কোন থালা আসবে?
+! a Yes. 10 is on top now. || ঠিক। এখন ১০ ওপরে।
+x c There was never anything here. || এখানে কখনো কিছু ছিল না।
+CODE Plates.java
+TERM stack | স্ট্যাক | A pile: last in, first out. | স্তূপ: শেষে যে ঢোকে, আগে সে বেরোয়।
+TERM push, pop | রাখা, নেওয়া | Put on top, take from the top. | ওপরে রাখা, ওপর থেকে নেওয়া।

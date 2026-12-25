@@ -1,0 +1,56 @@
+# 35 | Servlets: Java behind the web page | সার্ভলেট: ওয়েব পাতার পেছনে জাভা
+A small program on the server that makes a page for each visitor. All examples here really ran in a Tomcat server. || সার্ভারের ছোট প্রোগ্রাম, যা প্রতি দর্শকের জন্য পাতা বানায়। এখানকার সব উদাহরণ সত্যিই Tomcat সার্ভারে চালানো।
+
+## 35.1 A cook in the server's kitchen · সার্ভারের রান্নাঘরের রাঁধুনি
+EN: A servlet lives inside a server such as Tomcat. The server calls `init` once, then `service` (or `doGet`) for every visitor, and `destroy` at the very end. You write what goes into the response, and the browser shows it.
+BN: সার্ভলেট থাকে Tomcat-এর মতো সার্ভারের ভেতরে। সার্ভার একবার `init` ডাকে, তারপর প্রতি দর্শকে `service` (বা `doGet`), একদম শেষে `destroy`। আপনি লেখেন উত্তরে কী যাবে, ব্রাউজার দেখায়।
+TECH: Since 2020 the package is called `jakarta.servlet` instead of `javax.servlet`. The rest stayed the same. Spring Boot runs on top of servlets. || ২০২০ থেকে প্যাকেজের নাম `javax.servlet`-এর বদলে `jakarta.servlet`। বাকিটা একই। Spring Boot সার্ভলেটের ওপর চলে।
+WARN: One servlet object serves all visitors at the same time. Don't keep a visitor's data in its fields. || এক সার্ভলেট অবজেক্ট একসঙ্গে সব দর্শককে সেবা দেয়। দর্শকের তথ্য তার ফিল্ডে রাখবেন না।
+@ s factory 3b Tomcat; c cook 5b servlet|সার্ভলেট; v phone 1b browser|ব্রাউজার; ~i sun 5a init: once|init: একবার; ~p paper 3a page|পাতা; ~q mail 2a GET /hello
+> The server starts the cook: init, only once. || সার্ভার রাঁধুনিকে চালু করে: init, একবারই। || +i, *c
+> A visitor asks for /hello. || দর্শক /hello চায়। || -i, +q, *v
+> The server passes it on: doGet. The cook writes a page. || সার্ভার এগিয়ে দেয়: doGet। রাঁধুনি পাতা লেখে। || +p, *s, *c
+> The page goes to the browser. The cook waits for the next one. || পাতা যায় ব্রাউজারে। রাঁধুনি পরেরজনের অপেক্ষায়। || -q, p>1a
+? Who writes the page? || পাতা লেখে কে?
+! c Yes. The servlet. || ঠিক। সার্ভলেট।
+x v The browser only shows it. || ব্রাউজার শুধু দেখায়।
+RUN servlet1
+TERM servlet | সার্ভলেট | A Java class that answers web requests on a server. | সার্ভারে ওয়েবের অনুরোধের উত্তর দেওয়া জাভা ক্লাস।
+TERM Tomcat | টমক্যাট | A server in which servlets live. | যে সার্ভারে সার্ভলেট থাকে।
+TERM init(), service(), destroy() | জীবনচক্র | Once at the start, for each visitor, once at the end. | শুরুতে একবার, প্রতি দর্শকে, শেষে একবার।
+
+## 35.2 What did the visitor write? Parameters · দর্শক কী লিখল? প্যারামিটার
+EN: A form sends its fields along: `?name=Rina&tea=2`. The servlet reads them with `getParameter("name")`. With GET they stand in the address, with POST they travel inside. `HttpServlet` has a method for each: `doGet` and `doPost`.
+BN: ফর্ম তার ঘরগুলো পাঠায়: `?name=Rina&tea=2`। সার্ভলেট পড়ে `getParameter("name")` দিয়ে। GET-এ থাকে ঠিকানায়, POST-এ যায় ভেতরে করে। `HttpServlet`-এর দুটো মেথড: `doGet` আর `doPost`।
+TECH: GET for looking, POST for changing. So nobody buys something twice by pressing "reload". || দেখার জন্য GET, বদলানোর জন্য POST। তাই "রিলোড" চাপলেও কেউ দুবার কেনে না।
+WARN: Never put a parameter into the page as it is. A visitor could send `<script>`. Replace `<` with `&lt;`. || প্যারামিটার যেমন আছে তেমন পাতায় দেবেন না। কেউ `<script>` পাঠাতে পারে। `<` বদলে `&lt;` করুন।
+@ f form 2b form|ফর্ম; a card 1a =name=Rina field|ঘর; g mail 3a GET: like a postcard|GET: পোস্টকার্ডের মতো; p parcel 3b POST: in a parcel|POST: পার্সেলে; s cook 5b servlet|সার্ভলেট; ~r card 5a =Rina getParameter
+> The form has a field: name. || ফর্মে একটা ঘর: name। || *f, *a
+> GET: everyone can read it in the address, like a postcard. || GET: ঠিকানায় সবাই পড়তে পারে, পোস্টকার্ডের মতো। || *g
+> POST: it travels inside, like in a parcel. || POST: ভেতরে করে যায়, পার্সেলের মতো। || *p
+> For the servlet both are the same: getParameter("name"). || সার্ভলেটের কাছে দুটোই এক: getParameter("name")। || +r, *s
+? Which one fits for an order? || অর্ডারের জন্য কোনটা মানায়?
+! p Yes. POST. || ঠিক। POST।
+x g GET is for looking. || GET দেখার জন্য।
+RUN servlet2
+TERM request parameter | অনুরোধের তথ্য | A field that the visitor sends along. | দর্শকের পাঠানো ঘর।
+TERM doGet(), doPost() | দেখা, পাঠানো | Called for GET and for POST. | GET আর POST-এর জন্য ডাকা হয়।
+TERM HttpServlet | এইচটিটিপি সার্ভলেট | The parent of nearly all servlets. | প্রায় সব সার্ভলেটের মা-বাবা।
+
+## 35.3 Do we know each other? Cookies and sessions · আমরা কি পরিচিত? কুকি ও সেশন
+EN: The web forgets: every request is like the first. A cookie is a note that the browser brings along again. A session goes further: the server keeps a drawer for each visitor, and the cookie holds only its number.
+BN: ওয়েব ভুলে যায়: প্রতিটা অনুরোধ যেন প্রথমবার। কুকি হলো নোট, ব্রাউজার আবার সঙ্গে আনে। সেশন আরও এগোয়: সার্ভার প্রতি দর্শকের জন্য একটা ড্রয়ার রাখে, কুকিতে থাকে শুধু তার নম্বর।
+TECH: Your shopping basket and "still logged in" both live in the session. || বাজারের ঝুড়ি আর "এখনো লগইন", দুটোই থাকে সেশনে।
+WARN: Whoever has the session number is you. So cookies belong on https, with `setSecure(true)` and `setHttpOnly(true)`. || সেশন নম্বর যার কাছে, সে-ই আপনি। তাই কুকি https-এ, `setSecure(true)` আর `setHttpOnly(true)` সহ।
+@ v woman 1b Rina|রিনা; s guard 3b server|সার্ভার; ~k card 2a =No.7 cookie|কুকি; ~d drawer 5b drawer 7: session|ড্রয়ার ৭: সেশন; ~t tin 5a =1 tea in the basket|ঝুড়িতে চা
+> First visit. The server doesn't know her. || প্রথমবার। সার্ভার তাকে চেনে না। || s:"Welcome, new guest.|স্বাগতম, নতুন অতিথি।"
+> He opens drawer number 7 and gives her a slip with it. || তিনি ৭ নম্বর ড্রয়ার খুলে একটা চিরকুট দেন। || +d, +k
+> She puts a tea into the basket. It lies in the drawer. || সে ঝুড়িতে চা রাখে। থাকে ড্রয়ারে। || +t
+> She comes back with slip 7. Everything is still there. || সে ৭ নম্বর চিরকুট নিয়ে ফেরে। সব আছে। || *k, *d, t=2
+? What does the browser itself keep? || ব্রাউজার নিজে কী রাখে?
+! k Yes. Only the number. || ঠিক। শুধু নম্বর।
+x d The drawer stands at the server's. || ড্রয়ার সার্ভারের কাছে।
+RUN servlet3
+TERM Cookie | কুকি | A small note, kept by the browser. | ছোট নোট, ব্রাউজার রাখে।
+TERM HttpSession | সেশন | The server's drawer for one visitor. | এক দর্শকের জন্য সার্ভারের ড্রয়ার।
+TERM stateless | ভুলোমনা | HTTP itself remembers nothing between two requests. | দুই অনুরোধের মাঝে HTTP নিজে কিছু মনে রাখে না।

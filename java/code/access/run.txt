@@ -1,0 +1,2 @@
+javac city/Son.java && java city.Son
+javac city/Stranger.java

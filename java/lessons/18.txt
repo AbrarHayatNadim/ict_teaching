@@ -1,0 +1,124 @@
+# 18 | java.lang: the tools you always have | java.lang: সবসময় হাতের কাছের টুল
+This package is there without any import. A walk through its most useful drawers. || এই প্যাকেজ import ছাড়াই থাকে। সবচেয়ে কাজের ড্রয়ারগুলো ঘুরে দেখা।
+
+## 18.1 What the number boxes can do · সংখ্যার বাক্সগুলো কী পারে
+EN: `Integer`, `Double` and `Character` are full of helpers: turn text into numbers, show a number in binary, ask for the biggest value, test letters. `Double` also knows two odd values: `Infinity` and `NaN`, "not a number".
+BN: `Integer`, `Double`, `Character` সাহায্যকারীতে ভরা: লেখা থেকে সংখ্যা, বাইনারিতে দেখানো, সবচেয়ে বড় মান, অক্ষর পরীক্ষা। `Double` দুটো অদ্ভুত মানও চেনে: `Infinity` আর `NaN`, "সংখ্যা নয়"।
+TECH: If a chart suddenly shows NaN, somebody divided 0.0 by 0.0. Ask with `Double.isNaN(x)`. || চার্টে হঠাৎ NaN দেখলে বুঝবেন কেউ 0.0-কে 0.0 দিয়ে ভাগ করেছে। জিজ্ঞেস করুন `Double.isNaN(x)`।
+WARN: `x == Double.NaN` is always false, even for NaN itself. || `x == Double.NaN` সবসময় মিথ্যা, NaN-এর নিজের বেলায়ও।
+@ m man 1b You|আপনি; a card 2a ="42" text|লেখা; b mill 3b Integer.parseInt; ~c card 4a =42 number|সংখ্যা; ~d sign #b0312a 5a =NaN 0.0/0.0; e card 5b =101010 binary|বাইনারি
+> A text that looks like a number. || সংখ্যার মতো দেখতে লেখা। || *a
+> parseInt turns it into a real one. || parseInt সেটাকে আসল সংখ্যা বানায়। || *b, +c
+> toBinaryString shows its switches. || toBinaryString তার সুইচ দেখায়। || *e
+> And 0.0 / 0.0? "Not a number", NaN. || আর 0.0 / 0.0? "সংখ্যা নয়", NaN। || +d
+? With which one can you calculate? || কোনটা দিয়ে হিসাব করা যায়?
+! c Yes. This is a real number. || ঠিক। এটা আসল সংখ্যা।
+x a That is only text. || ওটা শুধু লেখা।
+CODE NumberTools.java
+TERM parseInt(), parseDouble() | লেখা থেকে সংখ্যা | Turn text into a number. | লেখাকে সংখ্যা বানায়।
+TERM NaN | সংখ্যা নয় | The result of an impossible calculation. | অসম্ভব হিসাবের ফল।
+TERM Number | নাম্বার | The parent of all number boxes. | সব সংখ্যার বাক্সের মা-বাবা।
+
+## 18.2 The machine itself: Runtime and Process · যন্ত্রটা নিজে: Runtime ও Process
+EN: `Runtime` tells how many processors and how much memory you have. `ProcessBuilder` starts another program and lets you read what it says and which number it ends with.
+BN: `Runtime` বলে কয়টা প্রসেসর আর কত মেমরি। `ProcessBuilder` আরেক প্রোগ্রাম চালায়, সে কী বলে আর কোন সংখ্যায় শেষ হয় তা পড়তে দেয়।
+TECH: Build tools such as Maven start the compiler, the tests and Git in this way. || Maven-এর মতো টুল এভাবেই কম্পাইলার, টেস্ট, Git চালায়।
+WARN: Never build a command out of text that a stranger typed. || অচেনা কারও লেখা দিয়ে কমান্ড বানাবেন না।
+@ a man 1b Your program|আপনার প্রোগ্রাম; p man #2f7d5b 4b other program|অন্য প্রোগ্রাম; b btn 2a start(); ~o paper 3a its output|তার লেখা; ~z card 5a =0 exit: all well|শেষ: সব ঠিক; ~c cloud 1a waitFor()
+> Your program starts another one. || আপনার প্রোগ্রাম আরেকটা চালায়। || *b, b->p
+> It waits and reads what it writes. || অপেক্ষা করে, আর তার লেখা পড়ে। || +c, +o
+> At the end comes a number: 0 means fine. || শেষে একটা সংখ্যা: ০ মানে ঠিক। || -c, +z
+? What tells you whether it worked? || কাজ হলো কি না কে বলে?
+! z Yes. The exit value. || ঠিক। শেষের সংখ্যা।
+x b That only starts it. || ওটা শুধু চালু করে।
+CODE Machine.java
+TERM Runtime | রানটাইম | Facts about the running Java machine. | চলমান জাভা মেশিনের তথ্য।
+TERM ProcessBuilder, Process | অন্য প্রোগ্রাম চালানো | Starts another program and holds on to it. | আরেক প্রোগ্রাম চালায় ও ধরে রাখে।
+TERM exit value | শেষের সংখ্যা | 0: success. Anything else: trouble. | ০: সফল। অন্য কিছু: সমস্যা।
+
+## 18.3 System: clock, copy machine, settings · System: ঘড়ি, কপি মেশিন, সেটিং
+EN: `System.nanoTime()` measures how long something takes. `System.arraycopy` copies pieces of arrays very quickly. `System.getProperty` reads Java's settings, `System.getenv` those of the computer. `System.exit(0)` ends the program at once.
+BN: `System.nanoTime()` মাপে কতক্ষণ লাগল। `System.arraycopy` অ্যারের টুকরো খুব দ্রুত কপি করে। `System.getProperty` জাভার সেটিং পড়ে, `System.getenv` কম্পিউটারের। `System.exit(0)` সঙ্গে সঙ্গে শেষ করে।
+TECH: `ArrayList` grows with `arraycopy`: when it is full it makes a bigger array and copies everything over. || `ArrayList` বাড়ে `arraycopy` দিয়ে: ভরে গেলে বড় অ্যারে বানিয়ে সব কপি করে।
+WARN: `currentTimeMillis` jumps when the clock is set. For measuring take `nanoTime`. || ঘড়ি ঠিক করলে `currentTimeMillis` লাফ দেয়। মাপতে `nanoTime` নিন।
+@ a cell 1a =1 from|থেকে; b cell 2a =2 ; c cell 3a =3 ; x cell 2b =_ to|যেখানে; y cell 3b =_ ; z cell 4b =_ ; t clock 5a nanoTime(); m man 5b You|আপনি
+> Row above, row below. Copy two pieces. || ওপরে এক সারি, নিচে আরেক। দুটো টুকরো কপি। || *b, *c
+> From where, which place, to where, which place, how many. || কোথা থেকে, কোন জায়গা, কোথায়, কোন জায়গা, কয়টা। || *b, *c
+> Done in one go. || একবারেই শেষ। || x=2, y=3
+> The clock says how long it took. || ঘড়ি বলে কতক্ষণ লাগল। || *t
+? Which place received the 3? || ৩ কোন ঘরে গেল?
+! y Yes. The second place. || ঠিক। দ্বিতীয় ঘর।
+x z This one stayed empty. || এটা খালিই রইল।
+CODE SystemTools.java
+TERM nanoTime() | ন্যানো সময় | A stopwatch, in billionths of a second. | স্টপওয়াচ, সেকেন্ডের শতকোটি ভাগে।
+TERM arraycopy() | অ্যারে কপি | Copies a piece of an array. | অ্যারের একটা টুকরো কপি করে।
+TERM property | সেটিং | A name with a value, such as `os.name`. | মানসহ নাম, যেমন `os.name`।
+
+## 18.4 Copying an object, and asking a class · অবজেক্ট কপি, আর ক্লাসকে জিজ্ঞেস
+EN: `clone()` makes a copy of an object, but only the top layer: things inside are still shared. The class must allow it with `Cloneable`. And `getClass()` gives you a `Class` object, where you can ask for its name and its parent.
+BN: `clone()` অবজেক্টের কপি বানায়, তবে শুধু ওপরের স্তর: ভেতরের জিনিস তখনো ভাগের। ক্লাসকে `Cloneable` দিয়ে অনুমতি দিতে হয়। আর `getClass()` দেয় একটা `Class` অবজেক্ট, যাকে নাম আর মা-বাবা জিজ্ঞেস করা যায়।
+TECH: Many teams write a "copy constructor" instead: `new Order(oldOrder)`. It is clearer than clone. || অনেক দল এর বদলে "কপি কনস্ট্রাক্টর" লেখে: `new Order(oldOrder)`। clone-এর চেয়ে পরিষ্কার।
+WARN: After a shallow copy, changing an array inside changes both. || ওপরের স্তরের কপির পর ভেতরের অ্যারে বদলালে দুটোই বদলায়।
+@ a house 1b original|আসল; ~b house #2b6ca3 5b clone|কপি; x card 1a =5 number|সংখ্যা; ~y card 5a =5 number|সংখ্যা; s basket 3b shared list|ভাগের তালিকা
+> The original has a number and holds a list. || আসলটার একটা সংখ্যা আছে, আর একটা তালিকা ধরে আছে। || *x, a->s
+> clone(): the number is copied... || clone(): সংখ্যা কপি হয়... || +b, +y
+> ...but the list is not. Both hold the same one! || ...কিন্তু তালিকা নয়। দুজনেই একটাই ধরে! || b->s, *s
+> Something put into it is seen by both. || এতে কিছু রাখলে দুজনেই দেখে। || y=9, *s
+? What do the two still share? || দুজনের এখনো কী ভাগের?
+! s Yes. That is a shallow copy. || ঠিক। এটাই অগভীর কপি।
+x y The number belongs to the clone alone. || সংখ্যাটা শুধু কপির।
+CODE Copies.java
+TERM clone(), Cloneable | কপি | Copies the top layer of an object. | অবজেক্টের ওপরের স্তর কপি করে।
+TERM shallow copy | অগভীর কপি | The things inside are shared, not copied. | ভেতরের জিনিস কপি হয় না, ভাগে থাকে।
+TERM Class, ClassLoader | ক্লাসের পরিচয় | Facts about a class, and who brings it into memory. | ক্লাসের তথ্য, আর কে তাকে মেমরিতে আনে।
+
+## 18.5 Math · Math
+EN: Roots, powers, rounding, the bigger of two, a random number: `Math` has it. `round` goes to the nearest, `floor` down, `ceil` up. `addExact` complains when a number runs over instead of being silent.
+BN: মূল, ঘাত, গোল করা, দুটোর বড়টা, এলোমেলো সংখ্যা: `Math`-এ সব আছে। `round` কাছেরটায় যায়, `floor` নিচে, `ceil` ওপরে। `addExact` সংখ্যা উপচালে চুপ না থেকে অভিযোগ করে।
+TECH: How many boxes for 25 eggs, 12 in each? `Math.ceil(25 / 12.0)`: 3. || ২৫টা ডিম, প্রতি বাক্সে ১২টা। কয় বাক্স? `Math.ceil(25 / 12.0)`: ৩।
+WARN: `Math.sin(90)` is not 1: angles are in radians. Use `Math.toRadians(90)`. || `Math.sin(90)` ১ নয়: কোণ রেডিয়ানে। `Math.toRadians(90)` নিন।
+@ n card 5a =2.4 ; f sign 2a =2 floor: down|floor: নিচে; r sign 3a =2 round: nearest|round: কাছেরটা; c sign 4a =3 ceil: up|ceil: ওপরে; b bus 3b bus for 10|১০ জনের বাস; m woman 1b Teacher|আপা
+> 24 children, 10 in each bus: 2.4 buses. || ২৪ বাচ্চা, প্রতি বাসে ১০: ২.৪ বাস। || *n, *b
+> floor says 2, and round says 2 as well. || floor বলে ২, round-ও বলে ২। || *f, *r
+> But then four children stay at home. We need ceil: 3. || তাহলে চারটা বাচ্চা বাড়িতে থাকে। দরকার ceil: ৩। || *c, m:"Three buses!|তিনটা বাস!"
+? Which one fits for buses? || বাসের জন্য কোনটা?
+! c Yes. Always up. || ঠিক। সবসময় ওপরে।
+x f Down leaves children behind. || নিচে গেলে বাচ্চা বাদ পড়ে।
+CODE Maths.java
+TERM floor(), ceil(), round() | নিচে, ওপরে, কাছে | Three ways to make a whole number. | পূর্ণ সংখ্যা বানানোর তিন উপায়।
+TERM addExact() | নিখুঁত যোগ | Throws an exception instead of running over. | উপচে পড়ার বদলে এক্সেপশন ছোড়ে।
+TERM radians | রেডিয়ান | Angles measured so that a full turn is 2π. | কোণের মাপ, পুরো পাক মানে 2π।
+
+## 18.6 Where am I? Stack traces and thread pockets · আমি কোথায়? স্ট্যাক ট্রেস ও থ্রেডের পকেট
+EN: Every exception carries a trail: which method called which. Read it from the top; there it happened. `StackWalker` shows the same trail at any time. A `ThreadLocal` is a pocket: every thread has its own content in it.
+BN: প্রতিটা এক্সেপশনের সঙ্গে থাকে পায়ের ছাপ: কোন মেথড কাকে ডেকেছে। ওপর থেকে পড়ুন; সেখানেই ঘটেছে। `StackWalker` যেকোনো সময় একই ছাপ দেখায়। `ThreadLocal` হলো পকেট: প্রতিটা থ্রেডের নিজের জিনিস।
+TECH: When you report an error to a programmer, always send the whole stack trace. It is his treasure map. || প্রোগ্রামারকে ভুল জানালে পুরো স্ট্যাক ট্রেস দিন। ওটাই তার গুপ্তধনের মানচিত্র।
+WARN: The top line may be inside the library. Look for the first line with your own class. || ওপরের লাইন লাইব্রেরির ভেতরের হতে পারে। নিজের ক্লাসের প্রথম লাইন খুঁজুন।
+@ a door 2b main; b door 3b order; c door 4b pay; ~x star #c0392b 5b trouble|বিপদ; ~t paper 3a trail: pay, order, main|ছাপ: pay, order, main; d lens 1b Detective|গোয়েন্দা
+> main called order, order called pay. || main ডেকেছে order-কে, order ডেকেছে pay-কে। || a->b, b->c
+> In pay something breaks. || pay-তে কিছু ভাঙল। || +x, *c
+> The exception brings the trail along, the last place first. || এক্সেপশন পায়ের ছাপ আনে, শেষ জায়গা আগে। || +t
+? Where should you look first? || আগে কোথায় দেখবেন?
+! c Yes. The top line of the trace. || ঠিক। ট্রেসের ওপরের লাইন।
+x a That is where the journey began. || ওখানে যাত্রা শুরু।
+CODE Trail.java
+TERM StackTraceElement | ছাপের একটা ধাপ | One line of the trail: class, method, line. | ছাপের এক লাইন: ক্লাস, মেথড, লাইন।
+TERM StackWalker | ছাপ দেখার টুল | Looks at the calls at any time. | যেকোনো সময় ডাকগুলো দেখে।
+TERM ThreadLocal | থ্রেডের পকেট | A variable with its own value for each thread. | প্রতি থ্রেডে আলাদা মানের ভ্যারিয়েবল।
+
+## 18.7 Four small promises · চারটা ছোট প্রতিশ্রুতি
+EN: `Comparable`: I can be put in order. `Iterable`: you can walk through me with for-each. `CharSequence`: I am readable as text. `AutoCloseable`: I can close myself. If your class signs them, the whole library can work with it.
+BN: `Comparable`: আমাকে সাজানো যায়। `Iterable`: for-each দিয়ে আমার ভেতর হাঁটা যায়। `CharSequence`: আমাকে লেখার মতো পড়া যায়। `AutoCloseable`: আমি নিজে বন্ধ হই। আপনার ক্লাস এতে সই করলে পুরো লাইব্রেরি তাকে নিয়ে কাজ করতে পারে।
+TECH: Below `java.lang` lie smaller packages: `reflect`, `annotation`, `ref`, `management`, `invoke`. You will rarely need them directly. || `java.lang`-এর নিচে ছোট প্যাকেজ আছে: `reflect`, `annotation`, `ref`, `management`, `invoke`। সরাসরি কমই লাগে।
+WARN: `compareTo` must fit to `equals`: equal things should give 0. || `compareTo` আর `equals` মিলতে হবে: সমান হলে ০ দেওয়া উচিত।
+@ c house 3b Your class|আপনার ক্লাস; a form 1a Comparable; b form 2a Iterable; d form 4a CharSequence; e form 5a AutoCloseable; ~s ladder 1b sort() works|sort() চলে; ~f child 2b for-each works|for-each চলে; ~g lock 5b closes itself|নিজে বন্ধ হয়
+> Your class signs Comparable. At once sort() works with it. || আপনার ক্লাস Comparable-এ সই করল। সঙ্গে সঙ্গে sort() চলে। || *a, +s
+> It signs Iterable: for-each works. || Iterable-এ সই: for-each চলে। || *b, +f
+> It signs AutoCloseable: try closes it by itself. || AutoCloseable-এ সই: try নিজেই বন্ধ করে। || *e, +g
+? Which one lets you walk through with for-each? || কোনটায় for-each দিয়ে হাঁটা যায়?
+! b Yes. Iterable. || ঠিক। Iterable।
+x a That is for sorting. || ওটা সাজানোর জন্য।
+CODE Promises.java
+TERM Comparable | তুলনাযোগ্য | Can be put in order with compareTo. | compareTo দিয়ে সাজানো যায়।
+TERM Iterable | হাঁটা যায় | Can be used in a for-each loop. | for-each লুপে ব্যবহার করা যায়।
+TERM CharSequence | অক্ষরের সারি | Everything readable as text: String, StringBuilder... | লেখার মতো পড়া যায় এমন সব: String, StringBuilder...

@@ -1,0 +1,107 @@
+# 5 | Control: choosing and repeating | নিয়ন্ত্রণ: বাছাই ও বারবার করা
+How a program picks a way, goes round in circles, and gets out again. || প্রোগ্রাম কীভাবে পথ বাছে, চক্কর দেয়, আবার বেরিয়ে আসে।
+
+## 5.1 if and else · if আর else
+EN: `if` takes one way, `else` the other. You can make a ladder: `else if`, `else if`, `else`. Java climbs down from the top and stops at the first step that is true.
+BN: `if` এক পথে যায়, `else` অন্য পথে। মইও বানানো যায়: `else if`, `else if`, `else`। জাভা ওপর থেকে নামে, প্রথম সত্য ধাপেই থামে।
+TECH: Delivery prices: under 2 km 30 taka, under 5 km 60 taka, else 100. That is an if-ladder. || ডেলিভারির দাম: ২ কিমির কম ৩০ টাকা, ৫ কিমির কম ৬০, নইলে ১০০। এটা একটা if-মই।
+WARN: Without `{ }` only the next single line belongs to the `if`, however you indent. || `{ }` না দিলে শুধু পরের এক লাইনই `if`-এর, যতই ভেতরে সরিয়ে লিখুন।
+@ t woman 1b Teacher|আপা; m card 1a =72 mark|নম্বর; a sign 2a =>=80? A+; b sign 3a =>=70? A; c sign 4a =>=33? pass|পাস; ~r medal 3b A
+> 72: is it 80 or more? No, next step. || ৭২: ৮০ বা বেশি? না, পরের ধাপ। || *a
+> 70 or more? Yes: A. || ৭০ বা বেশি? হ্যাঁ: A। || *b, +r
+> The remaining steps are not even read. || বাকি ধাপ পড়াও হয় না। || *c
+? Which step gave the answer? || কোন ধাপ উত্তর দিল?
+! b Yes. The first true one. || ঠিক। প্রথম সত্যটা।
+x c It is true as well, but it comes too late. || এটাও সত্য, তবে দেরিতে।
+CODE Grades.java
+TERM else | নইলে | What to do when the condition is false. | শর্ত মিথ্যা হলে যা করতে হবে।
+TERM if-else-if ladder | if-মই | Several conditions, from top to bottom. The first true one wins. | ওপর থেকে নিচে কয়েকটা শর্ত। প্রথম সত্যটা জেতে।
+
+## 5.2 switch: one value, many doors · switch: এক মান, অনেক দরজা
+EN: `switch` looks at one value and jumps to the matching `case`. Don't forget `break`, or Java walks on into the next case. It works with whole numbers, char, texts and enums. `default` is for everything else.
+BN: `switch` একটা মান দেখে ঠিক `case`-এ লাফ দেয়। `break` ভুলবেন না, নইলে জাভা পরের case-এও ঢুকে যায়। চলে পূর্ণ সংখ্যা, char, লেখা আর enum দিয়ে। `default` বাকি সবার জন্য।
+TECH: Since Java 14 there is a shorter form without `break`: `case "sat", "sun" -> 0;`. New code uses it a lot. || জাভা ১৪ থেকে `break` ছাড়া ছোট রূপ আছে: `case "sat", "sun" -> 0;`। নতুন কোডে খুব চলে।
+WARN: A missing `break` is the classic mistake of this statement. || `break` বাদ পড়াই এর সবচেয়ে পরিচিত ভুল।
+@ w woman 1b Passenger|যাত্রী; k card 1a =2 pressed|চাপলেন; a door 2a 1: shop|১: দোকান; b door 3a 2: doctor|২: ডাক্তার; c door 4a 3: roof|৩: ছাদ; d door #8492a2 5a default
+> The lift. She presses 2. || লিফট। তিনি চাপলেন ২। || *k
+> No asking at every floor. Straight to case 2. || প্রতি তলায় জিজ্ঞেস নয়। সোজা case 2। || *b
+> She gets out: break. || তিনি নামলেন: break। || w>3b
+> Without break the lift would open floor 3 as well! || break না থাকলে লিফট ৩ তলাও খুলত! || *c
+? She presses 9. Which door opens? || তিনি ৯ চাপলে কোন দরজা?
+! d Yes. default. || ঠিক। default।
+x a Only for 1. || শুধু ১-এর জন্য।
+CODE Lift.java
+TERM switch | সুইচ | Jumps to the case that matches the value. | মানের সঙ্গে মেলা case-এ লাফ দেয়।
+TERM case, default | কেস, ডিফল্ট | One door for each value, and one for all others. | প্রতি মানের এক দরজা, আর বাকিদের জন্য একটা।
+TERM fall through | গড়িয়ে পড়া | Without break the next case is done too. | break না থাকলে পরের case-ও চলে।
+
+## 5.3 while and do-while · while আর do-while
+EN: `while` asks first and then works, as long as the answer is yes. `do ... while` works first and asks afterwards, so it runs at least once.
+BN: `while` আগে জিজ্ঞেস করে, তারপর কাজ, যতক্ষণ উত্তর হ্যাঁ। `do ... while` আগে কাজ, পরে প্রশ্ন, তাই অন্তত একবার চলবেই।
+TECH: Menus use do-while: show the menu, read the choice, and repeat until "exit". || মেনুতে do-while: মেনু দেখাও, পছন্দ পড়ো, "বের হও" না বলা পর্যন্ত আবার।
+WARN: If nothing inside changes the condition, the loop never ends. || ভেতরে কিছুই শর্ত না বদলালে লুপ কখনো থামে না।
+@ c cook 1b Cook|রাঁধুনি; p pot 3b curry|তরকারি; q sign 4a =plain? too plain?|পানসে?; ~s salt 3a salt|লবণ; b bowl 4b taste|চাখা
+> do: first put in a spoon of salt. || do: আগে এক চামচ লবণ। || +s
+> while: taste. Still too plain? Then once more. || while: চাখুন। এখনো পানসে? তাহলে আবার। || *q, *b
+> Now it is good. Out of the loop. || এবার ঠিক। লুপ থেকে বের। || c:"Tasty!|মজা!"
+? What happens at least once in do-while? || do-while-এ কোনটা অন্তত একবার হয়?
+! s Yes. The work, before any question. || ঠিক। কাজটা, প্রশ্নের আগে।
+x q The question comes afterwards. || প্রশ্ন পরে আসে।
+CODE Salt.java
+TERM while | যতক্ষণ | Repeats as long as the condition is true. | শর্ত সত্য থাকা পর্যন্ত বারবার করে।
+TERM do-while | আগে করা, পরে প্রশ্ন | Runs once in any case. | একবার চলবেই।
+TERM infinite loop | অনন্ত লুপ | A loop that never ends. | যে লুপ কখনো শেষ হয় না।
+
+## 5.4 for: a loop with a counter · for: গণনাসহ লুপ
+EN: `for (start; condition; step)` keeps everything about counting in one line. You can count down, jump by tens, or run two counters with a comma. Any of the three parts may be left empty.
+BN: `for (শুরু; শর্ত; ধাপ)` গোনার সব কথা এক লাইনে রাখে। উল্টো গোনা যায়, দশ করে লাফ দেওয়া যায়, কমা দিয়ে দুই গণনাও চলে। তিন অংশের যেকোনোটা খালি রাখা যায়।
+TECH: `for (;;)` has no condition at all. Servers use it: wait for a visitor, serve, wait again, for ever. || `for (;;)`-এ কোনো শর্তই নেই। সার্ভার এটা ব্যবহার করে: দর্শকের অপেক্ষা, সেবা, আবার অপেক্ষা, চিরকাল।
+WARN: `<` or `<=`? For 10 rounds from 0 write `i < 10`. || `<` না `<=`? ০ থেকে ১০ বার হলে লিখুন `i < 10`।
+@ c child 1b Rafi|রাফি; a ladder 3b stairs|সিঁড়ি; s card 1a =i=0 start|শুরু; q card 3a =i<3? condition|শর্ত; t card 5a =i++ step|ধাপ; n tin 5b =0 i
+> Start: once only. i is 0. || শুরু: শুধু একবার। i হলো ০। || *s, *n
+> Condition: is i below 3? Then one step up. || শর্ত: i কি ৩-এর কম? তাহলে এক ধাপ ওপরে। || *q, *a
+> Step: i++, and back to the question. || ধাপ: i++, আবার প্রশ্ন। || *t, n=1
+> At 3 the answer is no. Done. || ৩ হলে উত্তর না। শেষ। || n=3, *q
+? Which part is done only once? || কোন অংশ শুধু একবার হয়?
+! s Yes. The start. || ঠিক। শুরুটা।
+x t After every round. || প্রতি চক্করের পরে।
+x q Before every round. || প্রতি চক্করের আগে।
+CODE Counting.java
+TERM loop control variable | গণনার ভ্যারিয়েবল | The counter of the loop, often `i`. | লুপের গণনাকারী, প্রায়ই `i`।
+TERM iteration | চক্কর | One round of a loop. | লুপের এক চক্কর।
+
+## 5.5 for-each: one after the other · for-each: একে একে সবাই
+EN: `for (String name : names)` takes every element once, from first to last, without any counter. That is the simplest loop when you don't need the numbers.
+BN: `for (String name : names)` প্রতিটা উপাদান একবার করে নেয়, প্রথম থেকে শেষ, কোনো গণনা ছাড়া। নম্বর না লাগলে এটাই সবচেয়ে সহজ লুপ।
+TECH: It works for arrays and for all lists of the library: `for (Order o : orders) send(o);`. || অ্যারেতেও চলে, লাইব্রেরির সব তালিকাতেও: `for (Order o : orders) send(o);`।
+WARN: The loop variable is a copy. `x = 0;` inside changes nothing in the array. || লুপের ভ্যারিয়েবল একটা কপি। ভেতরে `x = 0;` লিখলে অ্যারে বদলায় না।
+@ g woman 1b Grandma|দাদি; a girl 2b Asma|আসমা; b child 3b Bilu|বিলু; c child 4b Joy|জয়; s mango 1a mango|আম
+> Everyone in the row gets something. No numbers needed. || সারির সবাই পাবে। নম্বরের দরকার নেই। || g>1b
+> First Asma... || আগে আসমা... || s>2a, *a
+> ...then Bilu... || ...তারপর বিলু... || s>3a, *b
+> ...and last Joy. The loop ends by itself. || ...শেষে জয়। লুপ নিজেই থামে। || s>4a, *c
+? Who came first in the for-each loop? || for-each লুপে প্রথমে কে?
+! a Yes. Always from the beginning. || ঠিক। সবসময় শুরু থেকে।
+x c Joy is last. || জয় শেষে।
+CODE EachOne.java
+TERM for-each loop | সবার জন্য লুপ | Visits every element once. | প্রতিটা উপাদানে একবার যায়।
+TERM element | উপাদান | One thing in an array or a list. | অ্যারে বা তালিকার একটা জিনিস।
+
+## 5.6 Getting out: break, continue, return · বেরিয়ে আসা: break, continue, return
+EN: Loops may stand inside loops. `break` leaves the loop. `continue` skips the rest of this round. With a label you can leave the outer loop too. `return` leaves the whole method.
+BN: লুপের ভেতর লুপ হতে পারে। `break` লুপ ছেড়ে দেয়। `continue` এই চক্করের বাকিটা বাদ দেয়। লেবেল দিলে বাইরের লুপও ছাড়া যায়। `return` পুরো মেথড ছেড়ে দেয়।
+TECH: Searching: as soon as the customer is found, `break`. Without it the program would look through a million more rows for nothing. || খোঁজা: গ্রাহক পাওয়া মাত্র `break`। না হলে প্রোগ্রাম শুধু শুধু আরও দশ লাখ সারি দেখত।
+WARN: `break` without a label leaves only the innermost loop. || লেবেল ছাড়া `break` শুধু সবচেয়ে ভেতরের লুপ ছাড়ে।
+@ m woman 1b Mother|মা; a mango 2a good|ভালো; b mango #7a5a2b 3a bad|পচা; c mango 4a good|ভালো; d no 5a snake!|সাপ!; k basket 3b basket|ঝুড়ি; n tin 4b =1 taken|নেওয়া
+> A good mango: take it. || ভালো আম: নিন। || *a, *n
+> A bad one: continue. Skip it, go on with the next. || পচা: continue। বাদ দিয়ে পরেরটা। || *b
+> Good again: 2 taken. || আবার ভালো: ২টা হলো। || *c, n=2
+> A snake! break. Away from the tree. || সাপ! break। গাছ ছেড়ে চলে যান। || *d, m:"I'm leaving!|আমি গেলাম!"
+? Where did she use continue? || continue কোথায় হলো?
+! b Yes. Only this mango was skipped. || ঠিক। শুধু এই আমটা বাদ।
+x d Here it was break. || এখানে break।
+CODE Picking.java
+TERM break | ব্রেক | Leaves the loop or the switch. | লুপ বা switch ছেড়ে দেয়।
+TERM continue | কন্টিনিউ | Goes on with the next round. | পরের চক্করে যায়।
+TERM label | লেবেল | A name for a loop, so that break can leave it. | লুপের নাম, যাতে break সেটা ছাড়তে পারে।
+TERM nested loop | লুপের ভেতর লুপ | A loop inside another loop. | এক লুপের ভেতর আরেকটা।

@@ -29,6 +29,11 @@ code and questions are original.
 [100 short lessons on C](c/) in English and Bangla for complete beginners, with interactive stories, recorded program
 runs and explained terms: [web page](https://abrarhayatnadim.github.io/teaching/c/).
 
+## Java, made easy
+
+[187 short lessons on Java](java/) in English and Bangla, from the first program to windows, networks, streams and
+servlets: [web page](https://abrarhayatnadim.github.io/teaching/java/).
+
 ## Each chapter folder
 
 ```

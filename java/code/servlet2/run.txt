@@ -1,0 +1,7 @@
+javac -cp "$SERVLET" TeaShop.java
+@SERVLET_CLASSES="TeaShop" servlet_start
+curl "http://localhost:8080/tea?name=Rina"
+curl "http://localhost:8080/tea?name=%3Cscript%3E" | grep Welcome
+curl -d "name=Rina&cups=3" http://localhost:8080/tea
+curl -o /dev/null -w "%{http_code}\n" -d "cups=many" http://localhost:8080/tea
+@servlet_stop

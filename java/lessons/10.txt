@@ -1,0 +1,103 @@
+# 10 | When things go wrong: exceptions | ভুল হলে: এক্সেপশন
+How Java reports trouble, and how your program can stay on its feet. || জাভা কীভাবে বিপদের খবর দেয়, আর আপনার প্রোগ্রাম কীভাবে দাঁড়িয়ে থাকে।
+
+## 10.1 try and catch: a net under the rope · try আর catch: দড়ির নিচে জাল
+EN: When something impossible happens, such as dividing by zero, Java throws an exception. Without a net the program falls and stops. With `try` you say "this may go wrong", and `catch` is the net that catches it.
+BN: অসম্ভব কিছু হলে, যেমন শূন্য দিয়ে ভাগ, জাভা একটা এক্সেপশন ছোড়ে। জাল না থাকলে প্রোগ্রাম পড়ে থেমে যায়। `try` দিয়ে বলেন "এখানে ভুল হতে পারে", আর `catch` হলো জাল, যেটা ধরে।
+TECH: One bad order must not stop the whole shop server. Around each request stands a try. || একটা খারাপ অর্ডারে যেন পুরো দোকানের সার্ভার না থামে। প্রতিটা অনুরোধ ঘিরে থাকে একটা try।
+WARN: An empty `catch { }` hides the trouble. At least write it into the log. || খালি `catch { }` বিপদ লুকিয়ে ফেলে। অন্তত লগে লিখুন।
+@ m man 2a Acrobat|দড়াবাজ; r lens 5b doctor|ডাক্তার; n basket 3b catch: net|catch: জাল; ~e star #c0392b 3a exception|এক্সেপশন; g woman 1b Audience|দর্শক
+> try: he walks on the rope. || try: সে দড়িতে হাঁটে। || *m
+> He slips! An exception is thrown. The rest of the try is skipped. || পা পিছলাল! এক্সেপশন ছোড়া হলো। try-এর বাকিটা বাদ। || +e, m>4a
+> catch: the net holds him. || catch: জাল তাকে ধরে। || -e, m>3a, *n
+> The show goes on. || খেলা চলতে থাকে। || g:"Bravo!|সাবাশ!", n>4b
+? What kept the program from stopping? || প্রোগ্রাম থামল না কেন?
+! n Yes. The catch. || ঠিক। catch।
+x m He was the one who slipped. || তারই পা পিছলেছিল।
+CODE Net.java
+TERM exception | এক্সেপশন | An object that reports trouble. | বিপদের খবর নিয়ে আসা অবজেক্ট।
+TERM try, catch | চেষ্টা, ধরা | "This may go wrong" and "then do this". | "ভুল হতে পারে" আর "তখন এটা করো"।
+TERM stack trace | স্ট্যাক ট্রেস | The list of methods that led to the trouble. | যে মেথডগুলো ধরে বিপদ এলো, তার তালিকা।
+
+## 10.2 Several nets · কয়েকটা জাল
+EN: Different troubles need different answers, so there may be several `catch` parts. The first one that fits is taken. A `try` can also stand inside another `try`: what the inner one doesn't catch goes to the outer.
+BN: আলাদা বিপদে আলাদা ব্যবস্থা লাগে, তাই কয়েকটা `catch` থাকতে পারে। যেটা আগে মেলে, সেটাই চলে। `try`-এর ভেতর `try`-ও হয়: ভেতরেরটা না ধরলে বাইরেরটা ধরে।
+TECH: File missing: ask for another. No permission: tell the user. Disk full: stop. Three catches. || ফাইল নেই: অন্যটা চাও। অনুমতি নেই: জানাও। ডিস্ক ভরা: থামো। তিনটা catch।
+WARN: Put the special ones first and `Exception` last. The other way round it doesn't compile. || বিশেষগুলো আগে, `Exception` শেষে। উল্টো হলে কম্পাইল হয় না।
+@ q woman 1b Reception|রিসেপশন; a card 2b =tooth dentist|দাঁতের ডাক্তার; b card 3b =eye eye doctor|চোখের ডাক্তার; c card 5b =any general|সাধারণ ডাক্তার; p man 1a Patient|রোগী
+> A patient with a sore eye. The first door: teeth? No. || চোখে ব্যথা নিয়ে রোগী। প্রথম দরজা: দাঁত? না। || p>2a, *a
+> The second: eyes? Yes, this one takes him. || দ্বিতীয়: চোখ? হ্যাঁ, এটাই নেয়। || p>3a, *b
+> The last door takes everybody. That is why it stands at the end. || শেষ দরজা সবাইকে নেয়। তাই সে শেষে। || *c
+? Someone has a sore foot. Which door? || কারও পায়ে ব্যথা। কোন দরজা?
+! c Yes. The one for everything else. || ঠিক। বাকি সবকিছুর দরজা।
+x a Only for teeth. || শুধু দাঁতের।
+CODE Nets.java
+TERM multiple catch | কয়েকটা catch | One net for each kind of trouble. | প্রতি রকম বিপদের জন্য এক জাল।
+TERM nested try | ভেতরে ভেতরে try | A try inside a try. | try-এর ভেতর try।
+
+## 10.3 throw and throws · throw আর throws
+EN: You can report trouble yourself: `throw new IllegalArgumentException("...")`. And `throws` in the head of a method is a warning sign: "careful, this may happen, please deal with it".
+BN: আপনি নিজেও বিপদের খবর দিতে পারেন: `throw new IllegalArgumentException("...")`। আর মেথডের মাথায় `throws` হলো সতর্কচিহ্ন: "সাবধান, এটা হতে পারে, ব্যবস্থা রাখুন"।
+TECH: Every method that opens a file says `throws IOException`. The compiler does not let you forget it. || ফাইল খোলা প্রতিটা মেথড বলে `throws IOException`। কম্পাইলার আপনাকে ভুলতে দেয় না।
+WARN: Mixing them up: `throw` does it, `throws` only announces it. || গুলিয়ে ফেলা: `throw` কাজটা করে, `throws` শুধু জানায়।
+@ g guard 3b Swimming guard|লাইফগার্ড; s sign #b0312a 2a =throws warning sign|সতর্কচিহ্ন; w river 5b water|পানি; ~e star #c0392b 4a throw!|throw!; m woman 1b Mother|মা
+> A sign stands at the beach: "this may be dangerous". || সৈকতে একটা চিহ্ন: "বিপদ হতে পারে"। || *s
+> The mother has read it and is prepared: catch. || মা পড়েছেন, তৈরি আছেন: catch। || m:"I'm watching.|আমি দেখছি।"
+> Now it really happens: the guard blows his whistle, throw. || এবার সত্যিই হলো: গার্ড বাঁশি বাজাল, throw। || +e, *g
+? Which one is only an announcement? || কোনটা শুধু আগাম খবর?
+! s Yes. throws. || ঠিক। throws।
+x e That is the real alarm. || ওটা আসল বিপদসংকেত।
+CODE Alarm.java
+TERM throw | ছোড়া | Reports trouble now. | এখনই বিপদের খবর দেয়।
+TERM throws | আগাম খবর | Announces in the method's head what may happen. | মেথডের মাথায় বলে কী হতে পারে।
+
+## 10.4 finally: in any case · finally: যা-ই হোক
+EN: What stands in `finally` is done in any case: whether all went well, something was thrown, or the method returned early. It is the place for tidying up.
+BN: `finally`-তে যা থাকে তা হবেই: সব ঠিক থাকুক, কিছু ছোড়া হোক, বা মেথড আগেই ফিরুক। গুছিয়ে রাখার জায়গা এটা।
+TECH: Closing files and database connections belongs here. For most of that there is now a nicer way: try-with-resources (13.5). || ফাইল আর ডেটাবেসের সংযোগ বন্ধ করার জায়গা এটা। এখন বেশিরভাগ ক্ষেত্রে আরও সুন্দর উপায় আছে: try-with-resources (১৩.৫)।
+WARN: Don't `return` inside `finally`. It swallows the exception. || `finally`-র ভেতরে `return` দেবেন না। এক্সেপশন গিলে ফেলে।
+@ c cook 1b Cook|রাঁধুনি; p pot 3b try: cooking|try: রান্না; ~f star #c0392b 3a burnt!|পুড়ল!; ~b bowl 4b catch: eat bread|catch: রুটি খাও; g fire 5b stove|চুলা; ~x no 5a finally: off|finally: বন্ধ
+> try: cooking. || try: রান্না। || *p, *g
+> Something burns. catch: then we eat bread. || কিছু পুড়ল। catch: তাহলে রুটি খাই। || +f, +b
+> finally: turn off the stove, in any case. || finally: চুলা বন্ধ, যা-ই হোক। || +x, -g, c:"Stove off.|চুলা বন্ধ।"
+? What would also be done if nothing had burnt? || কিছু না পুড়লেও কোনটা হতো?
+! x Yes. finally. || ঠিক। finally।
+x b Only when there is trouble. || শুধু বিপদ হলে।
+CODE Stove.java
+TERM finally | ফাইনালি | Is done in any case, at the end of try. | try-এর শেষে হবেই।
+
+## 10.5 Checked, unchecked, and errors · চেক করা, না করা, আর এরর
+EN: The family: `Throwable` has two children. `Error` is for disasters such as no memory; you can hardly help. `Exception` is for you. Its child `RuntimeException` means mistakes in the program, and you need not announce them. All others are "checked": the compiler insists that you deal with them.
+BN: পরিবারটা: `Throwable`-এর দুই সন্তান। `Error` বড় দুর্যোগ, যেমন মেমরি শেষ; কিছু করার নেই। `Exception` আপনার জন্য। তার সন্তান `RuntimeException` মানে প্রোগ্রামের ভুল, আগে জানাতে হয় না। বাকি সব "checked": কম্পাইলার জোর করে ব্যবস্থা নিতে বলে।
+TECH: Checked: the network is down (`IOException`). Unchecked: you forgot to test for null (`NullPointerException`). || Checked: নেটওয়ার্ক নেই (`IOException`)। Unchecked: null পরীক্ষা করতে ভুলেছেন (`NullPointerException`)।
+WARN: Catching `Throwable` catches disasters too, and hides them. || `Throwable` ধরলে দুর্যোগও ধরা পড়ে, আর ঢাকা পড়ে।
+@ t tree 3a Throwable; e fire 1b Error: disaster|Error: দুর্যোগ; x bell 3b Exception; r bin 5b RuntimeException: my mistake|RuntimeException: আমার ভুল; ~c guard 4a checked by the compiler|কম্পাইলার দেখে
+> At the top: Throwable, all that can be thrown. || ওপরে: Throwable, যা কিছু ছোড়া যায়। || *t
+> Error: the house is on fire. Run. || Error: বাড়িতে আগুন। পালাও। || t->e
+> Exception: something outside went wrong. The compiler checks that you are prepared. || Exception: বাইরের কিছু ভুল হলো। কম্পাইলার দেখে আপনি তৈরি কি না। || t->x, +c
+> RuntimeException: usually a mistake in your own code. || RuntimeException: সাধারণত নিজের কোডের ভুল। || x->r
+? NullPointerException belongs to... || NullPointerException কার দলে?
+! r Yes. A mistake in the program. || ঠিক। প্রোগ্রামের ভুল।
+x e It is no disaster, you can repair it. || এটা দুর্যোগ নয়, ঠিক করা যায়।
+CODE Kinds.java
+TERM Throwable, Error | ছোড়া যায়, এরর | The top of the family, and the disasters. | পরিবারের মাথা, আর দুর্যোগ।
+TERM checked exception | চেক করা এক্সেপশন | The compiler demands try or throws. | কম্পাইলার try বা throws চায়।
+TERM unchecked exception | চেক না করা এক্সেপশন | RuntimeException and its children. | RuntimeException ও তার সন্তান।
+
+## 10.6 Your own exceptions, and their causes · নিজের এক্সেপশন, আর কারণ
+EN: Make your own kind by extending `Exception`. It can carry extra facts. With a cause you hang the original trouble behind yours: "payment failed, because the network was down". Three handy extras: catch two kinds in one line with `|`, close things by themselves, and rethrow exactly.
+BN: `Exception` extend করে নিজের ধরন বানান। বাড়তি তথ্যও রাখতে পারে। কারণ দিয়ে আসল বিপদটা পেছনে ঝোলানো যায়: "টাকা যায়নি, কারণ নেটওয়ার্ক ছিল না"। আরও তিনটা সুবিধা: `|` দিয়ে এক লাইনে দুই ধরন ধরা, জিনিস নিজে নিজে বন্ধ হওয়া, আর হুবহু আবার ছোড়া।
+TECH: In a log you often read "Caused by: ...". The last one of these lines is usually the real reason. || লগে প্রায়ই দেখবেন "Caused by: ..."। সাধারণত শেষেরটাই আসল কারণ।
+WARN: Exceptions are for the unusual, not for normal choices. For those take `if`. || এক্সেপশন অস্বাভাবিক কিছুর জন্য, সাধারণ বাছাইয়ের জন্য নয়। সেখানে `if` নিন।
+@ c woman 1b Customer|গ্রাহক; s man 3b Shop|দোকান; n router 5b Network|নেটওয়ার্ক; ~x star #c0392b 5a IOException: no signal|IOException: সিগন্যাল নেই; ~y card 3a =PayFail PaymentException|PaymentException
+> The network fails deep inside: IOException. || গভীরে নেটওয়ার্ক গেল: IOException। || +x, *n
+> The customer wouldn't understand that. The shop makes its own message. || গ্রাহক এটা বুঝবে না। দোকান নিজের বার্তা বানায়। || +y, *s
+> But it keeps the reason attached: the cause. || কিন্তু কারণটা পেছনে জুড়ে রাখে: cause। || y->x
+> The customer reads a clear sentence, the technician finds the cause. || গ্রাহক পড়ে সহজ কথা, মিস্ত্রি পায় কারণ। || c:"I'll pay later.|পরে দেব।"
+? What is the cause? || কারণ কোনটা?
+! x Yes. The original trouble. || ঠিক। আসল বিপদটা।
+x y That is the shop's own message. || ওটা দোকানের নিজের বার্তা।
+CODE Payment.java
+TERM custom exception | নিজের এক্সেপশন | Your own class that extends Exception. | Exception extend করা নিজের ক্লাস।
+TERM chained exception, cause | শিকল ও কারণ | An exception that carries the original one. | যে এক্সেপশন আসলটাকে সঙ্গে রাখে।
+TERM multi-catch | এক লাইনে কয়েক ধরন | `catch (A \| B e)` | `catch (A \| B e)`

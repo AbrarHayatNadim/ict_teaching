@@ -1,0 +1,75 @@
+# 25 | AWT: windows, drawing and writing | AWT: উইন্ডো, আঁকা ও লেখা
+The oldest part of Java's graphics. Swing, chapter 31, is built on it. || জাভার গ্রাফিক্সের সবচেয়ে পুরোনো অংশ। Swing (অধ্যায় ৩১) এর ওপরেই গড়া।
+
+## 25.1 Your first window: Frame · প্রথম উইন্ডো: Frame
+EN: A `Frame` is a window with title and border. Set a size, show it with `setVisible(true)`, and take care of closing. What stands in `paint` is drawn whenever the window needs it, and `repaint()` asks for it.
+BN: `Frame` হলো শিরোনাম আর কিনারাসহ উইন্ডো। মাপ দিন, `setVisible(true)` দিয়ে দেখান, আর বন্ধের ব্যবস্থা রাখুন। `paint`-এ যা থাকে, উইন্ডোর দরকার হলেই আঁকা হয়; `repaint()` সেটা চায়।
+TECH: The family: Component, below it Container, below it Window, below it Frame. Buttons are Components, too. || পরিবার: Component, তার নিচে Container, তার নিচে Window, তার নিচে Frame। বোতামও Component।
+WARN: Never call `paint` yourself. Ask with `repaint()`. || নিজে `paint` ডাকবেন না। `repaint()` দিয়ে চান।
+@ w woman 1b You|আপনি; f window 3b Frame; p brush 3a paint(); s man 5b System|সিস্টেম; ~r bell 4a repaint()
+> A window appears. The system calls paint. || উইন্ডো এলো। সিস্টেম paint ডাকে। || s->p, *f
+> Another window covered it for a moment. paint again! || অন্য উইন্ডো একটু ঢেকেছিল। আবার paint! || *p
+> You changed something? Then ring: repaint(). || কিছু বদলেছেন? তাহলে ঘণ্টা দিন: repaint()। || +r, w:"Please draw again.|আবার আঁকুন।"
+? Who really calls paint? || paint আসলে কে ডাকে?
+! s Yes. The system, when it is needed. || ঠিক। সিস্টেম, দরকার হলে।
+x w You only ask with repaint. || আপনি শুধু repaint দিয়ে চান।
+GUI FirstFrame.java click 150,150;click 150,150;click 150,150;shot
+SHOT Just opened. || এইমাত্র খোলা।
+SHOT After three clicks. || তিনটা ক্লিকের পরে।
+TERM Frame | ফ্রেম | A window with title and border. | শিরোনাম আর কিনারাসহ উইন্ডো।
+TERM paint(), repaint() | আঁকা, আবার আঁকা | What is drawn, and the wish to draw it again. | যা আঁকা হয়, আর আবার আঁকার অনুরোধ।
+TERM Component, Container | উপাদান, পাত্র | Everything visible, and what can hold others. | যা কিছু দেখা যায়, আর যা অন্যকে ধরে।
+
+## 25.2 Lines, boxes and circles: Graphics · দাগ, বাক্স, বৃত্ত: Graphics
+EN: The `Graphics` object is your pencil case: `drawLine`, `drawRect`, `drawOval`, `drawArc`, `drawPolygon`. With `fill` instead of `draw` the shape is filled. The point 0,0 is at the top left, and y grows downwards.
+BN: `Graphics` অবজেক্ট আপনার পেনসিল বক্স: `drawLine`, `drawRect`, `drawOval`, `drawArc`, `drawPolygon`। `draw`-এর বদলে `fill` লিখলে ভেতর ভরা হয়। ০,০ বিন্দু ওপরে বাঁয়ে, আর y বাড়ে নিচের দিকে।
+TECH: Charts, maps and game figures all come from these few shapes. || চার্ট, ম্যাপ, গেমের চরিত্র সবই এই কয়টা আকৃতি থেকে।
+WARN: At the top the title bar covers a strip. Begin at about y = 40 in a Frame. || ওপরে শিরোনামের পট্টি একটু ঢেকে রাখে। Frame-এ y = ৪০ থেকে শুরু করুন।
+@ p brush 1a Graphics; w window 3b window|উইন্ডো; o card 2b =0,0 corner: top left|কোণ: ওপরে বাঁয়ে; ~h house 4b fillRect + fillPolygon|fillRect + fillPolygon; ~s sun 5a fillOval; ~l ladder 5b drawLine
+> 0,0 is at the top left. Downwards y gets bigger. || ০,০ ওপরে বাঁয়ে। নিচে গেলে y বাড়ে। || *o
+> A rectangle and a triangle: a house. || একটা আয়ত আর ত্রিভুজ: বাড়ি। || +h
+> A filled oval: the sun. || ভরা বৃত্ত: সূর্য। || +s
+> Some lines: a ladder. || কয়েকটা দাগ: মই। || +l
+? What draws the sun? || সূর্য আঁকে কোনটা?
+! s Yes. fillOval with the same width and height. || ঠিক। সমান চওড়া-উঁচু fillOval।
+x l Those are lines. || ওগুলো দাগ।
+GUI House.java
+SHOT Every shape is one line in paint. || প্রতিটা আকৃতি paint-এর এক লাইন।
+TERM Graphics | গ্রাফিক্স | The object with which you draw. | যে অবজেক্ট দিয়ে আঁকা হয়।
+TERM coordinates | স্থানাঙ্ক | x to the right, y downwards, in pixels. | x ডানে, y নিচে, পিক্সেলে।
+TERM draw..., fill... | দাগ, ভরা | Only the outline, or filled. | শুধু রেখা, বা ভেতর ভরা।
+
+## 25.3 Colours, and drawing over · রং, আর ওপরে আঁকা
+EN: A `Color` is made of red, green and blue, each from 0 to 255. `setColor` holds until you choose another. Normally new paint covers the old. In XOR mode it mixes, and drawing the same thing twice makes it vanish.
+BN: `Color` হলো লাল, সবুজ, নীল, প্রতিটা ০ থেকে ২৫৫। `setColor` পরেরটা না বাছা পর্যন্ত থাকে। সাধারণত নতুন রং পুরোনোটা ঢাকে। XOR মোডে মেশে, আর একই জিনিস দুবার আঁকলে মিলিয়ে যায়।
+TECH: Colours from web designers look like #FF8800. `Color.decode("#FF8800")` understands them. || ওয়েব ডিজাইনারদের রং দেখতে #FF8800। `Color.decode("#FF8800")` তা বোঝে।
+WARN: Red plus green light is yellow, not brown: mixing light is not mixing paint. || লাল আর সবুজ আলো মিলে হলুদ, বাদামি নয়: আলো মেশানো আর রং মেশানো এক নয়।
+@ r light #ff0000 1a 255,0,0; g light #00c853 2a 0,255,0; b light #2962ff 3a 0,0,255; ~y light #ffeb3b 5a 255,255,0; w woman 1b Painter|শিল্পী; ~x plate 5b 255,255,255
+> Three lamps: red, green, blue. || তিনটা বাতি: লাল, সবুজ, নীল। || *r, *g, *b
+> Red and green together: yellow. || লাল আর সবুজ একসঙ্গে: হলুদ। || +y
+> All three full: white. || তিনটাই পুরো: সাদা। || +x
+? Which lamp is off in yellow? || হলুদে কোন বাতি নেভানো?
+! b Yes. Blue is 0. || ঠিক। নীল ০।
+x r Red is needed. || লাল লাগে।
+GUI Colors.java
+SHOT Four colours with their numbers, and an oval that mixes with them. || চার রং আর তাদের সংখ্যা, আর একটা ডিম্বাকৃতি, যেটা মিশে যায়।
+TERM RGB | লাল-সবুজ-নীল | Red, green, blue, each 0 to 255. | লাল, সবুজ, নীল, প্রতিটা ০ থেকে ২৫৫।
+TERM paint mode | আঁকার ধরন | Cover (normal) or mix (XOR). | ঢাকা (সাধারণ) বা মেশানো (XOR)।
+
+## 25.4 Letters of all sizes: Font and FontMetrics · নানা মাপের অক্ষর: Font ও FontMetrics
+EN: A `Font` has a name, a style and a size. `FontMetrics` measures: how wide is this text, how high is a line? You need that to put text in the middle or to break lines.
+BN: `Font`-এর আছে নাম, ধরন, মাপ। `FontMetrics` মাপে: লেখাটা কত চওড়া, লাইন কত উঁচু? লেখা মাঝে বসাতে বা লাইন ভাঙতে এটা লাগে।
+TECH: Every text editor measures each word like this before it decides where the line ends. || প্রতিটা লেখার এডিটর লাইন কোথায় শেষ হবে ঠিক করার আগে এভাবেই শব্দ মাপে।
+WARN: Not every computer has every font. Logical names such as `SansSerif` always work. || সব কম্পিউটারে সব ফন্ট নেই। `SansSerif`-এর মতো নাম সবসময় চলে।
+@ t man 1b Sign maker|সাইনবোর্ডের লোক; b board 3b =Eid text|লেখা; r ladder 3a FontMetrics: ruler|FontMetrics: ফিতা; ~w card 4a =60 width|চওড়া; ~s card 5a =300 window|উইন্ডো; ~m card 5b =120 start x|শুরুর x
+> The word must stand exactly in the middle. || শব্দটা ঠিক মাঝখানে চাই। || *b
+> Measure it: 60 wide. The window is 300. || মাপুন: ৬০ চওড়া। উইন্ডো ৩০০। || *r, +w, +s
+> (300 - 60) / 2 = 120. Start there. || (৩০০ - ৬০) / ২ = ১২০। সেখান থেকে শুরু। || +m, t:"Perfect.|একদম ঠিক।"
+? What did the measuring? || মাপল কে?
+! r Yes. FontMetrics. || ঠিক। FontMetrics।
+x m That is the result. || ওটা ফল।
+GUI Fonts.java
+SHOT Three fonts, each line measured and centred. || তিন ফন্ট, প্রতিটা লাইন মেপে মাঝে বসানো।
+TERM Font | ফন্ট | Name, style and size of the letters. | অক্ষরের নাম, ধরন, মাপ।
+TERM FontMetrics | ফন্টের মাপ | Measures width and height of text. | লেখার চওড়া আর উঁচু মাপে।
+TERM baseline | ভিত্তিরেখা | The line on which the letters stand. | যে রেখায় অক্ষর দাঁড়ায়।

@@ -1,0 +1,6 @@
+javac -d out --module-source-path src --module app,greeter
+java --module-path out --module app/main.Main
+java --module-path out --describe-module greeter | sed 's# file:.*##'
+@sed -i 's/greet.words.Hello;/greet.words.Hello;\nimport greet.secret.Spice;/' src/app/main/Main.java
+# now Main tries to import greet.secret.Spice
+javac -d out --module-source-path src --module app,greeter

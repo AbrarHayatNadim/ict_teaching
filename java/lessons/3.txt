@@ -1,0 +1,159 @@
+# 3 | Kinds of data, variables and arrays | তথ্যের ধরন, ভ্যারিয়েবল ও অ্যারে
+Java wants to know exactly what kind of thing is in every tin. || প্রতিটা কৌটায় ঠিক কী ধরনের জিনিস, জাভা জানতে চায়।
+
+## 3.1 Whole numbers: byte, short, int, long · পূর্ণ সংখ্যা: byte, short, int, long
+EN: Java is strict: every tin has a kind, and only that kind goes in. For whole numbers there are four sizes. `byte` holds up to 127, `short` up to 32,767, `int` about 2 billion, `long` far more. Usually you take `int`.
+BN: জাভা কড়া: প্রতিটা কৌটার ধরন আছে, অন্য কিছু ঢোকে না। পূর্ণ সংখ্যার চার মাপ। `byte` ধরে ১২৭ পর্যন্ত, `short` ৩২,৭৬৭, `int` প্রায় ২১৪ কোটি, `long` আরও অনেক বেশি। সাধারণত `int` নিন।
+TECH: Times are kept in `long`: milliseconds since 1970 are already far too big for an `int`. || সময় রাখা হয় `long`-এ: ১৯৭০ থেকে মিলিসেকেন্ড `int`-এর জন্য অনেক বড়।
+WARN: An `int` that gets too big starts again at the negative end, without any message. Use `long` for big sums. || `int` বেশি বড় হলে কোনো বার্তা ছাড়াই ঋণাত্মক দিক থেকে শুরু হয়। বড় হিসাবে `long` নিন।
+@ w woman 1a You|আপনি; a cup 1b byte: 127|byte: ১২৭; b bowl 2b short: 32767|short: ৩২৭৬৭; c pot 4b int: 2 billion|int: ২১৪ কোটি; d river 5b long: a sea|long: সাগর; n card 3a =20000 rice sacks|চালের বস্তা
+> Choose a pot that fits. 20000 into a cup? It won't go in. || মাপমতো পাত্র নিন। কাপে ২০০০০? ধরবে না। || *a, *n
+> A short is big enough for 20000. || ২০০০০-এর জন্য short যথেষ্ট। || *b
+> Now 3 billion. Too much even for an int. || এবার ৩০০ কোটি। int-এর জন্যও বেশি। || n=3000M, *c
+> A long takes it easily. Write 3000000000L. || long সহজেই নেয়। লিখুন 3000000000L। || *d
+? World population, about 8 billion. Which kind? || পৃথিবীর মানুষ, প্রায় ৮০০ কোটি। কোন ধরন?
+! d Yes. long. || ঠিক। long।
+x c An int ends at about 2.1 billion. || int শেষ হয় প্রায় ২১৪ কোটিতে।
+CODE Sizes.java
+TERM strongly typed | কড়া ধরনের ভাষা | Every variable has a fixed kind, and Java checks it. | প্রতিটা ভ্যারিয়েবলের ধরন বাঁধা, জাভা মিলিয়ে দেখে।
+TERM primitive type | মৌলিক ধরন | The eight simple kinds: byte, short, int, long, float, double, char, boolean. | আটটা সরল ধরন: byte, short, int, long, float, double, char, boolean।
+TERM int, long | পূর্ণ সংখ্যা | Whole numbers with 32 and 64 bits. | ৩২ ও ৬৪ বিটের পূর্ণ সংখ্যা।
+TERM overflow | উপচে পড়া | A number too big for its kind starts again from the other end. | ধরনের চেয়ে বড় সংখ্যা অন্য প্রান্ত থেকে শুরু হয়।
+
+## 3.2 Numbers with a point: float and double · দশমিক সংখ্যা: float ও double
+EN: `double` is for measured things: weight, distance, temperature. It is very exact, but not perfect: 0.1 can't be stored exactly, just as 1/3 can't be written out in full. `float` is half the size and less exact.
+BN: মাপা জিনিসের জন্য `double`: ওজন, দূরত্ব, তাপমাত্রা। খুব নিখুঁত, তবে পুরোপুরি নয়: ০.১ ঠিকঠাক রাখা যায় না, যেমন ১/৩ পুরো লেখা যায় না। `float` অর্ধেক মাপের, কম নিখুঁত।
+TECH: Banks never keep money in `double`. They count in paisa with `long`, or use the class `BigDecimal`. || ব্যাংক কখনো `double`-এ টাকা রাখে না। `long`-এ পয়সা গোনে, বা `BigDecimal` ক্লাস নেয়।
+WARN: Comparing with `==`. `0.1 + 0.2 == 0.3` is false! || `==` দিয়ে মেলানো। `0.1 + 0.2 == 0.3` মিথ্যা!
+@ w woman 1b Tailor|দর্জি; a cloth 2b 1/3 of the cloth|কাপড়ের ১/৩; r tin 4b =0.33 written down|লিখে রাখা; ~t tin 5b =0.99 three times|তিনবার
+> One third of a metre. Write it down: 0.33... it never ends. || এক মিটারের তিন ভাগের এক ভাগ। লিখুন: ০.৩৩... শেষ হয় না। || *a
+> At some point she must stop writing. A tiny piece is lost. || কোথাও থামতেই হয়। একটুখানি হারায়। || *r
+> Three times 0.33 is 0.99, not 1. A double has the same trouble with 0.1. || ০.৩৩ তিনবার হলো ০.৯৯, ১ নয়। ০.১ নিয়ে double-এর একই সমস্যা। || +t
+? Where did the tiny piece get lost? || ছোট টুকরোটা কোথায় হারাল?
+! r Yes. When it was written down. || ঠিক। লিখে রাখার সময়।
+x a The cloth itself was exact. || কাপড়টা ঠিকই ছিল।
+CODE Decimals.java
+TERM double | ডাবল | A number with a point, 64 bits. | দশমিক সংখ্যা, ৬৪ বিট।
+TERM float | ফ্লোট | A smaller, less exact one: 32 bits. | ছোট, কম নিখুঁত: ৩২ বিট।
+TERM rounding error | গোল করার ভুল | The tiny difference because digits had to end. | অঙ্ক কোথাও থামাতে হয় বলে ছোট পার্থক্য।
+
+## 3.3 Letters and yes-or-no: char and boolean · অক্ষর আর হ্যাঁ-না: char ও boolean
+EN: A `char` is one character in single quotes: `'A'`, and also `'ক'`, because Java knows the letters of nearly all languages (Unicode). A `boolean` is only `true` or `false`.
+BN: `char` একটা অক্ষর, এক উদ্ধৃতি চিহ্নে: `'A'`, এমনকি `'ক'`, কারণ জাভা প্রায় সব ভাষার অক্ষর চেনে (ইউনিকোড)। `boolean` শুধু `true` বা `false`।
+TECH: Every check in an app ends in a boolean: is the password right, is the shop open, is there enough money? || অ্যাপের প্রতিটা পরীক্ষার শেষে একটা boolean: পাসওয়ার্ড ঠিক? দোকান খোলা? টাকা আছে?
+WARN: `'A'` is a char, `"A"` is a text. They are different kinds. || `'A'` হলো char, `"A"` হলো লেখা। ধরন আলাদা।
+@ g guard 1b Doorman|দারোয়ান; c card 2b =A char; n card 3b =65 its number|তার নম্বর; b bulb! 5b open?|খোলা?; ~t bulb 5b open?|খোলা?; k key 4a right key|ঠিক চাবি
+> Inside, a letter is a number too: A is 65. || ভেতরে অক্ষরও একটা সংখ্যা: A হলো ৬৫। || *c, *n
+> One more makes 66: that is B. || এক বাড়ালে ৬৬: সেটা B। || n=66, c=B
+> A boolean is like a lamp: off (false) or on (true). || boolean বাতির মতো: নেভানো (false) বা জ্বালানো (true)। || *b
+> The key fits: open = true. || চাবি মেলে: open = true। || *k, -b, +t
+? Which one can only be true or false? || কোনটা শুধু সত্য বা মিথ্যা হতে পারে?
+! t Yes. A boolean. || ঠিক। boolean।
+x c A char can be any letter. || char যেকোনো অক্ষর হতে পারে।
+CODE Letters.java
+TERM char | ক্যারেক্টার | One character, 16 bits. | একটা অক্ষর, ১৬ বিট।
+TERM Unicode | ইউনিকোড | One list with numbers for the letters of all languages. | সব ভাষার অক্ষরের নম্বর দেওয়া এক তালিকা।
+TERM boolean | বুলিয়ান | `true` or `false`, nothing else. | `true` বা `false`, আর কিছু নয়।
+
+## 3.4 Ways to write a value: literals · মান লেখার নানা উপায়: লিটারাল
+EN: The same number can be written in different ways: `255`, `0xFF` (hex), `0b11111111` (binary), or `1_000_000` with underscores to read it more easily. In texts `\n` means a new line, `\t` a jump, `\"` a quote sign.
+BN: একই সংখ্যা নানাভাবে লেখা যায়: `255`, `0xFF` (হেক্স), `0b11111111` (বাইনারি), বা সহজে পড়তে আন্ডারস্কোরসহ `1_000_000`। লেখার ভেতরে `\n` মানে নতুন লাইন, `\t` একটা লাফ, `\"` উদ্ধৃতি চিহ্ন।
+TECH: Web colours are hex: `0xFF8800` is orange, with two digits each for red, green and blue. || ওয়েবের রং হেক্সে: `0xFF8800` কমলা, লাল, সবুজ, নীলের জন্য দুই অঙ্ক করে।
+WARN: A zero in front means octal: `010` is 8, not 10. || সামনে শূন্য মানে অক্টাল: `010` হলো ৮, ১০ নয়।
+@ m man 1b Shopkeeper|দোকানি; a sign 2a =12 normal|সাধারণ; b sign 3a =0xC hex|হেক্স; c sign 4a =0b1100 binary|বাইনারি; e basket 3b 12 eggs|১২টা ডিম
+> Twelve eggs. You can say "twelve" or "a dozen". || বারোটা ডিম। বলা যায় "বারো" বা "এক ডজন"। || *e, m:"A dozen eggs!|এক ডজন ডিম!"
+> Java has several ways too: 12, 0xC, 0b1100. || জাভারও কয়েকটা উপায়: 12, 0xC, 0b1100। || *a, *b, *c
+> The eggs don't care. It is always the same number. || ডিমের কিছু যায় আসে না। সংখ্যা একই। || *e
+? Which way uses only 0 and 1? || কোনটায় শুধু ০ আর ১ লাগে?
+! c Yes. Binary, with 0b in front. || ঠিক। বাইনারি, সামনে 0b।
+x b Hex also uses A to F. || হেক্সে A থেকে F-ও লাগে।
+CODE Writing.java
+TERM hexadecimal, binary | হেক্সাডেসিমাল, বাইনারি | Numbers in base 16 and base 2. | ১৬ আর ২ ভিত্তিক সংখ্যা।
+TERM escape sequence | এস্কেপ চিহ্ন | Two signs that mean one: `\n`, `\t`, `\"`. | দুই চিহ্নে এক মানে: `\n`, `\t`, `\"`।
+TERM string literal | স্ট্রিং লিটারাল | A text in double quotes. | দুই উদ্ধৃতি চিহ্নে লেখা কথা।
+
+## 3.5 How long a variable lives: scope · ভ্যারিয়েবল কতক্ষণ থাকে: স্কোপ
+EN: A variable is known only inside the block `{ }` where it was made. When the block ends, it is gone. It can start with a calculated value, too.
+BN: যে ব্লকে `{ }` ভ্যারিয়েবল বানানো, শুধু সেখানেই সেটা চেনা। ব্লক শেষ, ভ্যারিয়েবলও শেষ। শুরুর মান হিসাব করেও দেওয়া যায়।
+TECH: Small scopes prevent mix-ups. A good rule: make a variable as late and as deep inside as possible. || ছোট স্কোপে গোলমাল কম। ভালো নিয়ম: ভ্যারিয়েবল যত দেরিতে, যত ভেতরে পারা যায় বানান।
+WARN: Making a second `x` inside while an outer `x` still lives. Unlike C, Java does not allow it. || বাইরের `x` থাকতে ভেতরে আরেকটা `x` বানানো। C-তে চলে, জাভায় চলে না।
+@ h house 3a house: outer block|বাড়ি: বাইরের ব্লক; a tin 2b =10 x: known everywhere|x: সবখানে চেনা; ~r door 4b kitchen: inner block|রান্নাঘর: ভেতরের ব্লক; ~b tin 5b =20 y: only here|y: শুধু এখানে; w woman 1b You|আপনি
+> x is made in the house. Everyone in the house knows it. || x বানানো বাড়িতে। বাড়ির সবাই চেনে। || *a
+> In the kitchen we make y. There we know x and y. || রান্নাঘরে বানালাম y। সেখানে x, y দুটোই চেনা। || +r, +b
+> We leave the kitchen. y is gone. || রান্নাঘর থেকে বেরোলাম। y আর নেই। || -r, -b
+> x is still here. || x এখনো আছে। || *a
+? What can you still use after the inner block? || ভেতরের ব্লকের পরে কী ব্যবহার করা যায়?
+! a Yes. x belongs to the outer block. || ঠিক। x বাইরের ব্লকের।
+x h The house is the block itself. || বাড়ি নিজেই ব্লক।
+CODE ScopeDemo.java
+TERM scope | স্কোপ | The part of the program where a name is known. | প্রোগ্রামের যেটুকুতে নাম চেনা।
+TERM lifetime | আয়ু | How long a variable exists. | ভ্যারিয়েবল কতক্ষণ থাকে।
+TERM dynamic initialization | হিসাব করে শুরু | Giving the first value by a calculation. | হিসাব করে প্রথম মান দেওয়া।
+
+## 3.6 Pouring from one tin into another: casting · এক কৌটা থেকে আরেকটায়: কাস্টিং
+EN: From a small tin into a big one goes by itself: `int` into `double`. From big to small you must order it: `(int) 3.9` gives 3, the rest is cut off. When calculating, Java turns small kinds into `int` first.
+BN: ছোট কৌটা থেকে বড়টায় নিজেই যায়: `int` থেকে `double`। বড় থেকে ছোটয় আদেশ দিতে হয়: `(int) 3.9` দেয় ৩, বাকিটা কাটা পড়ে। হিসাবের সময় জাভা ছোট ধরনকে আগে `int` বানায়।
+TECH: Percentages go wrong like this: `done / all * 100` with ints gives 0. Write `100.0 * done / all`. || শতকরা এভাবেই ভুল হয়: int দিয়ে `done / all * 100` দেয় ০। লিখুন `100.0 * done / all`।
+WARN: `byte b = b * 2;` does not compile: the result is an `int`. You need `(byte)`. || `b = b * 2;` কম্পাইল হয় না যদি b একটা `byte` হয়: ফল `int`। `(byte)` লাগে।
+@ w woman 1b Grandma|দাদি; a tin 2b =3.9 double; b tin 4b =_ int; ~o sign 3a =(int) order|আদেশ; ~l bin 5b lost: .9|হারাল: .৯
+> 3.9 litres into a tin that takes only whole litres? Java says no. || পুরো লিটারের কৌটায় ৩.৯ লিটার? জাভা বলে, না। || *a, *b
+> Give the order (int): "I know what I'm doing." || আদেশ দিন (int): "আমি জেনেই করছি।" || +o, w:"Pour it anyway.|তবু ঢালো।"
+> 3 goes in. The .9 is lost, it is not rounded. || ঢুকল ৩। .৯ হারাল, গোল করা হলো না। || b=3, +l
+? What would (int) 3.9 give? || (int) 3.9 কত দেয়?
+! b Yes. 3. Cut off, not rounded. || ঠিক। ৩। কাটা, গোল করা নয়।
+x a That is the old value. || ওটা পুরোনো মান।
+CODE Pouring.java
+TERM widening conversion | বড়তে যাওয়া | From a small kind to a bigger one, by itself. | ছোট ধরন থেকে বড়টায়, নিজে নিজে।
+TERM cast | কাস্ট | An order to change the kind: `(int) x`. | ধরন বদলানোর আদেশ: `(int) x`।
+TERM type promotion | ধরন বাড়ানো | byte, short and char become int in calculations. | হিসাবে byte, short, char হয়ে যায় int।
+
+## 3.7 A row of boxes: arrays · এক সারি ঘর: অ্যারে
+EN: An array is a row of boxes of one kind, numbered from 0. `new int[4]` makes four boxes, all filled with 0. Java checks every number, so you can't walk out of the row by mistake.
+BN: অ্যারে হলো এক ধরনের ঘরের সারি, নম্বর শুরু ০ থেকে। `new int[4]` চারটা ঘর বানায়, সবগুলোতে ০। জাভা প্রতিটা নম্বর পরীক্ষা করে, তাই ভুলে সারির বাইরে যাওয়া যায় না।
+TECH: A song is a long array: 44,100 numbers for every second of sound. || একটা গান লম্বা এক অ্যারে: প্রতি সেকেন্ডের শব্দে ৪৪,১০০টা সংখ্যা।
+WARN: Four boxes are 0, 1, 2, 3. Asking for box 4 throws `ArrayIndexOutOfBoundsException`. || চারটা ঘর মানে ০, ১, ২, ৩। ৪ নম্বর চাইলে আসে `ArrayIndexOutOfBoundsException`।
+@ m man 1a Baker|বেকারি; a cell 1b =0 0; b cell 2b =0 1; c cell 3b =0 2; d cell 4b =0 3; ~e no 5b no box 4|৪ নম্বর নেই
+> new int[4]: four boxes for four days, all 0. || new int[4]: চার দিনের চারটা ঘর, সব ০। || *a, *b, *c, *d
+> sold[0] = 30; sold[1] = 45; || sold[0] = 30; sold[1] = 45; || a=30, b=45
+> The last box has the number 3: sold[3] = 50; || শেষ ঘরের নম্বর ৩: sold[3] = 50; || d=50
+> sold[4]? Java stops you at once. || sold[4]? জাভা সঙ্গে সঙ্গে থামায়। || +e, m:"Oh, it starts at 0!|ওহ, শুরু তো ০ থেকে!"
+? Which box is sold[1]? || sold[1] কোন ঘর?
+! b Yes. The second box. || ঠিক। দ্বিতীয় ঘর।
+x a That is sold[0]. || ওটা sold[0]।
+CODE Bakery.java
+TERM array | অ্যারে | A numbered row of values of one kind. | এক ধরনের মানের নম্বর দেওয়া সারি।
+TERM index | ইনডেক্স | The number of a box, starting at 0. | ঘরের নম্বর, শুরু ০ থেকে।
+TERM new | নিউ | Makes an array or an object in memory. | মেমরিতে অ্যারে বা অবজেক্ট বানায়।
+TERM length | দৈর্ঘ্য | How many boxes an array has. | অ্যারেতে কয়টা ঘর।
+
+## 3.8 Tables: arrays of arrays · ছক: অ্যারের অ্যারে
+EN: `int[][]` is a table: rows, and in each row columns. In Java every row is an array of its own, so the rows may even have different lengths.
+BN: `int[][]` একটা ছক: সারি, আর প্রতি সারিতে কলাম। জাভায় প্রতিটা সারি নিজেই একটা অ্যারে, তাই সারিগুলোর দৈর্ঘ্য আলাদাও হতে পারে।
+TECH: Seats in a cinema: `boolean[][] taken`. Row 5, seat 12 is `taken[4][11]`. || সিনেমার আসন: `boolean[][] taken`। ৫ নম্বর সারির ১২ নম্বর আসন `taken[4][11]`।
+WARN: `t.length` is the number of rows. The number of columns is `t[0].length`. || `t.length` হলো সারির সংখ্যা। কলামের সংখ্যা `t[0].length`।
+@ a cell 2a =1 [0][0]; b cell 3a =2 [0][1]; c cell 4a =3 [0][2]; d cell 2b =4 [1][0]; e cell 3b =5 [1][1]; r sign 1a =row_0 first row|প্রথম সারি; s sign 1b =row_1 shorter|ছোট সারি
+> Row 0 has three boxes. || সারি ০-তে তিনটা ঘর। || *r, *a, *b, *c
+> Row 1 has only two. That is allowed. || সারি ১-এ মাত্র দুটো। চলে। || *s, *d, *e
+> t[1][0]: first the row, then the place in it. || t[1][0]: আগে সারি, তারপর তার ভেতরের জায়গা। || *d
+? Where is t[0][2]? || t[0][2] কোথায়?
+! c Yes. Row 0, box 2. || ঠিক। সারি ০, ঘর ২।
+x e That is t[1][1]. || ওটা t[1][1]।
+CODE Tables.java
+TERM multidimensional array | বহুমাত্রিক অ্যারে | An array whose boxes are arrays. | যে অ্যারের ঘরে ঘরে অ্যারে।
+TERM irregular array | অসমান অ্যারে | A table with rows of different lengths. | নানা দৈর্ঘ্যের সারির ছক।
+
+## 3.9 Let Java find the kind: var · ধরনটা জাভাই বুঝে নিক: var
+EN: With `var` you leave out the kind, and Java reads it from the value: `var kg = 3;` makes an `int`. The kind is still fixed for ever. It works only for local variables that get a value at once.
+BN: `var` লিখলে ধরন বলতে হয় না, জাভা মান দেখে বুঝে নেয়: `var kg = 3;` বানায় `int`। ধরন তবু চিরকালের জন্য বাঁধা। চলে শুধু লোকাল ভ্যারিয়েবলে, যেটা সঙ্গে সঙ্গে মান পায়।
+TECH: `var orders = new HashMap<Customer, List<Order>>();` saves writing the long kind twice. || `var orders = new HashMap<Customer, List<Order>>();` লিখলে লম্বা ধরন দুবার লিখতে হয় না।
+WARN: `var x;` or `var x = null;` does not work: there is nothing to read the kind from. || `var x;` বা `var x = null;` চলে না: ধরন বোঝার কিছু নেই।
+@ w woman 1b You|আপনি; t tin 3b =_ kg; l sign 3a =? kind|ধরন; v card 5a =3 value|মান
+> You put 3 into a tin without a label. || লেবেল ছাড়া কৌটায় রাখলেন ৩। || *v, t=3
+> Java looks inside and writes the label itself: int. || জাভা ভেতরে দেখে নিজেই লেবেল লেখে: int। || l=int
+> From now on it is an int. "three" will not go in. || এখন থেকে এটা int। "three" ঢুকবে না। || v=three
+? Who wrote the label? It came from... || লেবেল এলো কোথা থেকে? কোনটা দেখে?
+! t Yes. From the value inside. || ঠিক। ভেতরের মান দেখে।
+x v This text can't go in any more. || এই লেখা আর ঢুকতে পারবে না।
+CODE VarDemo.java
+TERM var | ভার | "Work out the kind yourself." Since Java 10. | "ধরনটা নিজেই বুঝে নাও।" জাভা ১০ থেকে।
+TERM type inference | ধরন অনুমান | The compiler finds the kind from the value. | কম্পাইলার মান দেখে ধরন বের করে।

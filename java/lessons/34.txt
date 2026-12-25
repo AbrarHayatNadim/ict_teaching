@@ -1,0 +1,38 @@
+# 34 | Java Beans: parts that fit together | জাভা বিন: একে অন্যে মেলা অংশ
+Classes that follow simple naming rules, so that tools can work with them. || সহজ নামের নিয়ম মানা ক্লাস, যাতে টুল তাদের নিয়ে কাজ করতে পারে।
+
+## 34.1 Getters, setters and a machine that reads them · গেটার, সেটার, আর তা পড়া যন্ত্র
+EN: A bean is an ordinary class that keeps to rules: an empty constructor, and `getX`/`setX` for each property X. For booleans `isX`. Because of the names, a tool can find out by itself what the bean has: introspection.
+BN: বিন হলো সাধারণ ক্লাস, যে নিয়ম মানে: খালি কনস্ট্রাক্টর, আর প্রতিটা বৈশিষ্ট্য X-এর জন্য `getX`/`setX`। boolean হলে `isX`। নাম দেখে টুল নিজেই বোঝে বিনের কী কী আছে: ইন্ট্রোস্পেকশন।
+TECH: Spring, Hibernate and JSON libraries look for exactly these names. That is why every Java editor can write them for you. || Spring, Hibernate, JSON লাইব্রেরি ঠিক এই নামই খোঁজে। তাই প্রতিটা জাভা এডিটর এগুলো লিখে দিতে পারে।
+WARN: `getname()` with a small n is not found. || ছোট n দিয়ে `getname()` লিখলে পাওয়া যায় না।
+@ b puzzle 2b Bean; a card 2a =getName() read|পড়া; c card 3a =setName() write|লেখা; t robot 4b Introspector; ~f form 5a property: name|বৈশিষ্ট্য: name; m man 1b You|আপনি
+> You only keep to the names: getName, setName. || আপনি শুধু নামের নিয়ম মানেন: getName, setName। || *a, *c
+> A tool that has never seen your class reads the names. || আপনার ক্লাস কখনো দেখেনি এমন টুল নামগুলো পড়ে। || *t, t->b
+> It concludes: there is a property "name". It can offer a field for it. || সে বোঝে: "name" নামে একটা বৈশিষ্ট্য আছে। তার জন্য ঘর দেখাতে পারে। || +f
+? How did the tool know about "name"? || টুল "name"-এর কথা জানল কীভাবে?
+! a Yes. From the name of the method. || ঠিক। মেথডের নাম দেখে।
+x m You didn't tell it. || আপনি বলেননি।
+CODE BeanLook.java
+TERM Java Bean | জাভা বিন | A class with an empty constructor, getters and setters. | খালি কনস্ট্রাক্টর, গেটার, সেটারসহ ক্লাস।
+TERM property | বৈশিষ্ট্য | Something you can read and set by get/set. | get/set দিয়ে পড়া ও বদলানো যায় এমন কিছু।
+TERM introspection | ইন্ট্রোস্পেকশন | A tool finds out what a bean can do. | বিন কী পারে, টুল তা বের করে।
+
+## 34.2 "Tell me when it changes": bound and constrained · "বদলালে জানিও": bound ও constrained
+EN: A bound property tells its listeners when it has changed. A constrained one asks first: any listener may say no (a veto). With `XMLEncoder` a bean can be saved and brought back later: persistence.
+BN: bound বৈশিষ্ট্য বদলালে শ্রোতাদের জানায়। constrained আগে জিজ্ঞেস করে: যে কোনো শ্রোতা না বলতে পারে (ভেটো)। `XMLEncoder` দিয়ে বিন জমা রেখে পরে ফেরানো যায়: পারসিস্টেন্স।
+TECH: Swing works like this everywhere: change the text of a label, and the window hears of it and paints anew. || Swing সবখানে এভাবে চলে: লেবেলের লেখা বদলালে উইন্ডো খবর পায়, নতুন করে আঁকে।
+WARN: Fire the event after changing the value, with the old value and the new. || মান বদলানোর পরে ইভেন্ট দিন, পুরোনো আর নতুন মানসহ।
+@ t tin 2b =24 temperature|তাপমাত্রা; a man 4b Listener: shows it|শ্রোতা: দেখায়; g guard 5b Guard: may veto|পাহারাদার: না বলতে পারে; ~e bell 3a changed!|বদলেছে!; ~x no 5a too hot: no|বেশি গরম: না; w woman 1b You|আপনি
+> You set 26. || আপনি দিলেন ২৬। || t=26
+> bound: everyone on the list hears "24 became 26". || bound: তালিকার সবাই শোনে "২৪ হলো ২৬"। || +e, *a
+> You want 90. constrained: first the guard is asked. || আপনি চান ৯০। constrained: আগে পাহারাদারকে জিজ্ঞেস। || -e, *g
+> Veto! It stays at 26. || ভেটো! ২৬-ই থাকে। || +x, *t
+? Who prevented the 90? || ৯০ ঠেকাল কে?
+! g Yes. The one with the veto. || ঠিক। যার ভেটো আছে।
+x a He is only informed. || তাকে শুধু জানানো হয়।
+CODE Heating.java
+TERM bound property | খবর দেওয়া বৈশিষ্ট্য | Reports each change. | প্রতিটা বদল জানায়।
+TERM constrained property | অনুমতি চাওয়া বৈশিষ্ট্য | Others may refuse the change. | অন্যরা বদল মানা করতে পারে।
+TERM veto | ভেটো | "No, not that value." | "না, এই মান নয়।"
+TERM persistence | জমিয়ে রাখা | Saving a bean and bringing it back later. | বিন জমা রেখে পরে ফেরানো।

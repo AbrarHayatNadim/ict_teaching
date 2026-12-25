@@ -1,0 +1,4 @@
+javac -d out --module-source-path src --module app
+java -p out -m app/main.Main
+java --list-modules | grep -c java
+java --describe-module java.sql | grep transitive

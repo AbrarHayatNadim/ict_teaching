@@ -1,0 +1,173 @@
+# 19 | Collections: shelves for your objects | কালেকশন: অবজেক্টের তাক
+Lists, sets, queues and maps. The part of the library you will use every day. || তালিকা, সেট, সারি, ম্যাপ। লাইব্রেরির যে অংশ প্রতিদিন লাগবে।
+
+## 19.1 The right shelf for each thing · প্রতিটা জিনিসের ঠিক তাক
+EN: Arrays can't grow. Collections can. There are four families: `List` (a row with an order), `Set` (nothing twice), `Queue` (a waiting line), and `Map` (a name for each thing). You program with the interface and choose the class behind it.
+BN: অ্যারে বাড়ে না। কালেকশন বাড়ে। চারটা পরিবার: `List` (ক্রমসহ সারি), `Set` (কিছুই দুবার নয়), `Queue` (অপেক্ষার লাইন), আর `Map` (প্রতিটা জিনিসের নাম)। লিখবেন ইন্টারফেস ধরে, পেছনে ক্লাস বেছে নেবেন।
+TECH: Shopping cart: List. Visited pages: Set. Print jobs: Queue. Price by product code: Map. || বাজারের ঝুড়ি: List। দেখা পাতা: Set। প্রিন্টের কাজ: Queue। কোড থেকে দাম: Map।
+WARN: Choosing ArrayList for everything. "Is it already there?" takes long in a list and no time in a set. || সবকিছুতে ArrayList। "আগে থেকে আছে?" তালিকায় ধীর, সেটে সঙ্গে সঙ্গে।
+@ w woman 1b You|আপনি; a ladder 2a List: in order|List: ক্রমে; b basket 3a Set: nothing twice|Set: দুবার নয়; c woman #2f7d5b 4a Queue: a line|Queue: লাইন; d drawer 5a Map: names|Map: নাম; q card 3b =? your thing|আপনার জিনিস
+> A thing to put away. Which shelf? || একটা জিনিস রাখবেন। কোন তাকে? || *q
+> Does the order count? List. Must nothing be double? Set. || ক্রম জরুরি? List। দুবার চলবে না? Set। || *a, *b
+> First come, first served? Queue. || আগে এলে আগে পাবে? Queue। || *c
+> Do you look for it by a name? Map. || নাম ধরে খুঁজবেন? Map। || *d
+? A phone book: name and number. Which one? || ফোন বই: নাম আর নম্বর। কোনটা?
+! d Yes. A Map. || ঠিক। Map।
+x a In a list you would have to search. || তালিকায় খুঁজে মরতে হতো।
+CODE Shelves.java
+TERM Collections Framework | কালেকশন ফ্রেমওয়ার্ক | The library's shelves and the tools for them. | লাইব্রেরির তাক আর তাদের টুল।
+TERM Collection | কালেকশন | The common promise: add, remove, contains, size. | সাধারণ প্রতিশ্রুতি: add, remove, contains, size।
+
+## 19.2 Lists: ArrayList and LinkedList · তালিকা: ArrayList ও LinkedList
+EN: `ArrayList` is a row of boxes that grows by itself; number 500 is reached at once. `LinkedList` is a chain; adding at both ends is quick, but to reach number 500 it must walk. Nearly always take ArrayList.
+BN: `ArrayList` হলো নিজে বাড়া ঘরের সারি; ৫০০ নম্বরে সঙ্গে সঙ্গে যাওয়া যায়। `LinkedList` হলো শিকল; দুই মাথায় যোগ দ্রুত, কিন্তু ৫০০ নম্বরে যেতে হাঁটতে হয়। প্রায় সবসময় ArrayList নিন।
+TECH: The rows of a screen table, the messages of a chat, the results of a search: ArrayLists. || পর্দার ছকের সারি, চ্যাটের বার্তা, খোঁজার ফল: সবই ArrayList।
+WARN: `list.remove(1)` on a list of Integers removes place 1, not the number 1. || Integer-এর তালিকায় `list.remove(1)` মোছে ১ নম্বর জায়গা, সংখ্যা ১ নয়।
+@ a cell 1a =A 0; b cell 2a =B 1; ~c cell 3a =C 2; x child 1b A; y child 3b B; z child 5b C; t sign 5a =ArrayList above|ওপরে
+> Above the boxes: an ArrayList. || ওপরে ঘর: ArrayList। || *a, *b
+> add("C"): a new box appears at the end. || add("C"): শেষে নতুন ঘর। || +c
+> Below the chain: each knows only the next one. || নিচে শিকল: প্রত্যেকে শুধু পরেরজনকে চেনে। || x->y, y->z
+> To get to C, you must walk from A over B. || C-তে যেতে A থেকে B হয়ে হাঁটতে হয়। || *z
+? Where do you reach C at once? || কোথায় C-তে সঙ্গে সঙ্গে যাওয়া যায়?
+! c Yes. The box has a number. || ঠিক। ঘরের নম্বর আছে।
+x z In the chain you have to walk. || শিকলে হাঁটতে হয়।
+CODE Lists.java
+TERM ArrayList | অ্যারেলিস্ট | A list made of an array that grows. | বাড়তে পারে এমন অ্যারের তালিকা।
+TERM LinkedList | লিংকডলিস্ট | A chain: each element knows its neighbours. | শিকল: প্রতিটা উপাদান পাশেরজনকে চেনে।
+
+## 19.3 Sets: nothing twice · সেট: কিছুই দুবার নয়
+EN: `HashSet` is the quickest but has no order. `LinkedHashSet` remembers the order in which things came. `TreeSet` keeps everything sorted and can answer "what comes next after 5?".
+BN: `HashSet` সবচেয়ে দ্রুত, তবে ক্রম নেই। `LinkedHashSet` মনে রাখে কে আগে এসেছে। `TreeSet` সব সাজিয়ে রাখে, আর "৫-এর পরে কে?" বলতে পারে।
+TECH: Counting different visitors of a page: put every visitor number into a HashSet and ask for the size. || পাতার আলাদা দর্শক গোনা: প্রতিটা দর্শকের নম্বর HashSet-এ রেখে size দেখুন।
+WARN: For your own class a HashSet needs `equals` and `hashCode`. || নিজের ক্লাসের জন্য HashSet-এর `equals` আর `hashCode` লাগে।
+@ g guard 1b Set; b basket 3b in|ভেতরে; a card 2a =5 ; c card 4a =2 ; d card 5a =5 again|আবার; ~x no 5b already here|আগেই আছে; ~s card 3a =2,5 TreeSet
+> 5 comes and goes in. || ৫ এলো, ঢুকল। || a>2b, *b
+> 2, too. || ২-ও। || c>4b
+> 5 once more? add gives false. It is already there. || আবার ৫? add দেয় false। আগেই আছে। || +x, *d
+> A TreeSet would show them sorted: 2, 5. || TreeSet সাজিয়ে দেখাত: ২, ৫। || +s
+? What stayed outside? || কে বাইরে রইল?
+! d Yes. The second 5. || ঠিক। দ্বিতীয় ৫।
+x c 2 was new. || ২ নতুন ছিল।
+CODE Sets.java
+TERM Set | সেট | A collection without doubles. | দুবার কিছু নেই এমন কালেকশন।
+TERM HashSet, LinkedHashSet | হ্যাশসেট | Quick; the second one keeps the order of arrival. | দ্রুত; দ্বিতীয়টা আসার ক্রম রাখে।
+TERM TreeSet | ট্রিসেট | Always sorted. | সবসময় সাজানো।
+
+## 19.4 Queues: who is next? · কিউ: এবার কার পালা?
+EN: In a `Queue` the first one in is the first one out. An `ArrayDeque` works at both ends, so it can be a queue and a stack. A `PriorityQueue` always gives the most important one first, like a hospital.
+BN: `Queue`-তে যে আগে ঢোকে সে আগে বেরোয়। `ArrayDeque` দুই মাথায় কাজ করে, তাই কিউও, স্ট্যাকও। `PriorityQueue` সবসময় সবচেয়ে জরুরিটা আগে দেয়, হাসপাতালের মতো।
+TECH: Navigation apps find the shortest way with a PriorityQueue: always look at the nearest place first. || ম্যাপের অ্যাপ PriorityQueue দিয়ে ছোট পথ খোঁজে: সবচেয়ে কাছেরটা আগে।
+WARN: Printing a PriorityQueue shows its inner order, not the sorted one. Take the things out with `poll()`. || PriorityQueue ছাপালে ভেতরের ক্রম দেখায়, সাজানো নয়। `poll()` দিয়ে বের করুন।
+@ d med 1b Doctor|ডাক্তার; a man 3b cough: 3|কাশি: ৩; b woman 4b fever: 2|জ্বর: ২; c child 5b accident: 1|দুর্ঘটনা: ১; s sign 1a =poll() next|পরেরজন
+> Three are waiting. The cough came first. || তিনজন অপেক্ষায়। কাশির রোগী আগে এসেছে। || *a, *b, *c
+> In an ordinary queue it would be his turn. || সাধারণ লাইনে তার পালা হতো। || *a
+> But here urgency counts: the accident first. || কিন্তু এখানে জরুরিটা আগে: দুর্ঘটনা। || c>2b, *c
+> Then the fever, and the cough last. || তারপর জ্বর, শেষে কাশি। || -c, b>2b, *b
+? Whom does an ordinary Queue give first? || সাধারণ Queue আগে কাকে দেয়?
+! a Yes. He came first. || ঠিক। সে আগে এসেছে।
+x b The fever came second. || জ্বর এসেছে দ্বিতীয়।
+CODE Queues.java
+TERM Queue: offer, poll, peek | লাইন | Join the line, take the next, only look. | লাইনে দাঁড়ানো, পরেরজন নেওয়া, শুধু দেখা।
+TERM Deque | দুই মাথার লাইন | A line open at both ends. | দুই মাথা খোলা লাইন।
+TERM PriorityQueue | জরুরি আগে | The smallest (most urgent) comes out first. | সবচেয়ে ছোট (জরুরি) আগে বেরোয়।
+
+## 19.5 Walking through: iterators · ভেতর দিয়ে হাঁটা: ইটারেটর
+EN: An `Iterator` is a finger on the row: `hasNext()` asks if there is more, `next()` gives it and moves on. With it you can also remove things while walking. For-each is the short form. A `Spliterator` can split the row for several workers.
+BN: `Iterator` হলো সারির ওপর একটা আঙুল: `hasNext()` জিজ্ঞেস করে আরও আছে কি না, `next()` সেটা দেয় আর এগোয়। হাঁটতে হাঁটতে মোছাও যায়। For-each এর ছোট রূপ। `Spliterator` কয়েক কর্মীর জন্য সারি ভাগ করতে পারে।
+TECH: Results from a database come through an iterator, one row at a time, not a million at once. || ডেটাবেসের ফল আসে ইটারেটর দিয়ে, একবারে এক সারি, দশ লাখ একসঙ্গে নয়।
+WARN: Changing a list inside a for-each throws `ConcurrentModificationException`. || for-each-এর ভেতরে তালিকা বদলালে `ConcurrentModificationException`।
+@ f child 1a finger|আঙুল; a cell 1b =4 ; b cell 2b =7 ; c cell 3b =9 ; h sign 5a =hasNext? more?|আরও?; w woman 5b You|আপনি
+> The finger stands before the first one. || আঙুল প্রথমটার সামনে। || *a
+> next() gives 4 and moves on. || next() দেয় ৪, আর এগোয়। || f>2a, *b
+> 7 is odd. remove() takes out what was given last. || ৭ বিজোড়। remove() শেষ দেওয়াটা সরায়। || f>3a, b=_
+> hasNext()? Still 9. After that no more. || hasNext()? এখনো ৯ আছে। তারপর আর নেই। || *h, *c
+? Which question comes before every next()? || প্রতিটা next()-এর আগে কোন প্রশ্ন?
+! h Yes. hasNext(). || ঠিক। hasNext()।
+x c That is an element. || ওটা একটা উপাদান।
+CODE Walking.java
+TERM Iterator | ইটারেটর | Walks through a collection: hasNext, next, remove. | কালেকশনের ভেতর হাঁটে: hasNext, next, remove।
+TERM ListIterator | দুই দিকের ইটারেটর | Walks both ways and can exchange. | দুই দিকে হাঁটে, বদলাতেও পারে।
+TERM Spliterator | ভাগ করা ইটারেটর | An iterator that can split its work. | কাজ ভাগ করতে পারে এমন ইটারেটর।
+
+## 19.6 Maps: a name for each thing · ম্যাপ: প্রতিটা জিনিসের নাম
+EN: A `Map` holds pairs: key and value. `put("oil", 180)` and later `get("oil")`. Each key exists once; a second put replaces the value. `HashMap` is quick, `TreeMap` keeps the keys sorted, `LinkedHashMap` keeps the order of arrival.
+BN: `Map` রাখে জোড়া: চাবি আর মান। `put("oil", 180)`, পরে `get("oil")`। প্রতিটা চাবি একবারই; আবার put করলে মান বদলায়। `HashMap` দ্রুত, `TreeMap` চাবি সাজিয়ে রাখে, `LinkedHashMap` আসার ক্রম রাখে।
+TECH: Counting words is one line: `map.merge(word, 1, Integer::sum)`. || শব্দ গোনা এক লাইনে: `map.merge(word, 1, Integer::sum)`।
+WARN: `get` for an unknown key gives `null`. `getOrDefault(key, 0)` is safer. || অজানা চাবিতে `get` দেয় `null`। `getOrDefault(key, 0)` নিরাপদ।
+@ w woman 1b You|আপনি; a drawer 2b rice|চাল; b drawer 3b oil|তেল; c drawer 4b salt|লবণ; x card 2a =60 ; y card 3a =180 ; z card 4a =40 ; ~n no 5a null
+> Drawers with names. In each lies one value. || নাম লেখা ড্রয়ার। প্রতিটায় একটা মান। || *a, *b, *c
+> get("oil"): straight to the drawer. 180. || get("oil"): সোজা সেই ড্রয়ারে। ১৮০। || *b, *y
+> put("oil", 190): the old value is replaced. || put("oil", 190): পুরোনো মান বদলাল। || y=190
+> get("gold")? There is no such drawer: null. || get("gold")? এমন ড্রয়ার নেই: null। || +n
+? How many drawers can be called "oil"? Tap it. || "তেল" নামের ড্রয়ার কয়টা হতে পারে? ছুঁয়ে দেখান।
+! b Yes. Only this one. || ঠিক। শুধু এটাই।
+x c That is salt. || ওটা লবণ।
+CODE Maps.java
+TERM Map | ম্যাপ | Pairs of key and value. | চাবি আর মানের জোড়া।
+TERM HashMap, TreeMap | হ্যাশম্যাপ, ট্রিম্যাপ | Quick without order; sorted by key. | ক্রম ছাড়া দ্রুত; চাবি ধরে সাজানো।
+TERM Map.Entry | এক জোড়া | One pair out of the map. | ম্যাপের একটা জোড়া।
+
+## 19.7 In which order? Comparator · কোন ক্রমে? Comparator
+EN: A `Comparator` is a rule for sorting that lies outside the class. So the same people can be sorted by age today and by name tomorrow. You can turn it round with `reversed()` and add a second rule with `thenComparing`.
+BN: `Comparator` হলো ক্লাসের বাইরে রাখা সাজানোর নিয়ম। তাই একই মানুষদের আজ বয়সে, কাল নামে সাজানো যায়। `reversed()` দিয়ে উল্টানো যায়, `thenComparing` দিয়ে দ্বিতীয় নিয়ম যোগ।
+TECH: Every "sort by" in a web shop is a comparator: price, rating, newest. || ওয়েব দোকানের প্রতিটা "সাজান" একটা comparator: দাম, রেটিং, নতুন।
+WARN: `(a, b) -> a - b` runs over with very big numbers. Use `Integer.compare(a, b)`. || খুব বড় সংখ্যায় `(a, b) -> a - b` উপচে পড়ে। `Integer.compare(a, b)` নিন।
+@ s man 1b sort(); r slip 1a by age|বয়সে; a child 2b Zara, 7|জারা, ৭; b man 3b Asma, 30|আসমা, ৩০; c woman 4b Mina, 65|মিনা, ৬৫; ~t slip 5a by name|নামে
+> With the slip "by age": 7, 30, 65. || "বয়সে" চিরকুটে: ৭, ৩০, ৬৫। || *r, *a, *b, *c
+> Now another slip: "by name". || এবার আরেক চিরকুট: "নামে"। || -r, +t
+> The same people in a new order: Asma, Mina, Zara. || একই মানুষ, নতুন ক্রম: আসমা, মিনা, জারা। || a>5b, b>2b, c>3b
+? What did we exchange? || আমরা কী বদলালাম?
+! t Yes. Only the comparator. || ঠিক। শুধু comparator।
+x s The sorting is the same. || সাজানো একই।
+CODE SortBy.java
+TERM Comparator | তুলনার নিয়ম | A sorting rule outside the class. | ক্লাসের বাইরে রাখা সাজানোর নিয়ম।
+TERM thenComparing() | তারপর তুলনা | The second rule when the first says "equal". | প্রথমটা "সমান" বললে দ্বিতীয় নিয়ম।
+
+## 19.8 Ready-made work: Collections · তৈরি কাজ: Collections
+EN: The class `Collections` (with an s) can sort, shuffle, reverse, find the biggest, count, and make a list that nobody may change.
+BN: `Collections` ক্লাস (শেষে s) সাজাতে, এলোমেলো করতে, উল্টাতে, সবচেয়ে বড়টা খুঁজতে, গুনতে পারে, আর এমন তালিকা বানাতে পারে যেটা কেউ বদলাতে পারে না।
+TECH: Give out `Collections.unmodifiableList(orders)`, and strangers can read your list but not spoil it. || `Collections.unmodifiableList(orders)` দিলে বাইরের কেউ তালিকা পড়তে পারে, নষ্ট করতে পারে না।
+WARN: `binarySearch` works only in a sorted list. || `binarySearch` শুধু সাজানো তালিকায় চলে।
+@ m man 1b You|আপনি; a card 2b =9 ; b card 3b =2 ; c card 4b =5 ; s btn 2a sort; r btn 3a reverse; h btn 4a shuffle; l lock 5a unmodifiable
+> sort: 2, 5, 9. || sort: ২, ৫, ৯। || *s, a=2, b=5, c=9
+> reverse: 9, 5, 2. || reverse: ৯, ৫, ২। || *r, a=9, b=5, c=2
+> shuffle: like a pack of cards. || shuffle: তাস মেলানোর মতো। || *h, a=5, b=2, c=9
+> And a lock, so that nobody changes it. || আর তালা, যাতে কেউ না বদলায়। || *l
+? Which button brings order? || কোন বোতাম সাজায়?
+! s Yes. sort. || ঠিক। sort।
+x h That one mixes. || ওটা এলোমেলো করে।
+CODE Helpers.java
+TERM Collections | কালেকশনের টুল | Static helpers for lists, sets and maps. | তালিকা, সেট, ম্যাপের static সাহায্যকারী।
+TERM unmodifiable | বদলানো যায় না | Readable, but every change throws an exception. | পড়া যায়, বদলাতে গেলে এক্সেপশন।
+
+## 19.9 Tools for arrays: Arrays · অ্যারের টুল: Arrays
+EN: `Arrays.toString(a)` shows an array nicely. `sort`, `fill`, `equals`, `copyOf` and `asList` do the usual work. For big arrays there is `parallelSort`, which uses all processors.
+BN: `Arrays.toString(a)` অ্যারে সুন্দর করে দেখায়। `sort`, `fill`, `equals`, `copyOf`, `asList` নিত্যদিনের কাজ করে। বড় অ্যারের জন্য আছে `parallelSort`, যেটা সব প্রসেসর লাগায়।
+TECH: `Arrays.hashCode` and `Arrays.equals` are what your own `equals` needs when a field is an array. || ফিল্ড অ্যারে হলে নিজের `equals`-এ লাগে `Arrays.hashCode` আর `Arrays.equals`।
+WARN: Printing an array directly gives something like `[I@1b6d3586`. || অ্যারে সরাসরি ছাপালে আসে `[I@1b6d3586`-এর মতো কিছু।
+@ w woman 1b You|আপনি; a cell 2b =3 ; b cell 3b =1 ; c cell 4b =2 ; t tv 3a =[I@1b6d println; ~s sign 5a =toString better|ভালো
+> Print an array directly? You see nonsense. || অ্যারে সরাসরি ছাপা? দেখা যায় হিজিবিজি। || *t
+> Arrays.toString helps. || Arrays.toString কাজে লাগে। || +s, t=[3 1 2]
+> Arrays.sort puts it in order. || Arrays.sort সাজায়। || a=1, b=2, c=3, t=[1 2 3]
+? What made the array readable? || অ্যারে পড়ার মতো হলো কীসে?
+! s Yes. Arrays.toString. || ঠিক। Arrays.toString।
+x a That is one box. || ওটা একটা ঘর।
+CODE ArrayTools.java
+TERM Arrays | অ্যারের টুল | Static helpers for arrays. | অ্যারের static সাহায্যকারী।
+TERM deepToString() | ভেতরসহ দেখানো | Shows arrays inside arrays, too. | ভেতরের অ্যারেও দেখায়।
+
+## 19.10 Old-timers and Properties · পুরোনোরা আর Properties
+EN: Before 1998 there were `Vector`, `Stack`, `Hashtable` and `Enumeration`. You still meet them in old programs, but take `ArrayList`, `ArrayDeque`, `HashMap` and `Iterator`. One is still useful: `Properties`, a map of settings that can be stored in a file.
+BN: ১৯৯৮-এর আগে ছিল `Vector`, `Stack`, `Hashtable`, `Enumeration`। পুরোনো প্রোগ্রামে এখনো দেখবেন, তবে নিন `ArrayList`, `ArrayDeque`, `HashMap`, `Iterator`। একটা এখনো কাজের: `Properties`, সেটিংয়ের ম্যাপ, ফাইলে রাখা যায়।
+TECH: Spring's `application.properties` with lines like `server.port=8080` is exactly this format. || Spring-এর `application.properties`, যেখানে `server.port=8080`-এর মতো লাইন, ঠিক এই ফরম্যাট।
+WARN: The old ones lock at every step and are slow for it. || পুরোনোগুলো প্রতি ধাপে তালা দেয়, তাই ধীর।
+@ a man #8492a2 1b Vector; b child 1a ArrayList; c man #8492a2 2b Hashtable; d child 2a HashMap; p paper 4b shop.properties; k card 4a =port=80 setting|সেটিং; w woman 5b Program|প্রোগ্রাম
+> Every old one has a younger successor. || প্রতিটা পুরোনোর একজন তরুণ উত্তরসূরি আছে। || *a, *b, *c, *d
+> Properties: settings as "name=value" in a file. || Properties: ফাইলে "নাম=মান" আকারে সেটিং। || *p, *k
+> The program reads them at the start. You change the file, not the program. || প্রোগ্রাম শুরুতে পড়ে। বদলান ফাইল, প্রোগ্রাম নয়। || k=port=90, w:"Port 90, all right.|পোর্ট ৯০, ঠিক আছে।"
+? What do you use instead of Vector today? || আজ Vector-এর বদলে কী?
+! b Yes. ArrayList. || ঠিক। ArrayList।
+x d That replaces Hashtable. || ওটা Hashtable-এর বদলে।
+CODE OldTimers.java
+TERM legacy classes | পুরোনো ক্লাস | Vector, Stack, Hashtable, Enumeration, Dictionary. | Vector, Stack, Hashtable, Enumeration, Dictionary।
+TERM Properties | প্রোপার্টিজ | Settings as pairs of texts, storable in a file. | লেখার জোড়া হিসেবে সেটিং, ফাইলে রাখা যায়।

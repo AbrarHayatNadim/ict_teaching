@@ -1,0 +1,88 @@
+# 30 | Searching patterns, time, and a look inside | ছাঁচে খোঁজা, সময়, আর ভেতরে উঁকি
+Regular expressions, reflection, calling another computer, and dates. || রেগুলার এক্সপ্রেশন, রিফ্লেকশন, অন্য কম্পিউটারকে ডাকা, আর তারিখ।
+
+## 30.1 Searching with a stencil: regular expressions · ছাঁচ দিয়ে খোঁজা: রেগুলার এক্সপ্রেশন
+EN: A pattern describes what a text should look like: `\d` a digit, `+` one or more, `[a-z]` a letter, `.` any sign. A phone number is `01\d{9}`. `Pattern` is the stencil, `Matcher` lays it on the text.
+BN: প্যাটার্ন বলে লেখা দেখতে কেমন হবে: `\d` একটা সংখ্যা, `+` এক বা বেশি, `[a-z]` একটা অক্ষর, `.` যেকোনো চিহ্ন। ফোন নম্বর হলো `01\d{9}`। `Pattern` হলো ছাঁচ, `Matcher` সেটা লেখার ওপর বসায়।
+TECH: Forms check e-mail addresses and postcodes this way, and editors use it for "search and replace". || ফর্মে ইমেইল আর পোস্টকোড এভাবেই পরীক্ষা হয়, এডিটরের "খুঁজে বদলানো"-ও।
+WARN: In Java text a backslash is written twice: `"\\d+"`. || জাভার লেখায় ব্যাকস্ল্যাশ দুবার: `"\\d+"`।
+@ p form 3a stencil: 01 + 9 digits|ছাঁচ: 01 + ৯ সংখ্যা; a card 2b =01712345678 number|নম্বর; b card 4b =hello text|লেখা; ~x ok 2a fits|মেলে; ~y no 5b doesn't fit|মেলে না; m man 1b Matcher
+> The stencil has holes for 01 and nine digits. || ছাঁচে ফুটো: 01 আর নয়টা সংখ্যা। || *p
+> The Matcher lays it on the first text: fits. || Matcher প্রথম লেখায় বসায়: মেলে। || *a, +x
+> On the second: doesn't fit. || দ্বিতীয়টায়: মেলে না। || *b, +y
+? What describes how a number should look? || নম্বর দেখতে কেমন হবে, কে বলে?
+! p Yes. The Pattern. || ঠিক। Pattern।
+x a That is one of the texts. || ওটা একটা লেখা।
+CODE Stencil.java
+TERM regular expression | রেগুলার এক্সপ্রেশন | A pattern that describes texts. | লেখা বর্ণনা করা ছাঁচ।
+TERM Pattern, Matcher | ছাঁচ, মেলানো | The compiled pattern, and the search in one text. | তৈরি ছাঁচ, আর এক লেখায় খোঁজা।
+TERM group | দল | The part in brackets that you can take out. | বন্ধনীর অংশ, আলাদা করে নেওয়া যায়।
+
+## 30.2 Looking into a class: reflection · ক্লাসের ভেতরে উঁকি: রিফ্লেকশন
+EN: With reflection a program can look at a class while it runs: which methods, which fields, which constructors? It can even call a method whose name it only learns now, as text.
+BN: রিফ্লেকশনে প্রোগ্রাম চলার সময় ক্লাস দেখতে পারে: কী মেথড, কী ফিল্ড, কী কনস্ট্রাক্টর? এমনকি এইমাত্র লেখা হিসেবে পাওয়া নামের মেথডও ডাকতে পারে।
+TECH: Spring finds your classes like this, JUnit your tests, and JSON libraries your fields. || Spring এভাবেই আপনার ক্লাস খোঁজে, JUnit টেস্ট, আর JSON লাইব্রেরি ফিল্ড।
+WARN: Slow and easy to break. For normal programs take interfaces. || ধীর, সহজে ভাঙে। সাধারণ প্রোগ্রামে ইন্টারফেস নিন।
+@ d med 1b Doctor: program|ডাক্তার: প্রোগ্রাম; x tv 3a =X-ray getClass()|getClass(); b gift 3b unknown object|অজানা অবজেক্ট; ~m card 4b =cook() method|মেথড; ~f card 5b =hot field|ফিল্ড; ~i star 5a invoke("cook")
+> An unknown object. What can it do? || অজানা অবজেক্ট। সে কী পারে? || *b
+> The X-ray shows its methods and fields. || এক্স-রেতে দেখা যায় মেথড আর ফিল্ড। || *x, +m, +f
+> And the program calls "cook", although it never knew the class. || আর প্রোগ্রাম "cook" ডাকে, ক্লাসটা না চিনেই। || +i, *m
+? What makes the inside visible? || ভেতরটা দেখায় কে?
+! x Yes. Reflection. || ঠিক। রিফ্লেকশন।
+x b From outside you see nothing. || বাইরে থেকে কিছু দেখা যায় না।
+CODE Xray.java
+TERM reflection | রিফ্লেকশন | Looking at classes and using them by name while running. | চলার সময় ক্লাস দেখা, নাম ধরে ব্যবহার।
+TERM Method, Field, Constructor | ক্লাসের অংশ | Objects that describe the parts of a class. | ক্লাসের অংশ বর্ণনা করা অবজেক্ট।
+
+## 30.3 Calling a method on another computer: RMI · অন্য কম্পিউটারের মেথড ডাকা: RMI
+EN: With RMI you call `shop.price("tea")`, and the work is done by an object on another computer. A registry is the phone book: the server puts a name in, the client looks it up and gets a stand-in, the stub.
+BN: RMI-তে আপনি ডাকেন `shop.price("tea")`, আর কাজ করে অন্য কম্পিউটারের অবজেক্ট। রেজিস্ট্রি হলো ফোন বই: সার্ভার নাম রাখে, ক্লায়েন্ট খুঁজে পায় একজন প্রতিনিধি, স্টাব।
+TECH: Today most systems use web services (REST) or gRPC for this. The idea is the same. || আজ বেশিরভাগ সিস্টেম এ জন্য ওয়েব সার্ভিস (REST) বা gRPC নেয়। ধারণা একই।
+WARN: Every call can fail, because the net can fail: `RemoteException`. || প্রতিটা ডাক ব্যর্থ হতে পারে, কারণ নেট ব্যর্থ হতে পারে: `RemoteException`।
+@ c woman 1b Client|ক্লায়েন্ট; s phone 2b stub: stand-in|স্টাব: প্রতিনিধি; o man 5b real object|আসল অবজেক্ট; r book 3a registry|রেজিস্ট্রি; ~a card 3b =12 answer|উত্তর
+> The server writes its name into the book: "shop". || সার্ভার বইতে নাম লেখে: "shop"। || o->r, *r
+> The client finds it and gets a stand-in. || ক্লায়েন্ট খুঁজে পায় একজন প্রতিনিধি। || o-/r, *s
+> She asks the stand-in. It asks on the other computer. || সে প্রতিনিধিকে জিজ্ঞেস করে। প্রতিনিধি জিজ্ঞেস করে অন্য কম্পিউটারে। || s->o, *o
+> The answer comes back, as if everything had been here. || উত্তর ফেরে, যেন সব এখানেই। || s-/o, +a
+? Who does the real work? || আসল কাজ কে করে?
+! o Yes. The object on the server. || ঠিক। সার্ভারের অবজেক্ট।
+x s The stub only passes it on. || স্টাব শুধু পৌঁছে দেয়।
+CODE* FarAway.java
+TERM RMI | আরএমআই | Remote Method Invocation: calling objects on other computers. | অন্য কম্পিউটারের অবজেক্টের মেথড ডাকা।
+TERM stub | স্টাব | The stand-in that passes the call on. | যে প্রতিনিধি ডাক পৌঁছে দেয়।
+TERM registry | রেজিস্ট্রি | The phone book for remote objects. | দূরের অবজেক্টের ফোন বই।
+
+## 30.4 Dates as text, the old way · লেখা হিসেবে তারিখ, পুরোনো উপায়
+EN: `SimpleDateFormat` turns a `Date` into text with a pattern: `dd.MM.yyyy`. And back: `parse` turns text into a Date. `DateFormat` gives ready forms for each country, `NumberFormat` does the same for numbers and money.
+BN: `SimpleDateFormat` ছাঁচ দিয়ে `Date`-কে লেখা বানায়: `dd.MM.yyyy`। উল্টোটাও: `parse` লেখাকে Date বানায়। `DateFormat` প্রতি দেশের তৈরি রূপ দেয়, `NumberFormat` সংখ্যা আর টাকার জন্য একই।
+TECH: You meet it in older programs. In new ones take `DateTimeFormatter` from the next lesson. || পুরোনো প্রোগ্রামে দেখবেন। নতুনে পরের পাঠের `DateTimeFormatter` নিন।
+WARN: `MM` is the month, `mm` the minute. And a SimpleDateFormat must not be shared by threads. || `MM` মাস, `mm` মিনিট। আর SimpleDateFormat কয়েক থ্রেডে ভাগ করা যাবে না।
+@ d calendar 1b Date; p stamp 3b "dd.MM.yyyy"; t card 5b =16.12.1971 text|লেখা; ~b sign 3a =parse and back|আর উল্টো
+> A Date is a moment, not a text. || Date হলো মুহূর্ত, লেখা নয়। || *d
+> The pattern stamps it: day, month, year. || ছাঁচ ছাপ দেয়: দিন, মাস, বছর। || *p
+> Out comes a text for people. || বেরোয় মানুষের জন্য লেখা। || *t
+> parse goes the way back. || parse উল্টো পথে যায়। || +b
+? What decides how the date looks? || তারিখ কেমন দেখাবে, ঠিক করে কে?
+! p Yes. The pattern. || ঠিক। ছাঁচ।
+x d The moment stays the same. || মুহূর্ত একই থাকে।
+CODE OldFormat.java
+TERM SimpleDateFormat | তারিখের ছাঁচ | Dates to text and back, with a pattern. | ছাঁচ দিয়ে তারিখ থেকে লেখা, আর উল্টো।
+TERM parse() | লেখা থেকে | Reads a value out of a text. | লেখা থেকে মান পড়ে।
+
+## 30.5 Time done right: java.time · সময়, ঠিকঠাক: java.time
+EN: `LocalDate` is a day, `LocalTime` a time of day, `LocalDateTime` both, `ZonedDateTime` with a time zone. They never change: `plusDays(7)` gives a new date. `Period` and `Duration` measure the time between.
+BN: `LocalDate` একটা দিন, `LocalTime` দিনের সময়, `LocalDateTime` দুটোই, `ZonedDateTime` সময় অঞ্চলসহ। এরা বদলায় না: `plusDays(7)` নতুন তারিখ দেয়। `Period` আর `Duration` মাঝের সময় মাপে।
+TECH: Is a customer 18? `Period.between(birthday, today).getYears() >= 18`. Leap years are handled. || গ্রাহকের বয়স কি ১৮? `Period.between(birthday, today).getYears() >= 18`। লিপ ইয়ার নিজে সামলায়।
+WARN: `date.plusDays(7);` alone does nothing. Write `date = date.plusDays(7);`. || শুধু `date.plusDays(7);` কিছু করে না। লিখুন `date = date.plusDays(7);`।
+@ a calendar 1b LocalDate; b clock 2b LocalTime; c calendar 4b +7 days|+৭ দিন; p btn 3a plusDays(7); ~d ladder 5a Period: between|Period: মাঝে; w woman 1a You|আপনি
+> One for the day, one for the time. No confusion. || একটা দিনের, একটা সময়ের। গোলমাল নেই। || *a, *b
+> plusDays(7): a new date. The old one stays. || plusDays(7): নতুন তারিখ। পুরোনোটা থাকে। || *p, *c
+> Period says how far apart they are. || Period বলে কত দূরে। || +d
+? What did plusDays make? || plusDays কী বানাল?
+! c Yes. A new date. || ঠিক। নতুন তারিখ।
+x a This one has not changed. || এটা বদলায়নি।
+CODE NewTime.java
+TERM LocalDate, LocalTime | দিন, সময় | A day without a clock, a time without a day. | ঘড়ি ছাড়া দিন, দিন ছাড়া সময়।
+TERM ZonedDateTime | অঞ্চলসহ সময় | Date and time in a certain part of the world. | পৃথিবীর নির্দিষ্ট জায়গার তারিখ ও সময়।
+TERM Period, Duration | ব্যবধান | Years, months, days; or hours, minutes, seconds. | বছর, মাস, দিন; বা ঘণ্টা, মিনিট, সেকেন্ড।
+TERM DateTimeFormatter | নতুন ছাঁচ | Turns dates into text, safe for threads. | তারিখকে লেখা বানায়, থ্রেডে নিরাপদ।

@@ -1,0 +1,5 @@
+ls *
+javac shop/Main.java
+java shop.Main
+java -cp /tmp shop.Main 2>&1 | head -1
+java -cp . shop.Main

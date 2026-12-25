@@ -1,0 +1,150 @@
+# 7 | A closer look at methods and classes | মেথড ও ক্লাস, আরও কাছ থেকে
+Same names, copies, secrets, things shared by all, and classes inside classes. || একই নাম, কপি, গোপন জিনিস, সবার ভাগের জিনিস, আর ক্লাসের ভেতর ক্লাস।
+
+## 7.1 One name, several methods: overloading · এক নাম, কয়েকটা মেথড: ওভারলোডিং
+EN: Several methods may have the same name if their parameters differ. Java picks the right one by looking at what you give. The same goes for constructors.
+BN: প্যারামিটার আলাদা হলে কয়েকটা মেথডের নাম এক হতে পারে। আপনি কী দিলেন তা দেখে জাভা ঠিকটা বাছে। কনস্ট্রাক্টরের বেলায়ও তাই।
+TECH: `println` is overloaded ten times: for int, double, char, text... That is why it takes everything. || `println` দশবার ওভারলোড করা: int, double, char, লেখা... তাই সে সবকিছু নেয়।
+WARN: A different return type alone is not enough. The parameters must differ. || শুধু ফেরতের ধরন আলাদা হলে চলে না। প্যারামিটার আলাদা হতে হবে।
+@ t man 1b Tea seller|চাওয়ালা; a card 2a =tea() plain|সাধারণ; b card 3a =tea(2) sugar|চিনি; c card 4a =tea("milk") kind|ধরন; ~x cup 2b tea()|চা; ~y cup 3b 2 sugars|২ চামচ; ~z cup 4b milk tea|দুধ চা
+> "Tea!" One word, no wish: plain tea. || "চা!" এক শব্দ, বাড়তি কথা নেই: সাধারণ চা। || *a, +x
+> "Tea, 2!" A number: he knows it means sugar. || "চা, ২!" একটা সংখ্যা: সে জানে চিনি। || *b, +y
+> "Tea, milk!" A text: the third recipe. || "চা, দুধ!" একটা লেখা: তৃতীয় রেসিপি। || *c, +z
+? Which one is used for tea(3)? || tea(3) দিলে কোনটা চলে?
+! b Yes. The one that takes a whole number. || ঠিক। যেটা পূর্ণ সংখ্যা নেয়।
+x c That one wants a text. || ওটা লেখা চায়।
+CODE TeaStall.java
+TERM method overloading | ওভারলোডিং | Same name, different parameters. | একই নাম, আলাদা প্যারামিটার।
+TERM signature | স্বাক্ষর | Name plus kinds of the parameters. | নাম আর প্যারামিটারের ধরন।
+
+## 7.2 Giving things to a method: copies and references · মেথডে জিনিস দেওয়া: কপি ও রেফারেন্স
+EN: Java always passes a copy. For a number, that is a copy of the number, so your own stays safe. For an object it is a copy of the reference, and that leads to the same object. So the method can change the object. A method can also build a new object and return it.
+BN: জাভা সবসময় কপি দেয়। সংখ্যা হলে সংখ্যার কপি, তাই আপনারটা নিরাপদ। অবজেক্ট হলে রেফারেন্সের কপি, যেটা একই অবজেক্টে যায়। তাই মেথড অবজেক্টটা বদলাতে পারে। মেথড নতুন অবজেক্ট বানিয়ে ফেরতও দিতে পারে।
+TECH: That is why careful classes return copies of their inner lists: otherwise a stranger could change them. || এ জন্যই সাবধানি ক্লাস ভেতরের তালিকার কপি দেয়: নইলে বাইরের কেউ বদলে দিত।
+WARN: `x = new Box();` inside a method does not replace the caller's box. Only the copy of the reference changes. || মেথডের ভেতরে `x = new Box();` লিখলে বাইরের বাক্স বদলায় না। শুধু রেফারেন্সের কপি বদলায়।
+@ y woman 1b You|আপনি; n card 2a =5 your number|আপনার সংখ্যা; h house 3b your house|আপনার বাড়ি; m man 5b method|মেথড; ~c card 5a =5 copy|কপি; ~k key 4a copy of the key|চাবির কপি
+> You give the number 5. The method gets a copy. || আপনি দিলেন ৫। মেথড পেল কপি। || +c
+> It writes 9 on the copy. Yours is still 5. || কপিতে লিখল ৯। আপনারটা এখনো ৫। || c=9, *n
+> Now you give a copy of your key. || এবার দিলেন চাবির কপি। || +k, k->h
+> The key opens your real house. It can paint it blue! || চাবি আসল বাড়িই খোলে। সে নীল রং করে দিতে পারে! || *h, y:"My house!|আমার বাড়ি!"
+? What could the method really change? || মেথড আসলে কী বদলাতে পারল?
+! h Yes. The object behind the reference. || ঠিক। রেফারেন্সের পেছনের অবজেক্ট।
+x n Your number is safe. || আপনার সংখ্যা নিরাপদ।
+CODE Passing.java
+TERM call-by-value | কপি দিয়ে ডাকা | The method gets a copy of the value. | মেথড মানের কপি পায়।
+TERM passing a reference | রেফারেন্স দেওয়া | The copy of a reference leads to the same object. | রেফারেন্সের কপি একই অবজেক্টে যায়।
+
+## 7.3 A method that calls itself: recursion · নিজেকে ডাকা মেথড: রিকার্শন
+EN: A method may call itself with a smaller task, until the task is so small that the answer is clear. Then the answers travel back up. Every call has its own variables.
+BN: মেথড ছোট কাজ দিয়ে নিজেকেই ডাকতে পারে, যতক্ষণ না কাজটা এত ছোট হয় যে উত্তর জানাই। তখন উত্তর ওপরে ফিরতে থাকে। প্রতিটা ডাকের নিজের ভ্যারিয়েবল।
+TECH: Folders contain folders. To find the size of a folder, a program asks each subfolder for its size: recursion. || ফোল্ডারের ভেতর ফোল্ডার। মাপ জানতে প্রোগ্রাম প্রতিটা ভেতরের ফোল্ডারকে মাপ জিজ্ঞেস করে: রিকার্শন।
+WARN: Without a stopping point you get `StackOverflowError`. || থামার জায়গা না থাকলে আসে `StackOverflowError`।
+@ a man 1a 3! = ?; b woman 2a 2! = ?; c child 3a 1! = 1; ~x card 3b =1 ; ~y card 2b =2 ; ~z card 1b =6 
+> 3! is 3 × 2!. So he asks the next one. || 3! হলো ৩ × 2!। তাই পাশেরজনকে জিজ্ঞেস করে। || a:"2! please?|2! কত?", a->b
+> She needs 1! and asks on. || তার লাগে 1!, সে-ও জিজ্ঞেস করে। || b:"And 1!?|আর 1!?", b->c
+> 1! is simply 1. Here it stops. || 1! তো ১-ই। এখানেই থামে। || c:"It is 1.|এটা ১।", +x
+> Back up: 2 × 1 = 2, then 3 × 2 = 6. || ওপরে ফেরা: ২ × ১ = ২, তারপর ৩ × ২ = ৬। || +y, +z, a-/b, b-/c
+? Who stopped the chain? || শিকল থামাল কে?
+! c Yes. The case with a known answer. || ঠিক। যার উত্তর জানা।
+x a He had to wait for the others. || সে অন্যদের জন্য অপেক্ষা করেছে।
+CODE Factorial.java
+TERM recursion | রিকার্শন | A method calls itself with a smaller task. | মেথড ছোট কাজ দিয়ে নিজেকে ডাকে।
+TERM base case | থামার জায়গা | The smallest task, whose answer is known. | সবচেয়ে ছোট কাজ, যার উত্তর জানা।
+
+## 7.4 Private and public · নিজের আর সবার
+EN: `public` means everybody may use it. `private` means only this class. Keep the data private and offer public methods. Then nobody can put nonsense into your object.
+BN: `public` মানে সবাই ব্যবহার করতে পারে। `private` মানে শুধু এই ক্লাস। তথ্য private রাখুন, আর public মেথড দিন। তাহলে কেউ আপনার অবজেক্টে উল্টোপাল্টা রাখতে পারবে না।
+TECH: `getName()` and `setName()` are the usual doors in Java. Frameworks such as Spring look for exactly these names. || `getName()` আর `setName()` জাভার প্রচলিত দরজা। Spring-এর মতো ফ্রেমওয়ার্ক ঠিক এই নামই খোঁজে।
+WARN: Making everything public "for now". Later nobody dares to change it. || "আপাতত" সব public রাখা। পরে কেউ আর বদলাতে সাহস পায় না।
+@ c woman 1b Customer|গ্রাহক; g guard 3b deposit(): counter|deposit(): কাউন্টার; b lock 5b private balance|private ব্যালান্স; m tin 5a =100 taka|টাকা; ~x no 3a direct access|সরাসরি হাত
+> The money is in the vault: private. || টাকা ভল্টে: private। || *b, *m
+> balance = -500; from outside? Not allowed. || বাইরে থেকে balance = -500; ? চলবে না। || +x
+> At the counter: deposit(50). He checks it and puts it in. || কাউন্টারে: deposit(50)। তিনি দেখে রেখে দেন। || -x, *g, m=150
+> deposit(-500)? He refuses. || deposit(-500)? তিনি মানা করেন। || g:"No negative amounts.|ঋণাত্মক চলবে না।"
+? Which part is public? || কোনটা public?
+! g Yes. The method that checks. || ঠিক। যে মেথড পরীক্ষা করে।
+x b The balance is private. || ব্যালান্স private।
+CODE Bank.java
+TERM access modifier | প্রবেশের অনুমতি | public, protected, private or nothing: who may use it. | public, protected, private বা কিছু না: কে ব্যবহার করতে পারে।
+TERM getter, setter | গেটার, সেটার | Methods that read and change a private value. | private মান পড়া আর বদলানোর মেথড।
+
+## 7.5 One for all: static · সবার জন্য একটা: static
+EN: A normal field exists once for each object. A `static` field exists only once, for the whole class. A static method belongs to the class and needs no object. That is why `main` is static: at the start there are no objects yet.
+BN: সাধারণ ফিল্ড প্রতিটা অবজেক্টের আলাদা। `static` ফিল্ড পুরো ক্লাসের জন্য একটাই। static মেথড ক্লাসের, অবজেক্ট লাগে না। তাই `main` static: শুরুতে কোনো অবজেক্টই নেই।
+TECH: `Math.sqrt` and `Integer.parseInt` are static: tools that need no object. || `Math.sqrt` আর `Integer.parseInt` static: টুল, যাদের অবজেক্ট লাগে না।
+WARN: A static method can't use normal fields directly. Whose field should it be? || static মেথড সাধারণ ফিল্ড সরাসরি নিতে পারে না। কার ফিল্ড নেবে?
+@ a girl 1b Asma|আসমা; b child 3b Rafi|রাফি; c child 5b Joy|জয়; x card 1a =7 own mark|নিজের নম্বর; y card 5a =9 own mark|নিজের নম্বর; s board 3a =3 static: pupils|static: ছাত্র
+> Every child has its own mark. || প্রতিটা বাচ্চার নিজের নম্বর। || *x, *y
+> But the number on the board is there once for the whole class. || কিন্তু বোর্ডের সংখ্যাটা পুরো ক্লাসের একটাই। || *s
+> Somebody new comes: the board says 4, for everyone. || নতুন কেউ এলো: বোর্ডে ৪, সবার জন্য। || s=4
+? Which one is static? || static কোনটা?
+! s Yes. One for the whole class. || ঠিক। পুরো ক্লাসের একটা।
+x x That is Asma's own. || ওটা আসমার নিজের।
+CODE Pupils.java
+TERM static | স্ট্যাটিক | Belongs to the class, not to one object. | ক্লাসের জিনিস, কোনো এক অবজেক্টের নয়।
+TERM static block | স্ট্যাটিক ব্লক | Runs once when the class is loaded. | ক্লাস লোড হলে একবার চলে।
+
+## 7.6 Never again: final · আর বদলাবে না: final
+EN: A `final` variable gets its value once and keeps it for ever. For an object it means that the name always holds the same object, but its inside may still change. Arrays have such a final field too: `length`.
+BN: `final` ভ্যারিয়েবল একবারই মান পায়, চিরকাল সেটাই থাকে। অবজেক্টের বেলায় মানে নামটা সবসময় একই অবজেক্ট ধরে, তবে ভেতরটা বদলাতে পারে। অ্যারেরও এমন final ফিল্ড আছে: `length`।
+TECH: Constants are written in capitals: `MAX_LOGIN_TRIES`. One change at one place, and the whole program follows. || ধ্রুবক লেখা হয় বড় হাতের অক্ষরে: `MAX_LOGIN_TRIES`। এক জায়গায় বদলালে পুরো প্রোগ্রাম মানে।
+WARN: `final int[] a` does not protect the boxes. `a[0] = 5;` is still allowed. || `final int[] a` ঘরগুলোকে রক্ষা করে না। `a[0] = 5;` এখনো চলে।
+@ b stamp 1a final; d card 2b =1971 birth year|জন্মসাল; t tin 4b =3 money|টাকা; ~x no 2a change?|বদল?; w woman 1b You|আপনি
+> The birth year is stamped: final. || জন্মসালে সিল: final। || *b, *d
+> Try to change it: the compiler says no. || বদলাতে গেলে কম্পাইলার বলে না। || +x
+> Your money is not final. It may change. || টাকা final নয়। বদলাতে পারে। || t=5
+? Which value can never change? || কোন মান কখনো বদলায় না?
+! d Yes. It is final. || ঠিক। এটা final।
+x t This one changes. || এটা বদলায়।
+CODE Finals.java
+TERM final | ফাইনাল | May be given a value only once. | একবারই মান দেওয়া যায়।
+TERM constant | ধ্রুবক | A `static final` value, written in capitals. | `static final` মান, বড় হাতের অক্ষরে লেখা।
+
+## 7.7 A class inside a class · ক্লাসের ভেতর ক্লাস
+EN: A small class that only makes sense inside another may live there. An inner class belongs to an object of the outer class and can see even its private things. A `static` nested class doesn't need such an object.
+BN: যে ছোট ক্লাসের মানে শুধু আরেকটার ভেতরে, সে সেখানেই থাকতে পারে। ইনার ক্লাস বাইরের ক্লাসের একটা অবজেক্টের অংশ, তার private জিনিসও দেখে। `static` নেস্টেড ক্লাসের এমন অবজেক্ট লাগে না।
+TECH: In the library, `LinkedList` hides its little `Node` class inside. Users never see it. || লাইব্রেরির `LinkedList` ভেতরে ছোট `Node` ক্লাস লুকিয়ে রাখে। ব্যবহারকারী দেখেই না।
+WARN: From a static method like main you need an outer object first: `outer.new Inner()`. || main-এর মতো static মেথড থেকে আগে বাইরের অবজেক্ট লাগে: `outer.new Inner()`।
+@ h house 3b Outer: house|Outer: বাড়ি; k cook 2b Inner: kitchen|Inner: রান্নাঘর; s lock 3a private: secret spice|private: গোপন মসলা; g woman 5b outsider|বাইরের লোক; ~x no 5a no|না
+> The cook lives in the house. || রাঁধুনি বাড়ির ভেতরেই থাকে। || *h, *k
+> She knows even the secret spice: private things of the outer class. || গোপন মসলাও জানে: বাইরের ক্লাসের private জিনিস। || k->s
+> Someone from outside does not. || বাইরের কেউ জানে না। || +x, *g
+? Who may see the private spice? || private মসলা কে দেখতে পারে?
+! k Yes. The inner class. || ঠিক। ইনার ক্লাস।
+x g Private means not for outsiders. || private মানে বাইরের জন্য নয়।
+CODE Inside.java
+TERM nested class | নেস্টেড ক্লাস | A class written inside another class. | আরেক ক্লাসের ভেতরে লেখা ক্লাস।
+TERM inner class | ইনার ক্লাস | A nested class tied to an object of the outer class. | বাইরের ক্লাসের অবজেক্টের সঙ্গে বাঁধা নেস্টেড ক্লাস।
+
+## 7.8 Text is an object, and words from the command line · লেখাও অবজেক্ট, আর কমান্ড লাইনের শব্দ
+EN: A `String` is an object with many skills: `length()`, `charAt(0)`, `equals(...)`. Compare texts with `equals`, not with `==`. And `main` gets a String array: the words typed after the program's name.
+BN: `String` একটা অবজেক্ট, অনেক দক্ষতা তার: `length()`, `charAt(0)`, `equals(...)`। লেখা মেলান `equals` দিয়ে, `==` নয়। আর `main` পায় একটা String অ্যারে: প্রোগ্রামের নামের পরে লেখা শব্দগুলো।
+TECH: `java -jar shop.jar --port 8080`: the words `--port` and `8080` arrive in `args`. || `java -jar shop.jar --port 8080`: `--port` আর `8080` শব্দ দুটো আসে `args`-এ।
+WARN: Everything in `args` is text, even `8080`. Turn it into a number with `Integer.parseInt`. || `args`-এর সবকিছু লেখা, `8080`-ও। সংখ্যা বানান `Integer.parseInt` দিয়ে।
+@ u woman 1b User|ব্যবহারকারী; a card 2a =Rina args[0]; b card 3a =3 args[1]; m man 3b main; ~t tv 5b =Rina×3 screen|পর্দা
+> She types: java Greet Rina 3 || তিনি লেখেন: java Greet Rina 3 || u:"java Greet Rina 3|java Greet Rina 3"
+> main gets two texts. The class name is not among them. || main পায় দুটো লেখা। ক্লাসের নাম এর মধ্যে নেই। || *a, *b
+> "3" is still text. After parseInt it is a number. || "3" এখনো লেখা। parseInt-এর পরে সংখ্যা। || *b, +t
+? Which one is args[0]? || args[0] কোনটা?
+! a Yes. The first word after the class name. || ঠিক। ক্লাসের নামের পরের প্রথম শব্দ।
+x b That is args[1]. || ওটা args[1]।
+CODE Greet.java args=Rina,3
+TERM String | স্ট্রিং | A text. It is an object and never changes. | লেখা। এটা অবজেক্ট, কখনো বদলায় না।
+TERM equals() | সমান কি না | Compares the letters of two texts. | দুই লেখার অক্ষর মেলায়।
+TERM command-line arguments | কমান্ড লাইনের শব্দ | The words after the program's name, in `args`. | প্রোগ্রামের নামের পরের শব্দ, `args`-এ।
+
+## 7.9 As many as you like: varargs · যত খুশি: varargs
+EN: `int... numbers` takes no value, one, or a hundred. Inside the method it is simply an array. There can be only one such parameter, and it must be the last.
+BN: `int... numbers` নেয় শূন্য, এক বা একশোটা মান। মেথডের ভেতরে এটা সাধারণ একটা অ্যারে। এমন প্যারামিটার একটাই হতে পারে, আর সবার শেষে।
+TECH: `String.format("%s owes %d", name, sum)` and `List.of(1, 2, 3)` are built with this. || `String.format("%s owes %d", name, sum)` আর `List.of(1, 2, 3)` এভাবেই বানানো।
+WARN: Overloading varargs methods can confuse Java: with `test(int...)` and `test(boolean...)`, the call `test()` is an error. || varargs মেথড ওভারলোড করলে জাভা গোলমালে পড়ে: `test(int...)` আর `test(boolean...)` থাকলে `test()` ভুল।
+@ m woman 1b add(...); a card 2a =4 ; b card 3a =5 ; c card 4a =6 ; k basket 3b array|অ্যারে; t tin 5b =0 total|মোট
+> Three numbers come. Java puts them in a basket. || তিনটা সংখ্যা এলো। জাভা ঝুড়িতে রাখে। || *a, *b, *c, *k
+> The method goes through the basket: 15. || মেথড ঝুড়ি ঘুরে দেখে: ১৫। || t=15
+> With no numbers the basket is empty, and the sum is 0. || কোনো সংখ্যা না এলে ঝুড়ি খালি, যোগফল ০। || -a, -b, -c, t=0
+? What does the method get, however many come? || যতই আসুক, মেথড কী পায়?
+! k Yes. One array. || ঠিক। একটা অ্যারে।
+x t That is the result. || ওটা ফল।
+CODE AddAll.java
+TERM varargs (...) | যত খুশি মান | A parameter that takes any number of values. | যেকোনো সংখ্যক মান নেওয়া প্যারামিটার।
+TERM ambiguity | দ্ব্যর্থতা | Two methods fit equally well, so Java refuses. | দুই মেথড সমান মানায়, তাই জাভা মানা করে।
