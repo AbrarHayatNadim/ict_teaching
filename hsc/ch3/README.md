@@ -6,7 +6,8 @@ Follows NCTB HSC ICT textbook pages 79–113 (2025–26 revision). All content i
 
 | File | Contents |
 |---|---|
-| [notes.md](notes.md) | Number systems, conversions, binary arithmetic, 2's complement, codes, Boolean algebra, gates, adders, flip-flops, registers, counters |
+| [videos.md](videos.md) | Scripts of the 10 topic videos, one per topic, with the stop-and-answer questions |
+| [notes.md](notes.md) | Plain-words summary of each topic, then notes: number systems, conversions, binary arithmetic, 2's complement, codes, Boolean algebra, gates, adders, flip-flops, registers, counters |
 | [examples.md](examples.md) | 12 board-style worked examples with step-by-step solutions |
 | [questions.md](questions.md) | 15 multiple-choice questions and 3 creative questions, with answers |
 | [faq.md](faq.md) | Questions students often ask |

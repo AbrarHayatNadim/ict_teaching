@@ -27,11 +27,12 @@ code and questions are original.
 ## Each chapter folder
 
 ```
-notes.md        plain-English notes, topic by topic
+videos.md       script of the short interactive video for every topic
+notes.md        a simple-words summary, then the notes, topic by topic
 examples.md     board-style worked examples with step-by-step solutions
 code/           runnable code (HTML, C, SQL) where the chapter has any
 questions.md    multiple-choice and creative questions with solutions
 faq.md          questions students asked most often
 ```
 
-The interactive demonstrations live on the website chapter pages.
+The interactive videos and demonstrations play on the website chapter pages. The `tools/` folder exports a page's notes and video scripts to these Markdown files.

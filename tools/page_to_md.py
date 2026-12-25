@@ -65,8 +65,12 @@ def block(el, lines):
             ans = c.get("data-answer")
             right = next((o for o in opts if o.startswith(ans + ".")), ans)
             lines.append("**" + q + "**  \n" + "  ".join(opts) + "  \nAnswer: " + right + ". " + inline(c.find(class_="why")).strip() + "\n")
-        elif "demo" in cls:
+        elif "demo" in cls or c.has_attr("data-video"):
+            if c.has_attr("data-video"):
+                lines.append("*Video: " + c["data-video"] + " (see videos.md, or play it on the web page)*\n")
             continue
+        elif "simple" in cls:
+            lines.append("> **In simple words:** " + inline(c).strip() + "\n")
         elif "keybox" in cls or "tip" in cls:
             lines.append("> " + inline(c).strip().replace("\n", "\n> ") + "\n")
         else:
