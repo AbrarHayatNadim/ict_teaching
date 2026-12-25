@@ -17,7 +17,7 @@ code and questions are original.
 | HSC 4 | [Introduction to Web Design and HTML](hsc/ch4/) | In preparation |
 | HSC 5 | [Programming Language](hsc/ch5/) | In preparation |
 | HSC 6 | [Database Management System](hsc/ch6/) | In preparation |
-| SSC 1 | [Information and Communication Technology and Our Bangladesh](ssc/ch1/) | In preparation |
+| SSC 1 | [Information and Communication Technology and Our Bangladesh](ssc/ch1/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/ssc-1/) |
 | SSC 2 | [Computer Maintenance and Cyber Security](ssc/ch2/) | In preparation |
 | SSC 3 | [Internet and Introduction to Web](ssc/ch3/) | In preparation |
 | SSC 4 | [My Writings and Accounts](ssc/ch4/) | In preparation |
