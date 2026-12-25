@@ -1,0 +1,207 @@
+# 7 | Talking to the world: input and output | বাইরের সঙ্গে কথা: ইনপুট ও আউটপুট
+Reading what people type, printing neatly, using files, and the ready-made helpers of the library. || মানুষের লেখা পড়া, সুন্দর করে ছাপা, ফাইল ব্যবহার, আর লাইব্রেরির তৈরি সাহায্যকারীরা।
+
+## 7.1 Pipes in and out · ঢোকা ও বেরোনোর নল
+EN: Every program is born with an entrance and an exit: standard input and standard output. Normally they are the keyboard and the screen. But you can connect them to files (`<` and `>`) or to another program (`|`), and the program itself doesn't notice.
+BN: প্রতিটা প্রোগ্রাম জন্মায় একটা ঢোকার আর একটা বেরোনোর পথ নিয়ে: স্ট্যান্ডার্ড ইনপুট আর আউটপুট। সাধারণত কিবোর্ড আর পর্দা। কিন্তু ফাইলের সঙ্গেও জোড়া যায় (`<` আর `>`), আরেক প্রোগ্রামের সঙ্গেও (`|`), প্রোগ্রাম টেরও পায় না।
+TECH: `sort < names.txt | uniq > clean.txt` joins two small programs into a new tool, without writing any code. || `sort < names.txt | uniq > clean.txt` দুটো ছোট প্রোগ্রাম জুড়ে নতুন টুল বানায়, কোনো কোড না লিখেই।
+WARN: Writing "Enter a number:" in a program meant for pipes. That sentence lands in the output file. || পাইপে চলবে এমন প্রোগ্রামে "Enter a number:" লেখা। কথাটা গিয়ে পড়ে আউটপুট ফাইলে।
+@ k laptop 1b keyboard|কিবোর্ড; m mill 3b program|প্রোগ্রাম; s tv 5b screen|পর্দা; ~f folder 1a names.txt; ~g folder #9fc7e0 5a clean.txt
+> Normally: keyboard in, screen out. || সাধারণত: কিবোর্ড থেকে ঢোকে, পর্দায় বেরোয়। || k->m, m->s
+> program < names.txt : now the text comes from a file. || program < names.txt : এবার লেখা আসে ফাইল থেকে। || +f, k-/m, f->m
+> program > clean.txt : and the result goes into a file. || program > clean.txt : ফলও যায় ফাইলে। || +g, m-/s, m->g
+> The program in the middle is still exactly the same. || মাঝের প্রোগ্রামটা কিন্তু একই আছে। || *m
+? What did we NOT have to change? || কোনটা বদলাতে হয়নি?
+! m Yes. The program only knows "in" and "out". || ঠিক। প্রোগ্রাম শুধু "ঢোকা" আর "বেরোনো" চেনে।
+x f The input was changed to this file. || ইনপুট বদলে এই ফাইল হয়েছে।
+x g The output was changed to this file. || আউটপুট বদলে এই ফাইল হয়েছে।
+CODE ch7_lower.c <Cha AND Biscuit\n
+TERM standard input | স্ট্যান্ডার্ড ইনপুট | Where a program reads from, normally the keyboard. | যেখান থেকে প্রোগ্রাম পড়ে, সাধারণত কিবোর্ড।
+TERM standard output | স্ট্যান্ডার্ড আউটপুট | Where it writes to, normally the screen. | যেখানে লেখে, সাধারণত পর্দা।
+TERM redirection (< >) | দিক বদলানো | Connecting input or output to a file. | ইনপুট বা আউটপুট ফাইলে জোড়া।
+TERM pipe (\|) | পাইপ | The output of one program becomes the input of the next. | এক প্রোগ্রামের আউটপুট পরেরটার ইনপুট।
+
+## 7.2 Neat printing with printf · printf দিয়ে সুন্দর ছাপা
+EN: The text in `printf` is a form with blanks. `%d` is a blank for a whole number, `%f` for a decimal, `%s` for text, `%c` for one character. You can also give a width and the number of digits: `%6.2f`.
+BN: `printf`-এর লেখাটা একটা ফর্ম, মাঝে মাঝে ফাঁকা ঘর। `%d` পূর্ণ সংখ্যার ঘর, `%f` দশমিকের, `%s` লেখার, `%c` এক অক্ষরের। ঘরের মাপ আর দশমিকের পর কয় ঘর, তা-ও বলা যায়: `%6.2f`।
+TECH: Receipts, logs and tables are printed like this. `%02d:%02d` turns 9 and 5 into 09:05. || রসিদ, লগ, টেবিল এভাবেই ছাপে। `%02d:%02d` দিলে ৯ আর ৫ হয় 09:05।
+WARN: The wrong blank: `printf("%d", 2.5)`. It prints nonsense. The compiler option `-Wall` finds this. || ভুল ঘর: `printf("%d", 2.5)`। উল্টোপাল্টা ছাপে। কম্পাইলারের `-Wall` এটা ধরে।
+@ m woman 1b Clerk|কেরানি; a sign 2a =%s blank for text|লেখার ঘর; b sign 3a =%d blank for whole|পূর্ণ সংখ্যার ঘর; c sign 4a =%.2f blank for decimal|দশমিকের ঘর; x card 2b =tea ; y card 3b =3 ; z card 4b =30 
+> A form with three blanks: %s, %d and %.2f. || তিন ফাঁকা ঘরের ফর্ম: %s, %d আর %.2f। || m:"Name, how many, price.|নাম, কয়টা, দাম।"
+> %s takes the text tea. || %s নেয় লেখা, tea। || *a, *x
+> %d takes the whole number 3. || %d নেয় পূর্ণ সংখ্যা ৩। || *b, *y
+> %.2f takes 30 and prints it with two digits after the point. || %.2f নেয় ৩০, আর দশমিকের পর দুই ঘরসহ ছাপে। || *c, z=30.00
+? Which blank is for a person's name? || মানুষের নামের জন্য কোন ঘর?
+! a Yes. %s is for text. || ঠিক। %s লেখার জন্য।
+x b %d is for whole numbers. || %d পূর্ণ সংখ্যার জন্য।
+x c %f is for decimals. || %f দশমিকের জন্য।
+CODE ch7_receipt.c
+TERM format string | ফরম্যাট স্ট্রিং | The text with blanks, given to `printf` or `scanf`. | ফাঁকা ঘরসহ লেখা, `printf` বা `scanf`-এ দেওয়া হয়।
+TERM conversion specification | ফাঁকা ঘরের চিহ্ন | One blank, such as `%d` or `%-8s`. | একটা ফাঁকা ঘর, যেমন `%d` বা `%-8s`।
+TERM field width | ঘরের মাপ | The least number of places to use: `%6d`. | কমপক্ষে কয় ঘর নেবে: `%6d`।
+TERM precision | নিখুঁততা | Digits after the point: `%.2f`. | দশমিকের পর কয় ঘর: `%.2f`।
+TERM sprintf | এসপ্রিন্টএফ | Prints into a string instead of the screen. | পর্দার বদলে স্ট্রিংয়ে ছাপে।
+
+## 7.3 Functions with any number of arguments · যত খুশি আর্গুমেন্ট
+EN: `printf` takes two things today and seven tomorrow. You can write such functions too. Three dots `...` mean "more may follow", and `va_arg` takes the next one out of the queue. The function must be told how many there are.
+BN: `printf` আজ দুটো জিনিস নেয়, কাল সাতটা। এমন ফাংশন আপনিও লিখতে পারেন। তিনটা ফোঁটা `...` মানে "আরও আসতে পারে", আর `va_arg` সারি থেকে পরেরটা নেয়। কয়টা আছে, তা ফাংশনকে জানাতে হয়।
+TECH: Logging functions use this: `log_error("disk %s is %d%% full", name, p)` works just like printf. || লগ লেখার ফাংশন এটা ব্যবহার করে: `log_error("disk %s is %d%% full", name, p)` ঠিক printf-এর মতো চলে।
+WARN: Asking for one more than was given. `va_arg` cannot tell that the queue is empty. || যত দেওয়া হয়েছে তার চেয়ে একটা বেশি চাওয়া। সারি যে খালি, `va_arg` তা জানে না।
+@ c woman 1b add(3, ...)|add(3, ...); n card 1a =3 how many|কয়টা; a card 3a =5 ; b card 4a =7 ; d card 5a =8 ; t tin 3b =0 total|মোট
+> The first argument says how many follow: 3. || প্রথম আর্গুমেন্ট বলে কয়টা আসছে: ৩। || *n
+> va_arg takes the next one: 5. || va_arg নেয় পরেরটা: ৫। || -a, t=5
+> And the next: 7. || তারপর: ৭। || -b, t=12
+> And 8. That makes three, so she stops. || তারপর ৮। তিনটা হলো, তাই থামল। || -d, t=20
+? How did she know when to stop? || কখন থামতে হবে কীভাবে জানল?
+! n Yes. The count was given at the start. || ঠিক। গোনা শুরুতেই দেওয়া ছিল।
+x t The total does not say how many are left. || মোট থেকে বোঝা যায় না কয়টা বাকি।
+CODE ch7_varargs.c
+TERM ... (ellipsis) | তিন ফোঁটা | "More arguments may follow." | "আরও আর্গুমেন্ট আসতে পারে।"
+TERM va_list, va_start, va_arg, va_end | ভিএ পরিবার | Tools to open the queue, take the next, and close it. | সারি খোলা, পরেরটা নেওয়া, আর বন্ধ করার টুল।
+
+## 7.4 Reading with scanf · scanf দিয়ে পড়া
+EN: `scanf` is `printf` backwards: it reads text and fills your variables. It needs addresses, so write `&n`. It returns how many blanks it could fill, and you should always check that.
+BN: `scanf` হলো উল্টো `printf`: লেখা পড়ে আপনার ভ্যারিয়েবল ভরে। তার দরকার ঠিকানা, তাই `&n` লিখুন। কয়টা ঘর ভরতে পারল, সেটা ফেরত দেয়। সেটা সবসময় দেখা উচিত।
+TECH: `sscanf` reads from a string. It takes a date like "25/12/2026" apart in one line: `sscanf(s, "%d/%d/%d", &d, &m, &y)`. || `sscanf` স্ট্রিং থেকে পড়ে। "25/12/2026"-এর মতো তারিখ এক লাইনে ভাঙে: `sscanf(s, "%d/%d/%d", &d, &m, &y)`।
+WARN: Forgetting the `&`, or reading text with `%s` without a limit. Write `%9s` for an array of 10. || `&` ভুলে যাওয়া, বা সীমা ছাড়া `%s` দিয়ে লেখা পড়া। ১০ ঘরের অ্যারের জন্য লিখুন `%9s`।
+@ u woman 1b Customer|গ্রাহক; a card 2a =3 typed|লিখেছে; b card 3a =cups typed|লিখেছে; x tin 2b n (needs a number)|n (সংখ্যা চাই); y tin 3b s (needs text)|s (লেখা চাই); r sign 5b =0 filled|কয়টা ভরল
+> She types: 3 cups. The form is "%d %s". || তিনি লিখলেন: 3 cups। ফর্ম "%d %s"। || u:"3 cups|3 cups"
+> %d reads 3 and puts it into n. || %d পড়ল ৩, রাখল n-এ। || *a, x=3, r=1
+> %s reads cups and puts it into s. scanf reports: 2 filled. || %s পড়ল cups, রাখল s-এ। scanf জানায়: ২টা ভরেছে। || *b, y=cups, r=2
+> If she had typed "three", %d would fail, and the report would be 0. || "three" লিখলে %d পারত না, খবর আসত ০। || *r
+? Where do you look to see if the reading worked? || পড়া ঠিক হলো কি না কোথায় দেখবেন?
+! r Yes. The returned count. || ঠিক। ফেরত আসা গোনা।
+x x n may still hold an old value. || n-এ পুরোনো মানও থাকতে পারে।
+CODE ch7_scan.c <3 cups 12.5\nfour\n
+TERM scanf | স্ক্যানএফ | Reads typed text into variables. | টাইপ করা লেখা ভ্যারিয়েবলে নেয়।
+TERM sscanf | এসস্ক্যানএফ | The same, but reads from a string. | একই কাজ, তবে স্ট্রিং থেকে।
+TERM assignment suppression (%*d) | বাদ দিয়ে পড়া | Read it but throw it away. | পড়ে, কিন্তু রাখে না।
+
+## 7.5 Files · ফাইল
+EN: To use a file you open it, read or write, and close it. `fopen` gives you a `FILE *`, a kind of handle. If the file can't be opened you get `NULL`. `"r"` is for reading, `"w"` for writing from scratch, `"a"` for adding at the end.
+BN: ফাইল ব্যবহার করতে খুলতে হয়, পড়তে বা লিখতে হয়, তারপর বন্ধ করতে হয়। `fopen` দেয় `FILE *`, যেন একটা হাতল। খুলতে না পারলে দেয় `NULL`। `"r"` পড়ার জন্য, `"w"` নতুন করে লেখার জন্য, `"a"` শেষে যোগ করার জন্য।
+TECH: Every save button ends in these steps: open, write, close. Careful programs write a new file first and rename it at the end, so a power cut can't destroy the old one. || প্রতিটা সেভ বোতামের শেষে এই ধাপ: খোলা, লেখা, বন্ধ। সাবধানি প্রোগ্রাম আগে নতুন ফাইলে লেখে, শেষে নাম বদলায়, যাতে কারেন্ট গেলেও পুরোনোটা নষ্ট না হয়।
+WARN: Opening an old file with `"w"`. Everything in it is erased at once. || পুরোনো ফাইল `"w"` দিয়ে খোলা। ভেতরের সব সঙ্গে সঙ্গে মুছে যায়।
+@ m woman 1b You|আপনি; c cupboard 5b disk|ডিস্ক; f folder 5a diary.txt; ~k key 2b FILE *; ~p paper 3a a new line|নতুন লাইন; ~l lock 4a closed|বন্ধ
+> The file lies on the disk. First ask for it: fopen. || ফাইল আছে ডিস্কে। আগে চাইতে হবে: fopen। || m:"diary.txt, please.|diary.txt দিন।"
+> You receive a handle, a FILE *. All further work goes through it. || আপনি পেলেন একটা হাতল, FILE *। বাকি সব কাজ এটা দিয়ে। || +k, k->f
+> fprintf writes a line into the file. || fprintf ফাইলে একটা লাইন লেখে। || +p, *p, *f
+> fclose: put it away safely. Only now is everything surely on the disk. || fclose: গুছিয়ে রাখুন। এবার সব নিশ্চিতভাবে ডিস্কে গেল। || k-/f, -p, -k, +l
+? What finishes the job, so that nothing is lost? || কোনটা কাজ শেষ করে, যাতে কিছু না হারায়?
+! l Yes. fclose writes out what is still waiting. || ঠিক। fclose বাকি যা ছিল লিখে দেয়।
+x c The disk only stores. || ডিস্ক শুধু রাখে।
+CODE ch7_file.c
+TERM fopen, fclose | খোলা ও বন্ধ | Open a file, close it. | ফাইল খোলে, বন্ধ করে।
+TERM FILE * (file pointer) | ফাইল পয়েন্টার | The handle for an open file. | খোলা ফাইলের হাতল।
+TERM mode ("r", "w", "a") | মোড | Read, write new, or add at the end. | পড়া, নতুন করে লেখা, বা শেষে যোগ।
+TERM getc, putc, fprintf, fscanf | ফাইলের পড়া-লেখা | Like getchar, putchar, printf and scanf, but for a file. | getchar, putchar, printf, scanf-এর মতোই, তবে ফাইলের জন্য।
+TERM buffer | বাফার | A waiting place that collects small pieces before writing. | অপেক্ষার জায়গা, যেখানে ছোট ছোট অংশ জমে, পরে লেখা হয়।
+
+## 7.6 When something goes wrong · কিছু ভুল হলে
+EN: Errors have their own exit: `stderr`. So a complaint still reaches the screen when normal output goes to a file. `exit(1)` ends the program and tells the system that it failed. `exit(0)` means all went well.
+BN: ভুলের খবরের আলাদা পথ আছে: `stderr`। তাই সাধারণ আউটপুট ফাইলে গেলেও অভিযোগ পর্দায় আসে। `exit(1)` প্রোগ্রাম শেষ করে, আর জানায় যে কাজ হয়নি। `exit(0)` মানে সব ঠিক।
+TECH: Automatic pipelines trust this number alone. If a test program ends with anything but 0, the new version is not released. || স্বয়ংক্রিয় পাইপলাইন শুধু এই সংখ্যাতেই ভরসা করে। টেস্ট প্রোগ্রাম ০ ছাড়া অন্য কিছু দিলে নতুন সংস্করণ ছাড়া হয় না।
+WARN: Printing the error with plain `printf`. It hides inside the output file and nobody sees it. || সাধারণ `printf` দিয়ে ভুলের কথা ছাপা। সেটা আউটপুট ফাইলে লুকিয়ে যায়, কেউ দেখে না।
+@ m mill 1b program|প্রোগ্রাম; f folder 3b result.txt; s tv 5b screen|পর্দা; ~a paper 3a normal output|সাধারণ আউটপুট; ~e bell 5a stderr; ~x sign #b0312a 1a =exit(1) report|খবর
+> Normal results go into a file. || সাধারণ ফল যায় ফাইলে। || +a, m->f
+> A file is missing! This news must not vanish into result.txt. || একটা ফাইল নেই! এই খবর result.txt-এ হারালে চলবে না। || *m
+> stderr is a separate way to the screen. || stderr পর্দায় যাওয়ার আলাদা পথ। || +e, *s
+> exit(1): stop, and report "it failed". || exit(1): থামো, আর জানাও "হয়নি"। || +x
+? Which way do error messages take? || ভুলের বার্তা কোন পথে যায়?
+! e Yes. stderr, separate from the results. || ঠিক। stderr, ফল থেকে আলাদা।
+x a This is for normal results. || এটা সাধারণ ফলের জন্য।
+CODE ch7_error.c
+TERM stderr | এসটিডি-এরর | The separate exit for error messages. | ভুলের বার্তার আলাদা পথ।
+TERM exit | এক্সিট | Ends the program and gives a number to the system. | প্রোগ্রাম শেষ করে, সিস্টেমকে একটা সংখ্যা দেয়।
+TERM exit status | শেষের সংখ্যা | 0 means success, anything else means a problem. | ০ মানে সফল, অন্য কিছু মানে সমস্যা।
+TERM ferror, feof | ভুল ও শেষ পরীক্ষা | Did reading fail, or was it simply the end? | পড়ায় ভুল হলো, নাকি শুধু শেষ?
+
+## 7.7 A whole line at a time · একবারে পুরো লাইন
+EN: `fgets` reads one line, but never more than the space you have. `fputs` writes a string. This is the safe way to read text typed by people.
+BN: `fgets` এক লাইন পড়ে, কিন্তু আপনার জায়গার চেয়ে বেশি কখনো না। `fputs` একটা স্ট্রিং লেখে। মানুষের টাইপ করা লেখা পড়ার নিরাপদ উপায় এটাই।
+TECH: The old function `gets` had no limit. In 1988 the Morris worm used exactly that hole. C11 removed `gets` from the language. || পুরোনো `gets` ফাংশনে কোনো সীমা ছিল না। ১৯৮৮ সালে মরিস ওয়ার্ম ঠিক এই ফাঁক ব্যবহার করেছিল। C11-এ `gets` বাদ দেওয়া হয়েছে।
+WARN: Forgetting that `fgets` keeps the `\n` at the end of the line. || `fgets` লাইনের শেষের `\n` রেখে দেয়, এটা ভুলে যাওয়া।
+@ w cook 1b fgets(line, 6)|fgets(line, 6); p pipe 2a text coming in|আসা লেখা; c basket 3b room for 6|৬ ঘরের জায়গা; a card 3a =hello taken|নেওয়া; b card 4a =_world waits|অপেক্ষায়; ~z card 5b =\0 end mark|শেষ চিহ্ন
+> The text hello world is coming. Our basket has room for 6. || আসছে hello world। আমাদের ঝুড়িতে জায়গা ৬টার। 
+> fgets takes 5 letters and keeps one place for \0. || fgets নেয় ৫ অক্ষর, এক জায়গা রাখে \0-এর জন্য। || *a, +z, *c
+> The rest waits for the next call. Nothing spills over. || বাকিটা অপেক্ষা করে পরের ডাকের জন্য। কিছুই উপচায় না। || *b, w:"No more than fits.|যতটা ধরে, ততটাই।"
+? What happens to the part that does not fit? || যেটুকু ধরল না, তার কী হয়?
+! b Yes. It waits and is read next time. || ঠিক। অপেক্ষা করে, পরেরবার পড়া হয়।
+x a This part was taken. || এটুকু নেওয়া হয়েছে।
+CODE ch7_lines.c <ek cup cha\ndoi\n
+TERM fgets | এফগেটস | Reads one line safely, with a limit. | সীমা মেনে নিরাপদে এক লাইন পড়ে।
+TERM fputs, puts | এফপুটস, পুটস | Writes a string. `puts` adds a new line. | স্ট্রিং লেখে। `puts` শেষে নতুন লাইন দেয়।
+
+## 7.8.1 Helpers for text and characters · লেখা ও অক্ষরের সাহায্যকারী
+EN: You don't have to write everything yourself. `<string.h>` joins, compares and searches text. `<ctype.h>` answers questions like "is this a letter?" and changes small letters to capitals. `ungetc` puts back one character that you read too early.
+BN: সব নিজে লিখতে হয় না। `<string.h>` লেখা জোড়ে, মেলায়, খোঁজে। `<ctype.h>` "এটা কি অক্ষর?"-এর মতো প্রশ্নের উত্তর দেয়, ছোট হাতের অক্ষর বড় করে। `ungetc` আগেভাগে পড়ে ফেলা একটা অক্ষর ফেরত রাখে।
+TECH: Checking a password ("one digit, one capital letter") is a loop with `isdigit` and `isupper`. || পাসওয়ার্ড পরীক্ষা ("একটা সংখ্যা, একটা বড় হাতের অক্ষর") মানে `isdigit` আর `isupper` দিয়ে একটা লুপ।
+WARN: `strcat` adds at the end without asking if there is room. Make the array big enough. || `strcat` জায়গা আছে কি না না দেখেই শেষে জোড়ে। অ্যারে যথেষ্ট বড় রাখুন।
+@ m man 1b You|আপনি; t cupboard 3b toolbox|টুলের বাক্স; a card 2a =strcat joins|জোড়ে; b card 3a =strchr finds|খোঁজে; c card 4a =isdigit asks|জিজ্ঞেস করে; d card 5a =toupper changes|বদলায়
+> The toolbox is full already. Just take what you need. || টুলের বাক্স আগে থেকেই ভরা। যা লাগে নিন। || *t, m:"No need to make a hammer.|হাতুড়ি বানাতে হবে না।"
+> strcat joins two texts: "chini" after "cha ". || strcat দুই লেখা জোড়ে: "cha "-এর পরে "chini"। || *a
+> strchr finds a letter. isdigit asks "is it a digit?" || strchr অক্ষর খোঁজে। isdigit জিজ্ঞেস করে "এটা কি সংখ্যা?" || *b, *c
+> toupper turns a into A. || toupper a-কে A বানায়। || *d
+? You want to know if '7' is a digit. Which tool? || '7' সংখ্যা কি না জানতে চান। কোন টুল?
+! c Yes. isdigit answers yes or no. || ঠিক। isdigit হ্যাঁ বা না বলে।
+x d toupper changes letters. || toupper অক্ষর বদলায়।
+x a strcat joins texts. || strcat লেখা জোড়ে।
+CODE ch7_text.c
+TERM strcat, strchr, strstr | জোড়া, অক্ষর খোঁজা, লেখা খোঁজা | Join texts, find a letter, find a text. | লেখা জোড়ে, অক্ষর খোঁজে, লেখা খোঁজে।
+TERM isalpha, isdigit, isspace | অক্ষর, সংখ্যা, ফাঁকা? | Yes-or-no questions about one character. | এক অক্ষর নিয়ে হ্যাঁ-না প্রশ্ন।
+TERM toupper, tolower | বড় ও ছোট হাতের | Change the case of a letter. | অক্ষরকে বড় বা ছোট হাতের করে।
+TERM ungetc | আনগেটসি | Puts one character back into the input. | একটা অক্ষর ইনপুটে ফেরত রাখে।
+
+## 7.8.4 Asking the system to run a command · সিস্টেমকে দিয়ে কাজ করানো
+EN: `system("date")` hands a line to the operating system, as if you had typed it in the terminal. When that command is done, your program goes on.
+BN: `system("date")` একটা লাইন অপারেটিং সিস্টেমের হাতে দেয়, যেন আপনি টার্মিনালে লিখলেন। কাজটা শেষ হলে আপনার প্রোগ্রাম আবার চলে।
+TECH: Small tools use it to call other programs. In web servers it is dangerous: if a visitor's text gets into the command, the visitor can run anything. || ছোট টুল এটা দিয়ে অন্য প্রোগ্রাম চালায়। ওয়েব সার্ভারে এটা বিপজ্জনক: দর্শকের লেখা কমান্ডে ঢুকে পড়লে সে যা খুশি চালাতে পারে।
+WARN: Building the command from text that somebody else typed. Never do that. || অন্যের লেখা দিয়ে কমান্ড বানানো। কখনো নয়।
+@ m woman 1b Your program|আপনার প্রোগ্রাম; s guard 3b Operating system|অপারেটিং সিস্টেম; p slip 2a command|কমান্ড; ~w truck 5b other program|অন্য প্রোগ্রাম; ~r card 1a =0 all went well|সব ঠিক
+> Your program writes a note: "please run date". || আপনার প্রোগ্রাম চিরকুট লেখে: "date চালাও"। 
+> The operating system reads it and starts the other program. || অপারেটিং সিস্টেম পড়ে অন্য প্রোগ্রাম চালু করে। || p>3a, *s, +w
+> Your program waits. Then it gets a number back: 0 means fine. || আপনার প্রোগ্রাম অপেক্ষা করে। তারপর একটা সংখ্যা পায়: ০ মানে ঠিক। || -w, -p, +r
+? Who really starts the other program? || অন্য প্রোগ্রামটা আসলে চালায় কে?
+! s Yes. Your program only asks. || ঠিক। আপনার প্রোগ্রাম শুধু বলে।
+x m It hands over the note and waits. || সে চিরকুট দিয়ে অপেক্ষা করে।
+CODE ch7_system.c
+TERM system | সিস্টেম | Runs a command of the operating system. | অপারেটিং সিস্টেমের কমান্ড চালায়।
+TERM command injection | কমান্ড ঢুকিয়ে দেওয়া | An attack: someone's text becomes part of a command. | এক ধরনের আক্রমণ: কারও লেখা কমান্ডের অংশ হয়ে যায়।
+
+## 7.8.5 Borrowing memory · মেমরি ধার নেওয়া
+EN: Sometimes you learn only while running how much room you need. `malloc` borrows memory of the size you ask for. When you are done, give it back with `free`. Borrow once, give back once.
+BN: কখনো প্রোগ্রাম চলার সময়ই জানা যায় কতটা জায়গা লাগবে। `malloc` যতটা চান ততটা মেমরি ধার দেয়। কাজ শেষে `free` দিয়ে ফেরত দিন। একবার নিলে একবারই ফেরত।
+TECH: If a program borrows and never returns, it grows slowly until the computer is short of memory. This is a memory leak, a common reason why "restarting helps". || ধার নিয়ে ফেরত না দিলে প্রোগ্রাম ধীরে ধীরে বড় হয়, একসময় মেমরি কমে যায়। এর নাম মেমরি লিক, "রিস্টার্ট দিলে ঠিক হয়" কথাটার এক বড় কারণ।
+WARN: Using memory after `free`. The place may already belong to someone else. || `free`-র পরেও মেমরি ব্যবহার। জায়গাটা তখন অন্যের হয়ে যেতে পারে।
+@ m woman 1b You|আপনি; o man 5b Tent rental|ডেকোরেটর; c card 2a =50 guests today|আজকের অতিথি; ~t shop 3b borrowed tent|ধার করা প্যান্ডেল; ~r key 3a pointer|পয়েন্টার
+> How many guests? You know it only today: 50. || কত অতিথি? জানা গেল আজকেই: ৫০। || *c
+> malloc: you borrow a tent of just that size and get the key to it. || malloc: ঠিক সেই মাপের প্যান্ডেল ধার নিলেন, পেলেন চাবি। || +t, +r, r->t, m:"For 50, please.|৫০ জনের মতো দিন।"
+> The feast takes place. You use the borrowed room. || অনুষ্ঠান হলো। ধার করা জায়গা কাজে লাগল। || *t
+> free: give it back. The next family can use it. || free: ফেরত দিন। পরের পরিবার ব্যবহার করবে। || r-/t, -t, -r, o:"Thank you!|ধন্যবাদ!"
+? Who must remember to give the tent back? || প্যান্ডেল ফেরত দেওয়ার কথা মনে রাখবে কে?
+! m Yes. In C it is always your job. || ঠিক। সি-তে এটা সবসময় আপনার কাজ।
+x o The system does not ask while the program runs. || প্রোগ্রাম চলার সময় সিস্টেম চায় না।
+CODE ch7_malloc.c <4\n10 20 30 40\n
+TERM malloc, calloc | ধার নেওয়া | Borrow memory. `calloc` also fills it with zeros. | মেমরি ধার নেয়। `calloc` শূন্য দিয়ে ভরেও দেয়।
+TERM realloc | রিঅ্যালক | Makes borrowed memory bigger or smaller. | ধার করা মেমরি বড় বা ছোট করে।
+TERM free | ফ্রি | Gives borrowed memory back. | ধার করা মেমরি ফেরত দেয়।
+TERM heap | হিপ | The store from which memory is borrowed. | যে ভান্ডার থেকে মেমরি ধার আসে।
+TERM memory leak | মেমরি লিক | Borrowed memory that is never given back. | ধার করা মেমরি, যা আর ফেরত দেওয়া হয়নি।
+TERM dangling pointer | ঝুলন্ত পয়েন্টার | A pointer to memory that was already given back. | ফেরত দেওয়া মেমরিকে দেখানো পয়েন্টার।
+
+## 7.8.6 Maths and random numbers · অঙ্ক ও এলোমেলো সংখ্যা
+EN: `<math.h>` has `sqrt`, `pow`, `sin` and more. `rand()` gives numbers that look random. They come from a calculation, so the same start (`srand`) always gives the same row.
+BN: `<math.h>`-এ আছে `sqrt`, `pow`, `sin` আরও অনেক কিছু। `rand()` দেয় এলোমেলো দেখতে সংখ্যা। আসলে হিসাব করে বানানো, তাই একই শুরু (`srand`) দিলে সবসময় একই সারি আসে।
+TECH: Games like Minecraft use this: the same seed builds the same world again. For passwords never use `rand`. Ask the operating system for real random numbers. || মাইনক্রাফটের মতো গেম এটাই করে: একই সিড দিলে একই দুনিয়া। পাসওয়ার্ডের জন্য কখনো `rand` নয়। অপারেটিং সিস্টেমের কাছে আসল এলোমেলো সংখ্যা চান।
+WARN: Forgetting `-lm` when you compile a program with `sqrt` on Linux. The linker can't find it then. || লিনাক্সে `sqrt` থাকলে কম্পাইলের সময় `-lm` ভুলে যাওয়া। তখন লিংকার খুঁজে পায় না।
+@ s card 1a =7 seed|সিড; m mill 2b rand(); a card 3b =2 ; b card 4b =6 ; c card 5b =1 ; t woman 1b You|আপনি; ~x card 3a =2 ; ~y card 4a =6 ; ~z card 5a =1 
+> Put the seed 7 into the machine. It gives 2, 6, 1. || যন্ত্রে দিলেন সিড ৭। বেরোল ২, ৬, ১। || *s, *a, *b, *c
+> Looks random, like throwing a dice. || দেখতে এলোমেলো, ছক্কা মারার মতো। 
+> Start again with 7. The very same row: 2, 6, 1! || আবার ৭ দিয়ে শুরু। একদম একই সারি: ২, ৬, ১! || +x, +y, +z, *s
+? What must you change to get another row? || অন্য সারি পেতে কী বদলাতে হবে?
+! s Yes. Another seed gives another row. || ঠিক। অন্য সিড, অন্য সারি।
+x m The machine always works the same way. || যন্ত্র সবসময় একইভাবে চলে।
+CODE ch7_dice.c
+TERM math.h | ম্যাথ | `sqrt`, `pow`, `fabs`, `sin`, `log` and others. | `sqrt`, `pow`, `fabs`, `sin`, `log` ইত্যাদি।
+TERM rand, srand | র‍্যান্ড | Numbers that look random, and the start for them. | এলোমেলো দেখতে সংখ্যা, আর তার শুরু।
+TERM seed | সিড | The start value. Same seed, same row. | শুরুর মান। একই সিড, একই সারি।

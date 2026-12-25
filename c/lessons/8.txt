@@ -1,0 +1,126 @@
+# 8 | Talking to the operating system | অপারেটিং সিস্টেমের সঙ্গে সরাসরি কথা
+What lies under printf and fopen on Unix and Linux: numbers for open files, and direct calls to the system. || ইউনিক্স ও লিনাক্সে printf আর fopen-এর নিচে কী আছে: খোলা ফাইলের নম্বর, আর সিস্টেমকে সরাসরি ডাক।
+
+## 8.1 File descriptors: a number for each file · প্রতিটা ফাইলের একটা নম্বর
+EN: For the system every open file is a small number, like a cloakroom ticket. Three are given out at the start: 0 for input, 1 for output, 2 for errors. The next file you open gets 3.
+BN: সিস্টেমের কাছে প্রতিটা খোলা ফাইল একটা ছোট নম্বর, জিনিস জমা রাখার টোকেনের মতো। শুরুতেই তিনটা দেওয়া থাকে: ০ ইনপুট, ১ আউটপুট, ২ ভুলের বার্তা। এরপর যে ফাইল খুলবেন, সেটা পায় ৩।
+TECH: A web server holds one such number for every visitor. The message "too many open files" means that the numbers have run out. || ওয়েব সার্ভার প্রতিটা দর্শকের জন্য এমন একটা নম্বর রাখে। "too many open files" মানে নম্বর ফুরিয়ে গেছে।
+WARN: Mixing up `FILE *` and the number. `fopen` gives a `FILE *`, `open` gives a number. They use different functions. || `FILE *` আর নম্বর গুলিয়ে ফেলা। `fopen` দেয় `FILE *`, `open` দেয় নম্বর। দুটোর ফাংশন আলাদা।
+@ g guard 1b System|সিস্টেম; a card 2a =0 input|ইনপুট; b card 3a =1 output|আউটপুট; c card 4a =2 errors|ভুলের বার্তা; f folder 3b notes.txt; ~d card #d9efe2 5a =3 your file|আপনার ফাইল
+> Three tickets are already given out: 0, 1 and 2. || তিনটা টোকেন আগেই দেওয়া: ০, ১, ২। || *a, *b, *c
+> You ask to open notes.txt. || আপনি notes.txt খুলতে চাইলেন। || *f
+> The system gives you the next free number: 3. || সিস্টেম দিল পরের খালি নম্বর: ৩। || +d, g:"Your number is 3.|আপনার নম্বর ৩।"
+? Error messages go to which number? || ভুলের বার্তা যায় কোন নম্বরে?
+! c Yes. 2 is stderr. || ঠিক। ২ হলো stderr।
+x b 1 is the normal output. || ১ সাধারণ আউটপুট।
+x d 3 is your own file. || ৩ আপনার ফাইল।
+CODE ch8_descriptor.c
+TERM file descriptor | ফাইল ডেসক্রিপ্টর | The small number of an open file. | খোলা ফাইলের ছোট নম্বর।
+TERM system call | সিস্টেম কল | Asking the operating system itself to do something. | সরাসরি অপারেটিং সিস্টেমকে কিছু করতে বলা।
+
+## 8.2 read and write: raw bytes · read ও write: কাঁচা বাইট
+EN: `read` takes a bucket of bytes from a file, `write` pours one out. Both tell you how many bytes really moved. `read` gives 0 when the file is finished. Bigger buckets mean fewer walks, so it is faster.
+BN: `read` ফাইল থেকে এক বালতি বাইট তোলে, `write` ঢেলে দেয়। দুটোই জানায় আসলে কয় বাইট গেল। ফাইল শেষ হলে `read` দেয় ০। বালতি বড় হলে যাওয়া-আসা কম, তাই দ্রুত।
+TECH: Copying a film one byte at a time would need billions of system calls. With a 64 KB bucket it takes about 65,000 times fewer. || এক বাইট করে সিনেমা কপি করলে শত কোটি সিস্টেম কল লাগত। ৬৪ কেবির বালতিতে লাগে তার প্রায় ৬৫ হাজার ভাগের এক ভাগ।
+WARN: Thinking `read` always fills the bucket. It may bring less. Use the number that it returns. || `read` সবসময় বালতি ভরে আনে ভাবা। কম আনতে পারে। যে সংখ্যা ফেরত দেয়, সেটাই ব্যবহার করুন।
+@ w river 1b file|ফাইল; m man 3a program|প্রোগ্রাম; b basket 2b bucket of 4|৪-এর বালতি; o tin 5b =0 poured|ঢালা হলো; n sign 4a =n=? moved|কতটা গেল
+> 10 bytes in the file, and a bucket that holds 4. || ফাইলে ১০ বাইট, বালতিতে ধরে ৪। 
+> read brings 4, write pours 4. || read আনল ৪, write ঢালল ৪। || n=n=4, o=4, b>4b
+> Back again: 4 more. || আবার: আরও ৪। || b>2b, n=n=4, o=8
+> The last time only 2 are left. Then read says 0: finished. || শেষবার ছিল শুধু ২। তারপর read বলে ০: শেষ। || n=n=2, o=10, b>4b
+? What tells you how much was really read? || আসলে কতটা পড়া হলো কে বলে?
+! n Yes. The number returned, not the size of the bucket. || ঠিক। ফেরত আসা সংখ্যা, বালতির মাপ নয়।
+x b The bucket may be half full. || বালতি আধা খালিও থাকতে পারে।
+CODE ch8_readwrite.c <ten bytes!
+TERM read, write | রিড, রাইট | Move raw bytes in or out. | কাঁচা বাইট আনা বা পাঠানো।
+TERM unbuffered input/output | বাফার ছাড়া | Every call goes straight to the system. | প্রতিটা ডাক সরাসরি সিস্টেমে যায়।
+
+## 8.3 open, creat, close, unlink · খোলা, বানানো, বন্ধ, মোছা
+EN: `open` opens a file that exists, `creat` makes a new one, `close` gives the number back, and `unlink` removes the file's name from the disk. With permissions you say who may read or write it.
+BN: `open` থাকা ফাইল খোলে, `creat` নতুন বানায়, `close` নম্বর ফেরত দেয়, আর `unlink` ডিস্ক থেকে ফাইলের নাম মুছে দেয়। অনুমতি দিয়ে বলা যায় কে পড়তে বা লিখতে পারবে।
+TECH: The permission `0644` means: the owner may read and write, everyone else may only read. You see it as `rw-r--r--`. || অনুমতি `0644` মানে: মালিক পড়তে ও লিখতে পারে, অন্যরা শুধু পড়তে। দেখতে `rw-r--r--`।
+WARN: Not checking for -1. If a call fails, it returns -1, and `perror` tells you why. || -1 পরীক্ষা না করা। ডাক ব্যর্থ হলে ফেরে -1, কারণ জানায় `perror`।
+@ m woman 1b You|আপনি; ~f folder 3a shop.txt; ~n card 2a =3 your number|আপনার নম্বর; ~l sign 4a =0644 who may|কার অনুমতি; b bin 5b unlink
+> creat makes a new file and gives you its number. || creat নতুন ফাইল বানায়, আর নম্বর দেয়। || +f, +n
+> 0644 says who may do what: you may write, others only read. || 0644 বলে কে কী পারে: আপনি লিখতে পারেন, অন্যরা শুধু পড়তে। || +l
+> close: the number goes back and can be used again. || close: নম্বর ফেরত যায়, আবার কাজে লাগবে। || -n
+> unlink: the file is taken away. || unlink: ফাইল সরিয়ে ফেলা হলো। || -l, f>5a, *b
+? After close, is the file gone? Tap what removes it. || close করলেই কি ফাইল মুছে যায়? কোনটা মোছে, ছুঁয়ে দেখান।
+! b Yes. close only ends your use, unlink removes. || ঠিক। close শুধু ব্যবহার শেষ করে, unlink মোছে।
+x m You only made the calls. || আপনি শুধু ডেকেছেন।
+CODE ch8_open.c
+TERM open, creat, close | খোলা, বানানো, বন্ধ | Calls that work with file numbers. | ফাইলের নম্বর নিয়ে কাজ করা ডাক।
+TERM unlink | আনলিংক | Removes a file's name from the disk. | ডিস্ক থেকে ফাইলের নাম মোছে।
+TERM permissions (0644) | অনুমতি | Who may read, write or run a file. | কে পড়তে, লিখতে বা চালাতে পারে।
+TERM errno, perror | ভুলের কারণ | The number of the last error, and the words for it. | শেষ ভুলের নম্বর, আর তার ব্যাখ্যা।
+
+## 8.4 Jumping inside a file: lseek · ফাইলের ভেতরে লাফ: lseek
+EN: The system remembers where you are in a file, like a bookmark. `lseek` moves the bookmark: from the start, from here, or from the end. Then you can read one piece in the middle without reading everything before it.
+BN: ফাইলের কোথায় আছেন, সিস্টেম মনে রাখে, বুকমার্কের মতো। `lseek` বুকমার্ক সরায়: শুরু থেকে, এখান থেকে, বা শেষ থেকে। তখন আগের সব না পড়েই মাঝের একটা অংশ পড়া যায়।
+TECH: When you drag the slider in a video, the player jumps to that place in the file. It doesn't read everything before it. || ভিডিওর স্লাইডার টানলে প্লেয়ার ফাইলের সেই জায়গায় লাফ দেয়। আগের সবটা পড়ে না।
+WARN: Trying to jump in a pipe or a keyboard. That works only for real files. || পাইপ বা কিবোর্ডে লাফ দিতে যাওয়া। এটা শুধু আসল ফাইলে চলে।
+@ m child 1a bookmark|বুকমার্ক; a cell 1b =c 0; b cell 2b =h 1; c cell 3b =i 2; d cell 4b =n 3; e cell 5b =i 4
+> At first the bookmark is at place 0. || শুরুতে বুকমার্ক ০ নম্বরে। || *a
+> lseek 3 from the start: jump straight there. || lseek শুরু থেকে ৩: সোজা সেখানে লাফ। || m>4a, *d
+> lseek 0 from the end: now you can add something new. || lseek শেষ থেকে ০: এবার নতুন কিছু যোগ করা যায়। || m>5a, *e
+? "3 from the start" is which box? || "শুরু থেকে ৩" কোন ঘর?
+! d Yes. Counting starts at 0. || ঠিক। গোনা শুরু ০ থেকে।
+x c That is 2 from the start. || এটা শুরু থেকে ২।
+CODE ch8_seek.c
+TERM lseek | এলসিক | Moves the place where the next read or write happens. | পরের পড়া বা লেখার জায়গা সরায়।
+TERM offset | দূরত্ব | How many bytes from the start, from here or from the end. | শুরু, এখান বা শেষ থেকে কত বাইট।
+TERM random access | যেকোনো জায়গায় যাওয়া | Reading any part directly, in any order. | যেকোনো অংশ সরাসরি পড়া, যেকোনো ক্রমে।
+
+## 8.5 How getchar saves work: a buffer · getchar কীভাবে খাটুনি বাঁচায়: বাফার
+EN: Going to the system for every letter is slow. So the library fetches a whole bucket at once and gives you letters from it. Only when the bucket is empty does it go again. That is all the magic behind `getchar` and `FILE`.
+BN: প্রতি অক্ষরের জন্য সিস্টেমে যাওয়া ধীর। তাই লাইব্রেরি একবারে পুরো বালতি আনে, আর সেখান থেকে একটা একটা অক্ষর দেয়। বালতি খালি হলে তবেই আবার যায়। `getchar` আর `FILE`-এর জাদু এটুকুই।
+TECH: This is why text printed just before a crash can be missing: it was still in the bucket. `fflush(stdout)` pours it out at once. || এ জন্যই ভেঙে পড়ার ঠিক আগের ছাপা লেখা হারাতে পারে: সেটা তখনো বালতিতে ছিল। `fflush(stdout)` সঙ্গে সঙ্গে ঢেলে দেয়।
+WARN: Mixing `read` and `getchar` on the same input. The bucket may already hold what `read` is looking for. || একই ইনপুটে `read` আর `getchar` মেশানো। `read` যা খুঁজছে, তা আগেই বালতিতে থাকতে পারে।
+@ w pump 1b system|সিস্টেম; b tin 3b =0 bucket|বালতি; c woman 5b Cook: getchar|রাঁধুনি: getchar; n sign 1a =trips_0 walks|কতবার গেল
+> The cook needs water, one cup at a time. The pump is far away. || রাঁধুনির পানি লাগে এক কাপ করে। কল অনেক দূরে। 
+> One walk to the pump fills a whole bucket: 4 cups. || একবার গিয়েই পুরো বালতি ভরা হলো: ৪ কাপ। || b=4, n=trips_1
+> Cup 1, 2, 3... from the bucket. No walking. || কাপ ১, ২, ৩... বালতি থেকে। যেতে হয় না। || b=1
+> Empty! Only now does someone walk again. || খালি! এবার তবেই আবার যাওয়া। || b=4, n=trips_2
+? What saves all the walking? || এত হাঁটা বাঁচায় কে?
+! b Yes. The buffer. || ঠিক। বাফার।
+x w The pump is far away. || কল তো দূরে।
+CODE ch8_buffer.c <chini\n
+TERM buffered input | বাফার করা ইনপুট | Reading a big piece at once and handing it out in small ones. | একবারে বড় টুকরো পড়ে ছোট ছোট করে দেওয়া।
+TERM fflush | এফফ্লাশ | Empties the output buffer now. | আউটপুটের বাফার এখনই খালি করে।
+
+## 8.6 Listing a folder · ফোল্ডারের তালিকা
+EN: On Unix a folder is a special file: a list of names. `opendir` opens it, `readdir` gives the next name, `closedir` closes it. `stat` tells you about a file: its size, its dates, and whether it is a folder itself.
+BN: ইউনিক্সে ফোল্ডার হলো বিশেষ একটা ফাইল: নামের তালিকা। `opendir` খোলে, `readdir` পরের নাম দেয়, `closedir` বন্ধ করে। `stat` জানায় ফাইলের কথা: মাপ, তারিখ, আর সেটা নিজেই ফোল্ডার কি না।
+TECH: The command `ls -l`, a photo gallery and a virus scanner all start with this loop. || `ls -l` কমান্ড, ছবির গ্যালারি, ভাইরাস স্ক্যানার, সবার শুরু এই লুপ দিয়ে।
+WARN: Following the names `.` and `..`. They are this folder and its parent, so your program would go round for ever. || `.` আর `..` নামের পেছনে যাওয়া। এ দুটো এই ফোল্ডার আর তার ওপরেরটা, প্রোগ্রাম চিরকাল ঘুরতে থাকবে।
+@ m woman 1b readdir; d folder 2b shop|shop; a card 2a =. itself|নিজে; b card 3a =.. parent|ওপরেরটা; c paper 4a a.txt; e paper 5a b.txt; ~s card 4b =5_bytes stat
+> Open the folder shop. Inside is a list of names. || shop ফোল্ডার খোলো। ভেতরে নামের তালিকা। || *d, m:"Next name?|পরের নাম?"
+> . and .. come too. They are skipped. || . আর .. ও আসে। এগুলো বাদ। || *a, *b
+> a.txt: ask stat about it. Size: 5 bytes. || a.txt: stat-কে জিজ্ঞেস করো। মাপ: ৫ বাইট। || *c, +s
+> b.txt is next. Then readdir gives NULL: finished. || এরপর b.txt। তারপর readdir দেয় NULL: শেষ। || *e, -s
+? Which name means "the folder above"? || কোন নামের মানে "ওপরের ফোল্ডার"?
+! b Yes. Two dots: the parent. || ঠিক। দুই ফোঁটা: ওপরেরটা।
+x a One dot is this folder itself. || এক ফোঁটা মানে এই ফোল্ডার নিজে।
+CODE ch8_list.c
+TERM directory | ডিরেক্টরি (ফোল্ডার) | A special file that lists names. | নামের তালিকা রাখা বিশেষ ফাইল।
+TERM stat | স্ট্যাট | Asks for facts about a file: size, dates, kind. | ফাইলের তথ্য চায়: মাপ, তারিখ, ধরন।
+TERM inode | আইনোড | The system's record card for a file, without its name. | ফাইলের তথ্যের কার্ড, নাম ছাড়া।
+
+## 8.7 How malloc works inside · malloc ভেতরে কীভাবে চলে
+EN: A memory manager keeps a list of free pieces, each with a small label in front: how big, and where is the next one. When you ask, it looks for a piece that is big enough and cuts off what you need. When you free, the piece goes back, and neighbours are joined.
+BN: মেমরি ম্যানেজার খালি টুকরোর একটা তালিকা রাখে, প্রতিটার সামনে ছোট লেবেল: কত বড়, পরেরটা কোথায়। চাইলে যথেষ্ট বড় একটা টুকরো খুঁজে দরকারমতো কেটে দেয়। ফেরত দিলে টুকরো তালিকায় ফেরে, পাশেরগুলো জোড়া লাগে।
+TECH: Browsers use specialised managers like this (jemalloc, PartitionAlloc), because they ask for memory very, very often. || ব্রাউজার এমন বিশেষ ম্যানেজার ব্যবহার করে (jemalloc, PartitionAlloc), কারণ তারা খুব ঘন ঘন মেমরি চায়।
+WARN: Writing past the end of your piece. You destroy the label of the next one, and the crash comes much later, somewhere else. || নিজের টুকরোর বাইরে লেখা। পরেরটার লেবেল নষ্ট হয়, আর প্রোগ্রাম ভাঙে অনেক পরে, অন্য কোথাও।
+@ s man 1b Cloth seller|কাপড়ওয়ালা; a cloth 2a roll|থান; l card 2b =8_m free piece|খালি টুকরো; ~b cloth 4a your piece|আপনার টুকরো; ~m card #d9efe2 4b =3_m taken|নেওয়া
+> A roll of 8 metres. The label says: 8 m, free. || ৮ মিটারের থান। লেবেলে লেখা: ৮ মি, খালি। || *l
+> You ask for 3. He cuts them off and puts a label on them. || আপনি চাইলেন ৩। তিনি কেটে লেবেল লাগালেন। || +b, +m, l=5_m, s:"3 metres, please take.|৩ মিটার, নিন।"
+> Five metres are left on the free list. || খালি তালিকায় রইল ৫ মিটার। || *l
+> free: your piece comes back and is joined to its neighbour. 8 again. || free: টুকরো ফিরে এলো, পাশেরটার সঙ্গে জোড়া লাগল। আবার ৮। || -b, -m, l=8_m
+? What does the manager read to know how big a piece is? || টুকরো কত বড়, ম্যানেজার জানে কী দেখে?
+! l Yes. The small label in front of every piece. || ঠিক। প্রতিটা টুকরোর সামনের ছোট লেবেল।
+x s He only reads the label. || তিনি শুধু লেবেলটা পড়েন।
+CODE ch8_allocator.c
+TERM free list | খালি টুকরোর তালিকা | The chain of pieces that nobody uses now. | এখন কেউ ব্যবহার করছে না এমন টুকরোর শিকল।
+TERM header (of a block) | টুকরোর লেবেল | The hidden note with size and next piece. | মাপ আর পরের টুকরোর লুকানো নোট।
+TERM first fit | প্রথম যেটা ধরে | Taking the first piece that is big enough. | যথেষ্ট বড় প্রথম টুকরোটাই নেওয়া।
+TERM fragmentation | টুকরো টুকরো হওয়া | Much free memory, but only in small pieces. | খালি মেমরি অনেক, কিন্তু সব ছোট ছোট টুকরো।

@@ -1,0 +1,214 @@
+# 5 | Pointers and arrays | পয়েন্টার ও অ্যারে
+The chapter people fear most. A pointer is only an address, like the number on a house. || যে অধ্যায়কে সবাই ভয় পায়। পয়েন্টার আসলে শুধু একটা ঠিকানা, বাড়ির নম্বরের মতো।
+
+## 5.1 Pointers and addresses · পয়েন্টার ও ঠিকানা
+EN: Memory is a long street of houses, and each house has a number. `&x` means "the address of x". A pointer is a slip of paper with such an address on it. `*p` means "go to that address and look inside".
+BN: মেমরি হলো লম্বা এক রাস্তা, দুপাশে বাড়ি, প্রতিটার নম্বর আছে। `&x` মানে "x-এর ঠিকানা"। পয়েন্টার হলো সেই ঠিকানা লেখা চিরকুট। `*p` মানে "ওই ঠিকানায় গিয়ে ভেতরে দেখো"।
+TECH: A 10 MB photo is never copied from function to function. The program passes its address, which takes 8 bytes on a 64-bit machine. || ১০ এমবির ছবি এক ফাংশন থেকে আরেক ফাংশনে কপি করা হয় না। দেওয়া হয় ঠিকানা, ৬৪-বিট যন্ত্রে যেটা মাত্র ৮ বাইট।
+WARN: Using a pointer before it points anywhere. `int *p; *p = 5;` writes to a random house. || কোথাও দেখানোর আগেই পয়েন্টার ব্যবহার। `int *p; *p = 5;` লিখলে এলোমেলো কোনো বাড়িতে লেখা হয়।
+@ m man 1b Postman|ডাকপিয়ন; p card 2a =addr_104 p; x house 4b house 104: x|১০৪ নম্বর: x; v tin 4a =5 inside x|x-এর ভেতরে; y house #2b6ca3 5b house 105: y|১০৫ নম্বর: y
+> House 104 is called x, and 5 is kept inside. || ১০৪ নম্বর বাড়ির নাম x, ভেতরে রাখা ৫। 
+> The slip p does not hold 5. It holds the address, 104: p = &x. || চিরকুট p-তে ৫ নেই। আছে ঠিকানা, ১০৪: p = &x। || *p, m:"Only an address.|শুধু ঠিকানা।"
+> *p : follow the address and open the door. There is 5. || *p : ঠিকানা ধরে গিয়ে দরজা খোলো। সেখানে ৫। || p->x, *v
+> *p = 9 : the postman changes what is inside. Now x is 9. || *p = 9 : ডাকপিয়ন ভেতরের জিনিস বদলাল। এখন x হলো ৯। || v=9, m:"Delivered.|পৌঁছে দিলাম।"
+? Which one is the pointer? || পয়েন্টার কোনটা?
+! p Yes. It holds an address, not the thing itself. || ঠিক। এতে আছে ঠিকানা, আসল জিনিস নয়।
+x v This is the value in the house. || এটা বাড়ির ভেতরের মান।
+x y This is another variable, not a pointer. || এটা আরেকটা ভ্যারিয়েবল, পয়েন্টার নয়।
+CODE ch5_address.c
+TERM pointer | পয়েন্টার | A variable that holds an address. | যে ভ্যারিয়েবলে ঠিকানা থাকে।
+TERM address | ঠিকানা | The number of a place in memory. | মেমরির একটা জায়গার নম্বর।
+TERM & (address of) | ঠিকানা নেওয়া | Gives the address of a variable. | ভ্যারিয়েবলের ঠিকানা দেয়।
+TERM * (dereference) | ঠিকানায় যাওয়া | Goes to the address and uses what is there. | ঠিকানায় গিয়ে সেখানকার জিনিস ব্যবহার করে।
+
+## 5.2 Letting a function change your variables · ফাংশনকে বদলাতে দেওয়া
+EN: A function gets copies, so it can't swap two of your variables. Give it their addresses instead. Then it can go to your houses and move the things itself.
+BN: ফাংশন পায় কপি, তাই আপনার দুটো ভ্যারিয়েবল অদলবদল করতে পারে না। তার বদলে ঠিকানা দিন। তখন সে আপনার বাড়িতে গিয়ে নিজেই জিনিস সরাতে পারে।
+TECH: That is why `scanf("%d", &age)` has the `&`: scanf must put the number into your variable, so it needs the address. || এ জন্যই `scanf("%d", &age)`-তে `&` লাগে: scanf-কে আপনার ভ্যারিয়েবলে সংখ্যা রাখতে হয়, তাই ঠিকানা চাই।
+WARN: Swapping without a third place. `*a = *b; *b = *a;` leaves two copies of the same value. || তৃতীয় জায়গা ছাড়া অদলবদল। `*a = *b; *b = *a;` লিখলে দুটোই এক হয়ে যায়।
+@ s man 1a swap|অদলবদল; a tin 2b =rice x; b tin 4b =dal y; ~t tin 3a spare tin|বাড়তি কৌটা; p card 5a =&x_&y two addresses|দুটো ঠিকানা
+> swap gets two addresses, not two values. || swap পেল দুটো ঠিকানা, মান নয়। || *p, s:"I know where they live.|আমি জানি কোথায় থাকে।"
+> First put rice from x into a spare tin. || আগে x-এর চাল একটা বাড়তি কৌটায় রাখো। || +t, t=rice, a=_
+> Now move dal from y into x. || এবার y-এর ডাল x-এ দাও। || a=dal, b=_
+> Last, put rice from the spare tin into y. Swapped! || শেষে বাড়তি কৌটার চাল y-তে। অদলবদল শেষ! || b=rice, t=_
+? What made it possible for swap to reach x and y? || swap কীভাবে x আর y-এর কাছে পৌঁছাল?
+! p Yes. The addresses. || ঠিক। ঠিকানা দিয়ে।
+x t The spare tin only helped with the move. || বাড়তি কৌটা শুধু সরাতে সাহায্য করেছে।
+CODE ch5_swap.c
+TERM pointer argument | পয়েন্টার আর্গুমেন্ট | Passing an address, so that the function can change the original. | ঠিকানা দেওয়া, যাতে ফাংশন আসলটা বদলাতে পারে।
+TERM output parameter | ফল রাখার প্যারামিটার | An address where the function puts an extra answer. | যে ঠিকানায় ফাংশন বাড়তি উত্তর রাখে।
+
+## 5.3 Pointers and arrays · পয়েন্টার ও অ্যারে
+EN: The name of an array acts like the address of its first box. `a[2]` and `*(a + 2)` are the same thing: start at the first box, go two boxes on, look inside.
+BN: অ্যারের নাম তার প্রথম ঘরের ঠিকানার মতো কাজ করে। `a[2]` আর `*(a + 2)` একই কথা: প্রথম ঘর থেকে শুরু, দুই ঘর এগোও, ভেতরে দেখো।
+TECH: This explains why arrays start at 0. The index is the distance from the first box, and the first box is zero steps away. || অ্যারে কেন ০ থেকে শুরু, এখানেই তার উত্তর। ইনডেক্স মানে প্রথম ঘর থেকে দূরত্ব, আর প্রথম ঘর শূন্য পা দূরে।
+WARN: An array passed to a function has forgotten its length. Always pass the length too. || ফাংশনে দিলে অ্যারে তার দৈর্ঘ্য ভুলে যায়। সঙ্গে দৈর্ঘ্যও দিন।
+@ p man 1a p; a cell 1b =10 a[0]; b cell 2b =20 a[1]; c cell 3b =30 a[2]; d cell 4b =40 a[3]
+> p stands at the first box: p = a. || p দাঁড়িয়ে প্রথম ঘরে: p = a। || *a, p:"I see 10.|দেখছি ১০।"
+> p + 1 is one box further. || p + 1 মানে এক ঘর এগিয়ে। || p>2a, *b
+> p + 2 is two boxes from the start. That is a[2]. || p + 2 মানে শুরু থেকে দুই ঘর। এটাই a[2]। || p>3a, *c, p:"I see 30.|দেখছি ৩০।"
+? Start at a[0] and take 3 steps. Where are you? || a[0] থেকে ৩ পা এগোলে কোথায়?
+! d Yes. a + 3 is a[3]. || ঠিক। a + 3 মানে a[3]।
+x c That is 2 steps. || এটা ২ পা।
+x a That is 0 steps. || এটা ০ পা।
+CODE ch5_walk.c
+TERM array name as pointer | অ্যারের নাম পয়েন্টার হিসেবে | In most places the name means the address of box 0. | বেশিরভাগ জায়গায় নাম মানে ০ নম্বর ঘরের ঠিকানা।
+TERM a[i] == *(a+i) | একই কথা | Two ways to write the same box. | একই ঘর লেখার দুই উপায়।
+
+## 5.4 Adding to addresses · ঠিকানার হিসাব
+EN: When you add 1 to a pointer it moves one whole item, not one byte. For `int` that is usually 4 bytes. Take one pointer from another and you get how many items lie between them. `NULL` means "points nowhere".
+BN: পয়েন্টারে ১ যোগ করলে সে এক বাইট নয়, পুরো একটা জিনিস এগোয়। `int`-এর বেলায় সাধারণত ৪ বাইট। এক পয়েন্টার থেকে আরেকটা বিয়োগ করলে পাওয়া যায় মাঝে কয়টা জিনিস। `NULL` মানে "কোথাও দেখায় না"।
+TECH: A memory manager can be as simple as one big array and one pointer to the first free place. Many games use exactly this, because it is very fast. || মেমরি ম্যানেজার হতে পারে শুধু একটা বড় অ্যারে আর প্রথম খালি জায়গার একটা পয়েন্টার। অনেক গেমে এটাই চলে, কারণ খুব দ্রুত।
+WARN: Following `NULL`. The program stops at once with a crash. Check first: `if (p != NULL)`. || `NULL` ধরে এগোনো। প্রোগ্রাম সঙ্গে সঙ্গে ভেঙে পড়ে। আগে দেখুন: `if (p != NULL)`।
+@ g guard 1b Land office|জমির অফিস; p sign 1a =free first free plot|প্রথম খালি জমি; a tree 2a plot 1|জমি ১; b tree 3a plot 2|জমি ২; c tree 4a plot 3|জমি ৩; d tree 5a plot 4|জমি ৪; ~x house 2b Rafi|রাফি; ~y house #2b6ca3 4b Mitu|মিতু
+> Four empty plots in a row. The marker shows the first free one. || পাশাপাশি চারটা খালি জমি। চিহ্নটা দেখায় প্রথম খালিটা। 
+> Rafi needs 2 plots. He gets plots 1 and 2, and the marker moves on by 2. || রাফির দরকার ২টা। সে পেল ১ আর ২। চিহ্ন ২ ঘর এগোল। || +x, *a, *b, p=free+2
+> Mitu needs 1. She gets plot 3. The marker moves on by 1. || মিতুর দরকার ১টা। সে পেল ৩। চিহ্ন ১ ঘর এগোল। || +y, *c, p=free+3
+> Someone asks for 5. There is no room, so the answer is NULL. || কেউ চাইল ৫টা। জায়গা নেই, উত্তর NULL। || *d
+? Which plot does the marker show now? || চিহ্ন এখন কোন জমি দেখায়?
+! d Yes. start + 3 is the fourth plot. || ঠিক। শুরু + ৩ মানে চতুর্থ জমি।
+x a That one was given to Rafi. || এটা রাফিকে দেওয়া হয়েছে।
+x c That one is Mitu's. || এটা মিতুর।
+CODE ch5_alloc.c
+TERM pointer arithmetic | পয়েন্টারের হিসাব | Moving a pointer by whole items. | পয়েন্টারকে জিনিস ধরে সরানো।
+TERM NULL | নাল | A pointer to nowhere. | যে পয়েন্টার কোথাও দেখায় না।
+TERM pointer subtraction | পয়েন্টার বিয়োগ | Gives the number of items between two pointers. | দুই পয়েন্টারের মাঝে কয়টা জিনিস, তা দেয়।
+
+## 5.5 Pointers to text · লেখার পয়েন্টার
+EN: A string is handled by the address of its first letter. `char a[] = "tea"` makes your own copy, which you may change. `char *p = "tea"` only points at fixed text, which you must not change. Functions such as `strcpy` and `strcmp` walk along the letters until `\0`.
+BN: স্ট্রিং চেনা হয় প্রথম অক্ষরের ঠিকানা দিয়ে। `char a[] = "tea"` আপনার নিজের কপি, বদলানো যায়। `char *p = "tea"` শুধু স্থির লেখাকে দেখায়, বদলানো যাবে না। `strcpy`, `strcmp`-এর মতো ফাংশন `\0` পর্যন্ত অক্ষর ধরে হাঁটে।
+TECH: Comparing two names with `==` compares addresses, not letters. Many login bugs began like that. Use `strcmp`. || দুই নাম `==` দিয়ে মেলালে ঠিকানা মেলে, অক্ষর নয়। অনেক লগইনের ভুল এভাবেই হয়েছে। `strcmp` ব্যবহার করুন।
+WARN: Writing `p = q` and thinking the text was copied. Only the address was copied. || `p = q` লিখে লেখা কপি হলো ভাবা। কপি হয়েছে শুধু ঠিকানা।
+@ m woman 1b You|আপনি; a cell 2b =t a: yours|a: নিজের; b cell 3b =e a[1]; c cell 4b =a a[2]; d cell 5b =\0 a[3]; p card 2a =p points only|শুধু দেখায়; s sign #b0312a 4a ="tea" fixed text|স্থির লেখা
+> a[] is your own row of boxes: t, e, a and \0. || a[] আপনার নিজের ঘর: t, e, a আর \0। 
+> p only points at a printed sign on the wall. || p শুধু দেয়ালে ছাপা লেখাটা দেখায়। || p->s
+> You may change your own boxes: a[0] = 's' gives sea. || নিজের ঘর বদলানো যায়: a[0] = 's' দিলে sea। || a=s, m:"Mine!|আমার!"
+> But do not write on the wall. The program would crash. || কিন্তু দেয়ালে লেখা চলবে না। প্রোগ্রাম ভেঙে পড়বে। || *s
+? Where are you allowed to change a letter? || কোথায় অক্ষর বদলাতে পারেন?
+! a Yes. The array is your own copy. || ঠিক। অ্যারেটা আপনার নিজের কপি।
+x s Fixed text must not be changed. || স্থির লেখা বদলানো যাবে না।
+CODE ch5_strings.c
+TERM string literal | স্ট্রিং লিটারাল | Text written in the program. It must not be changed. | প্রোগ্রামে লেখা কথা। বদলানো যায় না।
+TERM strcpy | স্ট্রিং কপি | Copies text, letter by letter. | অক্ষর ধরে ধরে লেখা কপি করে।
+TERM strcmp | স্ট্রিং তুলনা | Compares text: 0 means equal. | লেখা মেলায়: ০ মানে সমান।
+TERM strlen | স্ট্রিংয়ের দৈর্ঘ্য | Counts the letters, without `\0`. | অক্ষর গোনে, `\0` বাদে।
+
+## 5.6 Rows of pointers · পয়েন্টারের সারি
+EN: You can keep pointers in an array. To sort names, don't move the names: only rearrange the slips that point at them. A pointer to a pointer (`char **`) is a slip that tells where another slip is.
+BN: পয়েন্টারও অ্যারেতে রাখা যায়। নাম সাজাতে নামগুলো সরাতে হয় না, শুধু চিরকুটগুলো নতুন করে সাজান। পয়েন্টারের পয়েন্টার (`char **`) হলো এমন চিরকুট, যেটা বলে আরেকটা চিরকুট কোথায়।
+TECH: Databases do the same. An index is a sorted list of pointers, while the big rows stay where they are. || ডেটাবেসও তা-ই করে। ইনডেক্স হলো সাজানো পয়েন্টারের তালিকা, বড় সারিগুলো নিজের জায়গাতেই থাকে।
+WARN: Sorting the pointers with `<`. That compares addresses. Compare the text with `strcmp`. || পয়েন্টারগুলো `<` দিয়ে সাজানো। তাতে ঠিকানার তুলনা হয়। লেখা মেলান `strcmp` দিয়ে।
+@ a book 1b Rina|রিনা; b book #b0413e 3b Asma|আসমা; c book #2f7d5b 5b Kamal|কামাল; p card 1a =1 slip 1|চিরকুট ১; q card 3a =2 slip 2|চিরকুট ২; r card 5a =3 slip 3|চিরকুট ৩
+> Three heavy books. Slips 1, 2, 3 point at them in this order. || তিনটা ভারী বই। চিরকুট ১, ২, ৩ এই ক্রমে দেখায়। || p->a, q->b, r->c
+> We want the order Asma, Kamal, Rina. Must we carry the books? No. || চাই আসমা, কামাল, রিনা। বই টানতে হবে? না। || *b, *c, *a
+> Only the slips change. Slip 1 now points at Asma. || শুধু চিরকুট বদলায়। চিরকুট ১ এখন দেখায় আসমাকে। || p-/a, q-/b, r-/c, p->b, *p
+> Slip 2 points at Kamal, slip 3 at Rina. The books never moved. || চিরকুট ২ কামালকে, চিরকুট ৩ রিনাকে। বই নড়েইনি। || q->c, r->a
+? Which book comes first in the sorted order? || সাজানোর পর প্রথম বই কোনটা?
+! b Yes. Slip 1 points at Asma. || ঠিক। চিরকুট ১ আসমাকে দেখায়।
+x a Rina is last now, although the book is still in its place. || রিনা এখন শেষে, যদিও বই জায়গাতেই আছে।
+x c Kamal is second. || কামাল দ্বিতীয়।
+CODE ch5_sortnames.c
+TERM array of pointers | পয়েন্টারের অ্যারে | A row of addresses, often of strings. | ঠিকানার সারি, বেশিরভাগ সময় স্ট্রিংয়ের।
+TERM pointer to pointer | পয়েন্টারের পয়েন্টার | The address of a place that itself holds an address. | এমন জায়গার ঠিকানা, যেখানে নিজেই একটা ঠিকানা আছে।
+
+## 5.7 Tables: arrays of arrays · ছক: অ্যারের অ্যারে
+EN: A two-dimensional array is a table with rows and columns, like a school timetable. `t[1][2]` means row 1, column 2, and both are counted from 0. In memory the rows lie one after the other.
+BN: দ্বিমাত্রিক অ্যারে হলো সারি আর কলামের ছক, স্কুলের রুটিনের মতো। `t[1][2]` মানে সারি ১, কলাম ২, দুটোই গোনা শুরু ০ থেকে। মেমরিতে সারিগুলো একটার পর একটা থাকে।
+TECH: A chess board, a spreadsheet and a grey photo are all two-dimensional arrays. || দাবার বোর্ড, স্প্রেডশিট, সাদাকালো ছবি, সবই দ্বিমাত্রিক অ্যারে।
+WARN: Writing `t[1, 2]`. C reads that as `t[2]`. Use `t[1][2]`. || `t[1, 2]` লেখা। সি এটাকে পড়ে `t[2]`। লিখুন `t[1][2]`।
+@ s woman 1b Seat finder|আসন দেখান যিনি; a cell 2a =A t[0][0]; b cell 3a =B t[0][1]; c cell 4a =C t[0][2]; d cell 2b =D t[1][0]; e cell 3b =E t[1][1]; f cell 4b =F t[1][2]
+> A small hall: 2 rows with 3 seats each. || ছোট একটা হল: ২ সারি, প্রতি সারিতে ৩ আসন। 
+> The first number is the row. Row 0 is in front. || প্রথম সংখ্যা সারি। সামনেরটা সারি ০। || *a, *b, *c
+> The second number is the seat in that row. This is t[1][0]. || দ্বিতীয় সংখ্যা ওই সারির আসন। এটা t[1][0]। || *d
+? Where is t[0][2]? || t[0][2] কোথায়?
+! c Yes. Row 0, seat 2. || ঠিক। সারি ০, আসন ২।
+x f That is row 1, seat 2. || এটা সারি ১, আসন ২।
+x b That is row 0, seat 1. || এটা সারি ০, আসন ১।
+CODE ch5_table.c
+TERM multi-dimensional array | বহুমাত্রিক অ্যারে | An array whose items are arrays: rows and columns. | যে অ্যারের প্রতিটা ঘর নিজেই অ্যারে: সারি ও কলাম।
+TERM row-major order | সারি ধরে সাজানো | In memory row 0 comes first, then row 1, and so on. | মেমরিতে আগে সারি ০, তারপর সারি ১, এভাবে।
+
+## 5.8 Lists of names, ready to use · নামের তালিকা, আগে থেকে ভরা
+EN: You can fill an array of pointers with texts right at the start. Then a number quickly gives a name: `month[1]` gives "January".
+BN: পয়েন্টারের অ্যারে শুরুতেই লেখা দিয়ে ভরা যায়। তখন একটা সংখ্যা দিলেই নাম মেলে: `month[1]` দেয় "January"।
+TECH: Error messages work like this. The program keeps number 2, and a table turns it into "No such file or directory". || ভুলের বার্তাও এভাবে চলে। প্রোগ্রাম রাখে ২ সংখ্যাটা, তালিকা সেটাকে বানায় "No such file or directory"।
+WARN: Forgetting a comma in the list. `"Sat" "Sun"` is joined into one text, "SatSun". || তালিকায় কমা ভুলে যাওয়া। `"Sat" "Sun"` জুড়ে এক লেখা হয়ে যায়, "SatSun"।
+@ q woman 1b Clerk|কেরানি; n card 1a =2 number|সংখ্যা; z card #d9dfe6 2a =none name[0]; a card 3a =Sat name[1]; b card 4a =Sun name[2]; c card 5a =Mon name[3]; ~r sign 3b =Sun answer|উত্তর
+> A list of names is ready. Place 0 says "none", for wrong numbers. || নামের তালিকা তৈরি। ০ নম্বরে "none", ভুল সংখ্যার জন্য। 
+> The number 2 arrives. || সংখ্যা এলো ২। || *n
+> No searching. Go straight to name[2]. || খোঁজাখুঁজি নেই। সোজা name[2]। || *b, +r
+? Number 9 comes. Which name should the clerk give? || ৯ এলো। কেরানি কোন নাম দেবে?
+! z Yes. A safe answer for a number that is not on the list. || ঠিক। তালিকায় নেই এমন সংখ্যার নিরাপদ উত্তর।
+x c Mon belongs to 3. || Mon হলো ৩-এর।
+CODE ch5_dayname.c
+TERM initialized pointer array | ভরা পয়েন্টারের অ্যারে | A table of texts given in the declaration. | ঘোষণার সময়ই লেখা দিয়ে ভরা তালিকা।
+TERM lookup table | খোঁজার ছক | Getting an answer by its number instead of calculating. | হিসাব না করে নম্বর দিয়ে উত্তর নেওয়া।
+
+## 5.9 Pointers or a table? · পয়েন্টার, নাকি ছক?
+EN: `char a[3][10]` makes three boxes of ten letters each, full or not. `char *p[3]` makes three pointers, and each text can have its own length. The first is simple, the second saves space.
+BN: `char a[3][10]` বানায় দশ অক্ষরের তিনটা বাক্স, ভরুক বা না ভরুক। `char *p[3]` বানায় তিনটা পয়েন্টার, প্রতিটা লেখা যত লম্বা তত। প্রথমটা সহজ, দ্বিতীয়টা জায়গা বাঁচায়।
+TECH: A phone book with a few very long names would waste a lot of space as a fixed table. That is why text lists are usually arrays of pointers. || কয়েকটা খুব লম্বা নাম থাকলে নির্দিষ্ট মাপের ছকে অনেক জায়গা নষ্ট হয়। তাই লেখার তালিকা সাধারণত পয়েন্টারের অ্যারে।
+WARN: Trying to change text through `char *p[]`. It points at fixed text. With `char a[][10]` you may change it. || `char *p[]` দিয়ে লেখা বদলাতে যাওয়া। এটা স্থির লেখাকে দেখায়। `char a[][10]` হলে বদলানো যায়।
+@ a parcel 1a tea|চা; b parcel 2a sugar|চিনি; c parcel 3a biscuit|বিস্কুট; t sign #b0413e 4a =30_bytes a[3][10]; d slip 1b tea|চা; e slip 2b sugar|চিনি; f slip 3b biscuit|বিস্কুট; u sign 4b =18_bytes texts only|শুধু লেখা
+> Above: every item gets a big box of the same size. || ওপরে: ছোট-বড় সবার জন্য একই মাপের বড় বাক্স। || *a, *b, *c
+> tea needs 4 bytes, but its box takes 10. The rest is empty. || tea-র লাগে ৪ বাইট, কিন্তু বাক্স নেয় ১০। বাকিটা খালি। || *a, *t
+> Below: each text takes only what it needs, plus one pointer to find it. || নিচে: প্রতিটা লেখা নেয় যতটুকু লাগে, সঙ্গে খুঁজে পাওয়ার একটা পয়েন্টার। || *d, *e, *f, *u
+? Names of very different lengths. Which way wastes less space for the letters? || নামগুলোর দৈর্ঘ্য খুব আলাদা। অক্ষরের জায়গা কম নষ্ট হয় কোনটায়?
+! u Yes. An array of pointers, each to a text of its own length. || ঠিক। পয়েন্টারের অ্যারে, প্রতিটা লেখা নিজের মাপে।
+x t Here every box has the size of the longest. || এখানে সব বাক্স সবচেয়ে বড়টার মাপে।
+CODE ch5_compare.c
+TERM ragged array | অসমান সারি | Rows of different lengths, made with pointers. | পয়েন্টার দিয়ে বানানো নানা দৈর্ঘ্যের সারি।
+
+## 5.10 Words after the command · কমান্ডের পরের শব্দ
+EN: When you type `greet Rina Karim`, the program receives those words. `argc` says how many there are, and `argv` is the list. `argv[0]` is the program's own name.
+BN: আপনি `greet Rina Karim` লিখলে প্রোগ্রাম শব্দগুলো পায়। `argc` বলে কয়টা, `argv` হলো তালিকা। `argv[0]` প্রোগ্রামের নিজের নাম।
+TECH: `git commit -m "fix"` and `gcc -Wall hello.c` both read their options from `argv`. || `git commit -m "fix"` আর `gcc -Wall hello.c`, দুটোই অপশন পড়ে `argv` থেকে।
+WARN: Using `argv[1]` without checking `argc`. If the user typed nothing more, it is `NULL`. || `argc` না দেখে `argv[1]` ব্যবহার। আর কিছু না লিখলে সেটা `NULL`।
+@ u woman 1b User|ব্যবহারকারী; a card 2a =greet argv[0]; b card 3a =Rina argv[1]; c card 4a =Karim argv[2]; n tin 5b =3 argc; m man 3b main
+> She types one line: greet Rina Karim. || তিনি এক লাইন লিখলেন: greet Rina Karim। || u:"greet Rina Karim|greet Rina Karim"
+> The line is cut into words and handed to main. || লাইনটা শব্দে ভাগ হয়ে main-এর হাতে আসে। || *a, *b, *c
+> argc is 3, because the program's own name is counted too. || argc হলো ৩, কারণ প্রোগ্রামের নিজের নামও গোনা হয়। || *n, *a
+? Which word is argv[0]? || argv[0] কোনটা?
+! a Yes. The name of the program itself. || ঠিক। প্রোগ্রামের নিজের নাম।
+x b Rina is argv[1]. || Rina হলো argv[1]।
+x c Karim is argv[2]. || Karim হলো argv[2]।
+CODE ch5_args.c args=Rina,-n,Karim
+TERM command-line argument | কমান্ড লাইন আর্গুমেন্ট | A word typed after the program's name. | প্রোগ্রামের নামের পরে লেখা শব্দ।
+TERM argc, argv | আর্গসি, আর্গভি | How many words, and the words themselves. | কয়টা শব্দ, আর শব্দগুলো।
+TERM flag (option) | ফ্ল্যাগ | A word like `-n` that changes how a program works. | `-n`-এর মতো শব্দ, যা প্রোগ্রামের কাজ বদলায়।
+
+## 5.11 Pointers to functions · ফাংশনের পয়েন্টার
+EN: A function has an address too. You can hand a function to another function, like telling a helper "sort these, and use this rule". The same sorting then works for prices, names or dates.
+BN: ফাংশনেরও ঠিকানা আছে। এক ফাংশনকে আরেক ফাংশনের হাতে দেওয়া যায়, যেন বললেন "এগুলো সাজাও, আর নিয়ম হলো এইটা"। তখন একই সাজানো দাম, নাম, তারিখ, সবকিছুতে চলে।
+TECH: The library's `qsort` takes your compare function. Button clicks work alike: "when pressed, call this function". That is a callback. || লাইব্রেরির `qsort` আপনার তুলনার ফাংশন নেয়। বোতাম চাপাও তেমনি: "চাপলে এই ফাংশন ডাকো"। একে বলে কলব্যাক।
+WARN: Brackets matter. `int (*f)(int)` is a pointer to a function. `int *f(int)` is a function that returns a pointer. || বন্ধনী জরুরি। `int (*f)(int)` ফাংশনের পয়েন্টার। `int *f(int)` এমন ফাংশন, যা পয়েন্টার ফেরত দেয়।
+@ s man 1b Sorter|সাজায় যে; a card 2a =cheap rule 1|নিয়ম ১; b card 3a =dear rule 2|নিয়ম ২; ~r card 1a rule in hand|হাতের নিয়ম; x cell 3b =60 ; y cell 4b =20 ; z cell 5b =40 
+> Three prices to sort. The sorter knows how to move, but not what "first" means. || তিনটা দাম সাজাতে হবে। সে সরাতে জানে, কিন্তু "আগে কে" জানে না। || s:"Which rule?|নিয়ম কী?"
+> You hand him rule 1: cheap first. || আপনি দিলেন নিয়ম ১: সস্তা আগে। || *a, x=20, y=40, z=60
+> The same man with rule 2: expensive first. || একই মানুষ, নিয়ম ২: দামি আগে। || *b, x=60, y=40, z=20
+? The result changed. What did you exchange? || ফল বদলাল। আপনি কী বদলেছিলেন?
+! b Yes. Only the rule, a function you pass along. || ঠিক। শুধু নিয়মটা, মানে সঙ্গে দেওয়া ফাংশন।
+x s The sorter stayed the same. || সাজানোর মানুষ একই ছিল।
+CODE ch5_callback.c
+TERM pointer to function | ফাংশনের পয়েন্টার | The address of a function, so it can be called or passed on. | ফাংশনের ঠিকানা, যাতে ডাকা বা অন্যকে দেওয়া যায়।
+TERM callback | কলব্যাক | A function you hand over, to be called later. | পরে ডাকার জন্য হাতে দেওয়া ফাংশন।
+TERM qsort | কিউসর্ট | The library's sorting function. | লাইব্রেরির সাজানোর ফাংশন।
+TERM void * | ভয়েড পয়েন্টার | A pointer to "something", type not said. | "কিছু একটা"-র পয়েন্টার, ধরন বলা নেই।
+
+## 5.12 Reading hard declarations · কঠিন ঘোষণা পড়া
+EN: Start at the name and go outwards. Look right first: `[ ]` means array, `( )` means function. Then look left: `*` means pointer. Brackets change the order. So `int *a[3]` is "a is an array of 3 pointers to int".
+BN: নাম থেকে শুরু করে বাইরের দিকে যান। আগে ডানে দেখুন: `[ ]` মানে অ্যারে, `( )` মানে ফাংশন। তারপর বাঁয়ে: `*` মানে পয়েন্টার। বন্ধনী ক্রম বদলায়। তাই `int *a[3]` মানে "a হলো ৩টা int-পয়েন্টারের অ্যারে"।
+TECH: The program `cdecl` does this for you: type in a declaration and it answers in plain English. Even experienced programmers use it. || `cdecl` নামের প্রোগ্রাম এটা করে দেয়: ঘোষণা লিখলে সাধারণ ইংরেজিতে বলে দেয়। অভিজ্ঞরাও ব্যবহার করেন।
+WARN: Mixing up `int *a[3]` (three pointers) and `int (*a)[3]` (one pointer to a row of three). || `int *a[3]` (তিনটা পয়েন্টার) আর `int (*a)[3]` (তিন ঘরের সারির একটা পয়েন্টার) গুলিয়ে ফেলা।
+@ r woman 1b Reader|পাঠক; t card 2a =int 4: int|৪: int; p card 3a =* 3: pointers to|৩: পয়েন্টার; n card 4a =a 1: the name|১: নাম; b card 5a =[3] 2: array of 3|২: ৩ ঘরের অ্যারে
+> int *a[3]. Do not read from left to right. Find the name first. || int *a[3]। বাঁ থেকে ডানে পড়বেন না। আগে নাম খুঁজুন। || *n, r:"a is...|a হলো..."
+> Look right: [3]. "a is an array of 3..." || ডানে দেখুন: [3]। "a হলো ৩ ঘরের অ্যারে..." || *b
+> Then left: *. "...pointers to..." || তারপর বাঁয়ে: *। "...পয়েন্টারের..." || *p
+> And the type: int. Finished! || আর ধরন: int। শেষ! || *t, r:"Array of 3 pointers to int.|৩টা int-পয়েন্টারের অ্যারে।"
+? Where do you begin to read? || পড়া শুরু হয় কোথা থেকে?
+! n Yes. Always at the name. || ঠিক। সবসময় নাম থেকে।
+x t The type comes last. || ধরন আসে সবার শেষে।
+x p The star comes after the right side. || তারকা আসে ডান দিকের পরে।
+CODE ch5_declare.c
+TERM declarator | ডিক্লারেটর | The part of a declaration around the name, with `*`, `[ ]` and `( )`. | ঘোষণায় নামের চারপাশের অংশ, `*`, `[ ]`, `( )` সহ।
+TERM right-left rule | ডান-বাঁ নিয়ম | Read from the name: right first, then left. | নাম থেকে পড়ুন: আগে ডানে, পরে বাঁয়ে।

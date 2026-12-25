@@ -1,0 +1,220 @@
+# 1 | A first walk through C | সি-র সঙ্গে প্রথম পরিচয়
+A quick tour of the whole language. We meet every main idea once, lightly. Later chapters come back to each one slowly. || পুরো ভাষাটা এক চক্কর ঘুরে দেখা। প্রতিটা বড় ধারণার সঙ্গে একবার হালকা পরিচয়। পরের অধ্যায়ে ধীরে ধীরে সব আবার আসবে।
+
+## 1.1 Your first program · প্রথম প্রোগ্রাম
+EN: A program is a recipe for the computer. In C the recipe always starts at a place called `main`. You write it as text, then a tool called a compiler turns it into something the machine can follow. `printf` means "show this on the screen", and `\n` means "go to a new line".
+BN: প্রোগ্রাম হলো কম্পিউটারের জন্য লেখা রেসিপি। সি-তে রেসিপি সবসময় `main` নামের জায়গা থেকে শুরু হয়। আপনি লেখেন সাধারণ লেখায়, কম্পাইলার সেটাকে যন্ত্রের ভাষায় বদলে দেয়। `printf` মানে "পর্দায় দেখাও", আর `\n` মানে "নতুন লাইনে যাও"।
+TECH: The Linux kernel, the main Python interpreter, Git and SQLite are all written in C. Each is built the same way: text files go into a compiler, and a program that can run comes out. || লিনাক্সের কেন্দ্র, পাইথনের মূল ইন্টারপ্রেটার, গিট, এসকিউলাইট, সব সি-তে লেখা। সবগুলো একইভাবে তৈরি: লেখা ফাইল কম্পাইলারে যায়, চলার মতো প্রোগ্রাম বের হয়।
+WARN: Forgetting the semicolon `;` at the end of a statement. It is the full stop of C. || লাইনের শেষে সেমিকোলন `;` ভুলে যাওয়া। এটা সি-র দাঁড়ি।
+@ g woman 1b Grandma|দাদি; r paper 2b Recipe|রেসিপি; m mill 3a Compiler|কম্পাইলার; ~d tiffin 4b Program|প্রোগ্রাম; c laptop 5b Computer|কম্পিউটার
+> Grandma writes a recipe in her own words. The computer cannot read it. || দাদি নিজের ভাষায় রেসিপি লিখলেন। কম্পিউটার তা পড়তে পারে না। || g:"Boil rice. Add salt.|ভাত ফোটাও। লবণ দাও।"
+> The compiler is a grinder. Written text goes in. || কম্পাইলার হলো পেষার কল। লেখা কাগজ ভেতরে যায়। || r>2a, *m
+> A ready program comes out, and this one the computer understands. || তৈরি প্রোগ্রাম বের হয়, এবার কম্পিউটার বোঝে। || -r, +d, *d
+> The computer starts at the first line, called main, and does each step. || কম্পিউটার প্রথম লাইন, মানে main থেকে শুরু করে একে একে কাজ করে। || d>4a, c:"Hello, Grandma!|হ্যালো, দাদি!"
+? Which one turns the written recipe into a program? Tap it. || লেখা রেসিপিকে প্রোগ্রামে বদলায় কে? ছুঁয়ে দেখান।
+! m Yes. The compiler translates your text for the machine. || ঠিক। কম্পাইলার আপনার লেখা যন্ত্রের ভাষায় অনুবাদ করে।
+x g Grandma writes the text. She does not translate it. || দাদি লেখেন, অনুবাদ করেন না।
+x c The computer runs the program after it is translated. || কম্পিউটার চালায়, তবে অনুবাদের পরে।
+CODE ch1_hello.c
+TERM program | প্রোগ্রাম | A list of steps for the computer to follow. | কম্পিউটারের জন্য লেখা কাজের তালিকা।
+TERM compiler | কম্পাইলার | The tool that turns C text into a program that can run. | যে টুল সি-র লেখাকে চলার মতো প্রোগ্রাম বানায়।
+TERM main | মেইন | The function where every C program starts. | যে ফাংশন থেকে প্রতিটা সি প্রোগ্রাম শুরু হয়।
+TERM statement | স্টেটমেন্ট | One complete instruction, ended with a semicolon. | একটা পুরো নির্দেশ, শেষে সেমিকোলন।
+TERM string constant | স্ট্রিং ধ্রুবক | Text written between double quotes. | ডাবল কোটেশনের মধ্যে লেখা কথা।
+TERM escape sequence | এস্কেপ সিকোয়েন্স | A backslash code for something hard to type, like `\n` for a new line. | যা টাইপ করা কঠিন, তার জন্য ব্যাকস্ল্যাশ সংকেত, যেমন নতুন লাইনের জন্য `\n`।
+
+## 1.2 Variables and arithmetic · ভ্যারিয়েবল ও হিসাব
+EN: A variable is a named tin in the kitchen. You choose the name, say what kind of thing goes in, and then put a value inside. You can take the value out, calculate with it, and put a new one in.
+BN: ভ্যারিয়েবল হলো রান্নাঘরের নাম লেখা কৌটা। আগে বলতে হয় কৌটায় কী ধরনের জিনিস থাকবে, তারপর ভেতরে মান রাখা যায়। মান বের করে হিসাব করা যায়, আবার নতুন মানও রাখা যায়।
+TECH: A thermometer in a cold-storage truck keeps the last reading in a variable, changes it to another unit, and compares it with a limit every few seconds. || কোল্ড স্টোরেজ ট্রাকের থার্মোমিটার শেষ মাপটা একটা ভ্যারিয়েবলে রাখে, একক বদলায়, আর কয়েক সেকেন্ড পরপর সীমার সঙ্গে মিলিয়ে দেখে।
+WARN: Dividing two whole numbers drops the fraction: `7 / 2` is 3. Write `7 / 2.0` to get 3.5. || দুটো পূর্ণ সংখ্যা ভাগ করলে ভগ্নাংশ বাদ যায়: `7 / 2` হয় ৩। ৩.৫ পেতে লিখুন `7 / 2.0`।
+@ w woman 1b Rina|রিনা; k tin 2b kg|কেজি; p tin 3b price|দাম; t tin 4b total|মোট; ~b calc 3a multiply|গুণ
+> Rina labels three empty tins: kg, price and total. || রিনা তিনটা খালি কৌটায় নাম লিখল: kg, price, total। || w:"First, the names.|আগে নাম।"
+> She puts 3 in kg and 60 in price. || kg-তে রাখল ৩, price-এ রাখল ৬০। || k=3, p=60
+> She looks inside both tins and multiplies. The two tins keep their values. || দুটো কৌটার ভেতরে দেখে গুণ করল। কৌটার মান কিন্তু থেকেই গেল। || +b, *k, *p
+> The answer goes into total. || উত্তর গেল total-এ। || t=180, -b
+? Which tin was filled last? || কোন কৌটাটা সবার শেষে ভরা হলো?
+! t Yes. total gets its value only after the multiplication. || ঠিক। গুণ করার পরেই total-এ মান এলো।
+x k kg was filled first. || kg আগেই ভরা হয়েছিল।
+x p price was filled before the sum. || price হিসাবের আগেই ভরা হয়েছিল।
+CODE ch1_bill.c
+TERM variable | ভ্যারিয়েবল | A named place that holds a value which can change. | নাম দেওয়া জায়গা, যেখানে মান থাকে আর বদলানো যায়।
+TERM declaration | ডিক্লারেশন | The line that gives a variable its type and name before use. | ব্যবহারের আগে ভ্যারিয়েবলের ধরন ও নাম জানানোর লাইন।
+TERM assignment | অ্যাসাইনমেন্ট | Putting a value into a variable with `=`. | `=` দিয়ে ভ্যারিয়েবলে মান রাখা।
+TERM int | ইন্ট | A whole number, without a fraction. | পূর্ণ সংখ্যা, ভগ্নাংশ ছাড়া।
+TERM float | ফ্লোট | A number that can have a fraction, like 2.5. | দশমিকসহ সংখ্যা, যেমন ২.৫।
+TERM comment | কমেন্ট | A note for people between `/*` and `*/`. The compiler skips it. | মানুষের জন্য লেখা নোট, `/*` আর `*/`-এর মধ্যে। কম্পাইলার পড়ে না।
+TERM integer division | পূর্ণ ভাগ | Dividing whole numbers and dropping the fraction. | পূর্ণ সংখ্যা ভাগ করে ভগ্নাংশ বাদ দেওয়া।
+
+## 1.3 The for loop · for লুপ
+EN: A loop repeats work for you. `for` puts three things on one line: where to start, how long to go on, and what to change each time. It is perfect when you know how many times to repeat.
+BN: লুপ একই কাজ বারবার করে দেয়। `for` এক লাইনে তিনটা কথা বলে: কোথা থেকে শুরু, কতক্ষণ চলবে, প্রতিবার কী বদলাবে। কতবার করতে হবে জানা থাকলে এটাই সবচেয়ে সুবিধার।
+TECH: A photo filter goes over every pixel with `for`. Twelve million pixels means the same few lines run twelve million times. || ছবির ফিল্টার `for` দিয়ে প্রতিটা পিক্সেলে যায়। এক কোটি বিশ লাখ পিক্সেল মানে একই কয়েকটা লাইন তত বার চলে।
+WARN: Going one step too far. `i <= 5` starting from 0 runs six times, not five. || এক ধাপ বেশি চলা। ০ থেকে শুরু করে `i <= 5` লিখলে পাঁচবার নয়, ছয়বার চলে।
+@ g woman 1b Grandma|দাদি; i tin 2b =0 i; a plate 3b plate 1|প্লেট ১; b plate 4b plate 2|প্লেট ২; c plate 5b plate 3|প্লেট ৩; ~x fish 3a fish|মাছ; ~y fish 4a fish|মাছ; ~z fish 5a fish|মাছ
+> Three guests, three plates. Grandma counts in the tin i, starting at 0. || তিন মেহমান, তিন প্লেট। দাদি i কৌটায় গোনেন, শুরু ০ থেকে। || g:"i is less than 3? Go on.|i কি ৩-এর কম? চলুক।"
+> One fish on the first plate. Then i becomes 1. || প্রথম প্লেটে একটা মাছ। তারপর i হলো ১। || +x, i=1
+> The same work again. Now i is 2. || একই কাজ আবার। এবার i হলো ২। || +y, i=2
+> Third plate, and i becomes 3. Now 3 is not less than 3, so the loop stops. || তৃতীয় প্লেট, i হলো ৩। ৩ তো ৩-এর কম নয়, তাই লুপ থামল। || +z, i=3, g:"Enough!|ব্যস!"
+? What told Grandma when to stop? || দাদি কীভাবে বুঝলেন যে থামতে হবে?
+! i Yes. The counter i is checked before every round. || ঠিক। প্রতিবার শুরুর আগে i দেখা হয়।
+x x The fish is the work, not the counter. || মাছ হলো কাজ, গোনার জিনিস নয়।
+x c The plate waits. It does not decide. || প্লেট অপেক্ষা করে, সিদ্ধান্ত নেয় না।
+CODE ch1_table.c
+TERM loop | লুপ | Lines that run again and again while a condition is true. | শর্ত সত্য থাকা পর্যন্ত যে লাইনগুলো বারবার চলে।
+TERM for | ফর | A loop with start, test and change on one line. | শুরু, পরীক্ষা আর বদল এক লাইনে লেখা লুপ।
+TERM condition | শর্ত | A question whose answer is true or false. | যে প্রশ্নের উত্তর সত্য বা মিথ্যা।
+TERM loop body | লুপের ভেতরের অংশ | The lines that are repeated. | যে লাইনগুলো বারবার চলে।
+
+## 1.4 Names for fixed numbers · স্থির সংখ্যার নাম
+EN: Some numbers never change while the program runs, like the bus fare or 7 days in a week. Give such a number a name with `#define`. Then the program is easy to read, and to change the number you edit one line only.
+BN: কিছু সংখ্যা প্রোগ্রাম চলার সময় বদলায় না, যেমন বাস ভাড়া বা সপ্তাহের ৭ দিন। `#define` দিয়ে তার একটা নাম দিন। তখন পড়তে সুবিধা, আর সংখ্যা বদলাতে হলে শুধু এক জায়গায় বদলালেই চলে।
+TECH: Settings such as `MAX_USERS` or `BUFFER_SIZE` sit at the top of real C files, so that nobody has to hunt for a bare 4096 in a thousand lines. || আসল সি ফাইলের ওপরে `MAX_USERS`, `BUFFER_SIZE`-এর মতো নাম থাকে, যাতে হাজার লাইনের মধ্যে ৪০৯৬ খুঁজতে না হয়।
+WARN: Putting `=` or `;` in the line. Write `#define FARE 15`, not `#define FARE = 15;`. || লাইনে `=` বা `;` দেওয়া। লিখুন `#define FARE 15`, `#define FARE = 15;` নয়।
+@ m man 1b Conductor|কন্ডাক্টর; s sign 3a =FARE_15 board|বোর্ড; a card 3b =FARE ticket|টিকিট; b card 4b =FARE ticket|টিকিট; c card 5b =FARE ticket|টিকিট
+> The fare is written once, on the board. Every ticket just says FARE. || ভাড়া একবারই লেখা আছে, বোর্ডে। প্রতিটা টিকিটে শুধু লেখা FARE। || m:"See the board.|বোর্ড দেখুন।"
+> When a ticket is printed, FARE is replaced by the number on the board. || টিকিট ছাপার সময় FARE-এর জায়গায় বোর্ডের সংখ্যা বসে। || a=15, b=15, c=15
+> The fare goes up. He changes only the board. || ভাড়া বাড়ল। বদলালেন শুধু বোর্ডটা। || s=FARE_20
+> At the next printing, every ticket is right again. || পরের ছাপায় সব টিকিট নিজে থেকেই ঠিক। || a=20, b=20, c=20
+? The fare changes tomorrow. What must he edit? || কাল ভাড়া বদলাবে। কোনটা বদলাতে হবে?
+! s Yes. One place to change, and everything follows. || ঠিক। এক জায়গায় বদলালেই সব ঠিক হয়ে যায়।
+x b Changing tickets one by one is how mistakes are born. || একটা একটা টিকিট বদলাতে গেলেই ভুল হয়।
+x m No need to change the conductor! || কন্ডাক্টর বদলানোর দরকার নেই!
+CODE ch1_fare.c
+TERM symbolic constant | প্রতীকী ধ্রুবক | A name that stands for a fixed value. | স্থির মানের বদলে লেখা নাম।
+TERM #define | ডিফাইন | The line that gives such a name. The name is replaced before compiling. | যে লাইনে নামটা দেওয়া হয়। কম্পাইলের আগেই নামের জায়গায় মান বসে।
+TERM magic number | জাদু সংখ্যা | A bare number in code that nobody can explain. | কোডের মধ্যে লেখা সংখ্যা, যার মানে কেউ জানে না।
+
+## 1.5 Reading and writing characters · অক্ষর পড়া ও লেখা
+EN: To C, everything you type is a line of single characters, one behind the other. `getchar` takes the next one and `putchar` shows one. When nothing is left, `getchar` gives a special signal called EOF, "end of file".
+BN: সি-র কাছে আপনার টাইপ করা সবকিছু হলো একটার পর একটা অক্ষরের লাইন। `getchar` পরের অক্ষরটা নেয়, `putchar` একটা অক্ষর দেখায়। আর কিছু না থাকলে `getchar` একটা বিশেষ সংকেত দেয়, নাম EOF, মানে "ফাইল শেষ"।
+TECH: Tools like `cat` and `grep` work this way: they read a stream to its end, piece by piece. That is why they can handle a file bigger than the computer's memory. || `cat` আর `grep`-এর মতো টুল এভাবেই কাজ করে: একটু একটু করে শেষ পর্যন্ত পড়ে। তাই মেমরির চেয়ে বড় ফাইলও সামলাতে পারে।
+WARN: Keeping the result of `getchar` in a `char`. Use `int`, because EOF is not a character and may not fit. || `getchar`-এর ফল `char`-এ রাখা। `int` ব্যবহার করুন, কারণ EOF কোনো অক্ষর নয়, `char`-এ নাও আঁটতে পারে।
+@ a card 2a =H first|প্রথম; b card 3a =i second|দ্বিতীয়; e card 4a =EOF #f9c9bd end|শেষ; g guard 1b getchar; s tv 5b screen|পর্দা
+> Characters wait in a queue. The last card is the end signal, EOF. || অক্ষরগুলো লাইনে দাঁড়িয়ে। শেষ কার্ডটা শেষের সংকেত, EOF। || g:"One at a time, please.|একজন একজন করে আসুন।"
+> getchar lets H through, and putchar shows it. || getchar H-কে ছাড়ল, putchar সেটা দেখাল। || a>3b, s=H
+> Then i. Always one at a time. || তারপর i। সবসময় একজন করে। || -a, b>3b, s=Hi
+> Now EOF arrives. That is no letter. It means: stop reading. || এবার এলো EOF। এটা অক্ষর নয়, এর মানে: পড়া শেষ। || -b, e>3b, g:"Nobody left.|আর কেউ নেই।"
+? Which card must not be printed? || কোন কার্ডটা ছাপানো যাবে না?
+! e Yes. EOF is a signal, not a letter. || ঠিক। EOF একটা সংকেত, অক্ষর নয়।
+x s The screen shows only real letters. || পর্দায় শুধু আসল অক্ষর আসে।
+CODE ch1_copy.c <Hi!\n
+TERM getchar | গেটক্যার | Takes the next typed character, or EOF. | টাইপ করা পরের অক্ষরটা নেয়, না থাকলে EOF।
+TERM putchar | পুটক্যার | Shows one character. | একটা অক্ষর দেখায়।
+TERM EOF | ইওএফ | The signal "no more input". | "আর কিছু নেই", এই সংকেত।
+TERM text stream | টেক্সট স্ট্রিম | Characters coming one after another, in lines. | একটার পর একটা আসা অক্ষরের ধারা।
+
+## 1.5.4 Counting letters, lines and words · অক্ষর, লাইন ও শব্দ গোনা
+EN: Once you can read one character at a time, counting is easy. Add 1 for each character. Add 1 to the lines when you see `\n`. For words you must remember one thing: "Am I inside a word or outside?"
+BN: একটা একটা করে অক্ষর পড়তে পারলে গোনা সহজ। প্রতি অক্ষরে ১ যোগ। `\n` দেখলে লাইনে ১ যোগ। শব্দ গুনতে একটা কথা মনে রাখতে হয়: "আমি এখন শব্দের ভেতরে, না বাইরে?"
+TECH: The word count in an editor, and the Unix tool `wc`, both keep this inside-or-outside note. Programmers call it a state. || এডিটরের শব্দ গণনা আর ইউনিক্সের `wc`, দুটোই এই ভেতরে-বাইরে মনে রাখে। প্রোগ্রামাররা একে বলে স্টেট।
+WARN: Counting spaces instead of words. Two spaces together would give one word too many. || শব্দের বদলে ফাঁকা গোনা। পাশাপাশি দুটো ফাঁকা থাকলে একটা শব্দ বেশি গোনা হবে।
+@ w woman 1b Counter|গণনাকারী; a card 2a =ek letters|অক্ষর; b card 3a =_ space|ফাঁকা; c card 4a =cup letters|অক্ষর; s sign 3b =OUT where am I?|কোথায় আছি?; n tin 5b =0 words|শব্দ
+> At the start we are outside any word. The count is 0. || শুরুতে আমরা কোনো শব্দের ভেতরে নেই। গোনা ০। || w:"Outside.|বাইরে।"
+> A letter arrives while we are outside: a new word begins. Count 1. || বাইরে থাকতে অক্ষর এলো: নতুন শব্দ শুরু। গোনা ১। || *a, s=IN, n=1
+> A space. The word is over. We are outside again. || ফাঁকা এলো। শব্দ শেষ। আবার বাইরে। || *b, s=OUT
+> Letters again, so another word. The count is 2. || আবার অক্ষর, মানে আরেকটা শব্দ। গোনা ২। || *c, s=IN, n=2
+? Which one remembers whether we are inside a word? || শব্দের ভেতরে আছি কি না, কে মনে রাখে?
+! s Yes. This small note is the state. || ঠিক। এই ছোট নোটটাই স্টেট।
+x n This tin only holds the count. || এই কৌটায় শুধু গোনা থাকে।
+x b A space ends a word, but remembers nothing. || ফাঁকা শব্দ শেষ করে, কিন্তু কিছু মনে রাখে না।
+CODE ch1_wordcount.c <ek cup\n
+TERM counter | গণক | A variable that grows by one each time. | যে ভ্যারিয়েবল প্রতিবার এক করে বাড়ে।
+TERM state | স্টেট | A small note of what is going on right now. | এখন কী অবস্থা, তার ছোট নোট।
+TERM ++ | এক বাড়ানো | Adds one to a variable: `n++`. | ভ্যারিয়েবলে এক যোগ করে: `n++`।
+TERM character constant | অক্ষর ধ্রুবক | One character in single quotes, like `'A'`. It is really a small number. | একক কোটেশনে এক অক্ষর, যেমন `'A'`। আসলে এটা একটা ছোট সংখ্যা।
+
+## 1.6 Arrays · অ্যারে
+EN: An array is a row of boxes with one name. Each box has a number, starting from 0. So `days[0]` is the first box. With a loop you can visit them all.
+BN: অ্যারে হলো এক নামের একসারি ঘর। প্রতিটা ঘরের নম্বর আছে, শুরু ০ থেকে। তাই `days[0]` মানে প্রথম ঘর। লুপ দিয়ে সব ঘরে যাওয়া যায়।
+TECH: Sound is a long array of numbers, usually 44,100 or 48,000 for every second. A volume button multiplies each of them. || শব্দ আসলে সংখ্যার লম্বা অ্যারে, সাধারণত প্রতি সেকেন্ডে ৪৪,১০০ বা ৪৮,০০০টা। ভলিউম বাড়ানো মানে প্রতিটাকে গুণ করা।
+WARN: Using a box that does not exist. An array of 3 has boxes 0, 1 and 2. C will not stop you from touching box 3, and strange things happen. || যে ঘর নেই সেখানে যাওয়া। ৩ ঘরের অ্যারেতে আছে ০, ১, ২। ৩ নম্বরে গেলে সি থামাবে না, কিন্তু উল্টোপাল্টা হবে।
+@ w woman 1b Milk seller|দুধওয়ালি; a cell 2b =0 milk[0]; b cell 3b =0 milk[1]; c cell 4b =0 milk[2]; ~k jug 2a milk|দুধ
+> Three boxes in a row, one name: milk. The numbers start from 0. || পাশাপাশি তিন ঘর, নাম একটাই: milk। নম্বর শুরু ০ থেকে। || w:"Box 0 is the first.|০ নম্বরই প্রথম।"
+> On the first day she writes 5 litres in milk[0]. || প্রথম দিন milk[0]-এ লিখল ৫ লিটার। || +k, a=5
+> Then milk[1] gets 7. || তারপর milk[1]-এ ৭। || k>3a, b=7
+> And milk[2], the third box, gets 6. || আর তৃতীয় ঘর milk[2]-এ ৬। || k>4a, c=6
+? Tap the first box of the array. || অ্যারের প্রথম ঘরটা ছুঁয়ে দেখান।
+! a Yes. The first box is number 0. || ঠিক। প্রথম ঘরের নম্বর ০।
+x b This is number 1, so it is the second box. || এটা ১ নম্বর, মানে দ্বিতীয় ঘর।
+x c This is number 2, the third and last. || এটা ২ নম্বর, মানে তৃতীয় ও শেষ।
+CODE ch1_milk.c
+TERM array | অ্যারে | Many values of one type, side by side, under one name. | এক ধরনের অনেক মান, পাশাপাশি, এক নামে।
+TERM index | ইনডেক্স | The number of a box, starting from 0. | ঘরের নম্বর, শুরু ০ থেকে।
+TERM element | উপাদান | One box of an array. | অ্যারের একটা ঘর।
+
+## 1.7 Functions · ফাংশন
+EN: A function is a helper with one job. You give it something, it works, and it hands back an answer. You do not need to know how it works inside. Once written, you can call it as many times as you like.
+BN: ফাংশন হলো এক কাজের সাহায্যকারী। আপনি কিছু দেন, সে কাজ করে, উত্তর ফেরত দেয়। ভেতরে কীভাবে করে, তা না জানলেও চলে। একবার লিখলে যতবার খুশি ডাকা যায়।
+TECH: When a shop app adds tax in ten places, there is one function `add_tax`. When the tax rule changes, one function is corrected and all ten places are right. || দোকানের অ্যাপে দশ জায়গায় ভ্যাট যোগ হলেও ফাংশন একটাই, `add_tax`। নিয়ম বদলালে একটা ফাংশন ঠিক করলেই দশ জায়গা ঠিক।
+WARN: Forgetting `return`. The function does the work, but no proper answer comes back. || `return` ভুলে যাওয়া। ফাংশন কাজ করে, কিন্তু ঠিক উত্তর ফেরত আসে না।
+@ m man 1b main|মেইন; p card 2b =4 gives|দেয়; f cook 4b square()|square(); ~r card 3b =16 answer|উত্তর
+> main needs the square of 4. It does not work it out alone. || main-এর দরকার ৪-এর বর্গ। সে নিজে করে না। || m:"square, please take 4.|square, ৪ নাও।"
+> The value 4 goes to the helper. This is the argument. || মান ৪ গেল সাহায্যকারীর কাছে। এটাই আর্গুমেন্ট। || p>4a
+> square works alone: 4 times 4. || square একা কাজ করে: ৪ গুণ ৪। || -p, *f, f:"4 x 4|৪ x ৪"
+> return sends 16 back, and main goes on from where it waited. || return ১৬ ফেরত পাঠায়, main যেখানে থেমেছিল সেখান থেকে চলে। || r>2b, m:"Thank you!|ধন্যবাদ!"
+? Which card is the return value? || কোন কার্ডটা ফেরত আসা মান?
+! r Yes. return carried 16 back to main. || ঠিক। return ১৬-কে main-এ ফেরত এনেছে।
+x f This is the function, the helper itself. || এটা ফাংশন, মানে সাহায্যকারী নিজে।
+x m This is main, the one who asked. || এটা main, যে কাজটা চেয়েছিল।
+CODE ch1_square.c
+TERM function | ফাংশন | A named piece of work that you can call. | নাম দেওয়া একটা কাজ, যেটা ডাকা যায়।
+TERM argument | আর্গুমেন্ট | The value you give when you call. | ডাকার সময় যে মান দেন।
+TERM parameter | প্যারামিটার | The name the function uses for that value. | ফাংশনের ভেতরে সেই মানের নাম।
+TERM return value | ফেরত মান | The answer that comes back. | যে উত্তর ফেরত আসে।
+TERM prototype | প্রোটোটাইপ | A one-line notice at the top: name, what goes in, what comes back. | ওপরে এক লাইনের নোটিশ: নাম, কী ঢুকবে, কী ফিরবে।
+
+## 1.8 Call by value · কপি দেওয়া
+EN: When you pass a variable to a function, the function gets a copy. It can write on the copy or tear it up, and your own variable stays as it was.
+BN: ফাংশনে ভ্যারিয়েবল দিলে সে পায় একটা ফটোকপি। কপিতে সে দাগ দিক বা ছিঁড়ে ফেলুক, আপনার আসলটা যেমন ছিল তেমনই থাকে।
+TECH: This makes programs safer: a function that prints a bank balance cannot change the balance by accident. When a function must change your value, you give it the address (chapter 5). || এতে প্রোগ্রাম নিরাপদ থাকে: ব্যালান্স দেখানোর ফাংশন ভুল করে ব্যালান্স বদলাতে পারে না। বদলানোর দরকার হলে ঠিকানা দিতে হয় (অধ্যায় ৫)।
+WARN: Expecting `add_ten(x)` to change `x`. It does not. Write `x = add_ten(x);`. || `add_ten(x)` লিখলেই `x` বদলাবে ভাবা। বদলায় না। লিখুন `x = add_ten(x);`।
+@ m man 1b main|মেইন; o card 2b =5 #d9efe2 original|আসল; ~c card 3b =5 copy|ফটোকপি; f woman 5b function|ফাংশন
+> main has a paper. The function asks for it. || main-এর কাছে একটা কাগজ। ফাংশন সেটা চাইল। || f:"May I have it?|দেবেন?"
+> C makes a photocopy. The original does not move. || সি একটা ফটোকপি করে। আসলটা নড়ে না। || +c
+> Only the copy goes to the function. || ফাংশনের কাছে যায় শুধু কপি। || c>4b
+> She adds 10 on the copy. The original still says 5. || সে কপিতে ১০ যোগ করল। আসলে কিন্তু এখনো ৫। || c=15, *o, m:"Mine is safe.|আমারটা ঠিক আছে।"
+? The function changed something. Which paper is different now? || ফাংশন কিছু বদলেছে। কোন কাগজটা বদলাল?
+! c Yes. Only the copy changed. || ঠিক। বদলেছে শুধু কপি।
+x o The original never left main. || আসলটা main-এর কাছ থেকে নড়েইনি।
+CODE ch1_copyvalue.c
+TERM call by value | কল বাই ভ্যালু | The function receives a copy of the value. | ফাংশন মানের একটা কপি পায়।
+TERM local variable | লোকাল ভ্যারিয়েবল | A variable that lives inside one function only. | যে ভ্যারিয়েবল শুধু এক ফাংশনের ভেতরে থাকে।
+
+## 1.9 Text as an array · অক্ষরের অ্যারে
+EN: C has no special type for text. A word is an array of characters with a hidden zero, `\0`, at the end. The zero says "the word stops here". So "cha" needs four boxes, not three.
+BN: লেখার জন্য সি-তে আলাদা কোনো ধরন নেই। একটা শব্দ হলো অক্ষরের অ্যারে, শেষে লুকানো একটা শূন্য, `\0`। শূন্যটা বলে "শব্দ এখানেই শেষ"। তাই "cha" রাখতে তিন নয়, চারটা ঘর লাগে।
+TECH: Many famous security holes came from copying long text into a short array. The extra letters spill over into other data. This is called a buffer overflow. || অনেক বিখ্যাত নিরাপত্তা ত্রুটি এসেছে ছোট অ্যারেতে লম্বা লেখা কপি করা থেকে। বাড়তি অক্ষর উপচে অন্য তথ্যের ওপর পড়ে। এর নাম বাফার ওভারফ্লো।
+WARN: Forgetting the extra box for `\0`. `char w[3] = "cha";` has no room for the end mark. || `\0`-এর জন্য বাড়তি ঘর না রাখা। `char w[3] = "cha";` লিখলে শেষ চিহ্নের জায়গা থাকে না।
+@ a cell 1b =c word[0]; b cell 2b =h word[1]; c cell 3b =a word[2]; z cell 4b =\0 word[3]; g guard 1a reader|পাঠক
+> Four boxes hold the word cha: three letters and one zero. || চার ঘরে আছে cha: তিনটা অক্ষর আর একটা শূন্য। || g:"Where does it end?|শেষ কোথায়?"
+> The reader goes box by box: c, h... || পাঠক ঘর ধরে ধরে যায়: c, h... || g>2a, *a, *b
+> ...then a. How does he know that no more letters follow? || ...তারপর a। আর অক্ষর নেই, সে জানবে কীভাবে? || g>3a, *c
+> He finds \0. That is the stop sign. || সে পেল \0। এটাই থামার চিহ্ন। || g>4a, *z, g:"Stop. The word is over.|থামো। শব্দ শেষ।"
+? Which box tells the reader to stop? || কোন ঘরটা পাঠককে থামতে বলে?
+! z Yes. Every string ends with \0. || ঠিক। প্রতিটা স্ট্রিং শেষ হয় \0 দিয়ে।
+x c a is just the last letter. || a শুধু শেষ অক্ষর।
+x a c is the first letter. || c হলো প্রথম অক্ষর।
+CODE ch1_length.c
+TERM string | স্ট্রিং | Text: an array of characters ending with `\0`. | লেখা: অক্ষরের অ্যারে, শেষে `\0`।
+TERM \0 (null character) | নাল অক্ষর | The hidden zero that marks the end of a string. | স্ট্রিংয়ের শেষ বোঝানো লুকানো শূন্য।
+TERM buffer overflow | বাফার ওভারফ্লো | Writing past the end of an array. | অ্যারের সীমা পেরিয়ে লেখা।
+
+## 1.10 Shared variables and scope · সবার ভ্যারিয়েবল ও স্কোপ
+EN: A variable made inside a function is private: other functions can't see it, and it is gone when the function ends. A variable made outside all functions is shared. Everyone can read it and change it, and it stays until the program ends.
+BN: ফাংশনের ভেতরে বানানো ভ্যারিয়েবল নিজের: অন্যরা দেখে না, ফাংশন শেষ হলে সেটাও শেষ। সব ফাংশনের বাইরে বানানো ভ্যারিয়েবল সবার। সবাই পড়তে ও বদলাতে পারে, প্রোগ্রাম শেষ হওয়া পর্যন্ত থাকে।
+TECH: Shared variables look easy, but in a big program it becomes hard to know who changed one. So programmers use few of them, mostly for things like settings. || সবার ভ্যারিয়েবল সহজ মনে হয়, কিন্তু বড় প্রোগ্রামে কে বদলাল তা বোঝা কঠিন। তাই এগুলো কম ব্যবহার করা হয়, বেশিরভাগ সেটিংয়ের জন্য।
+@ b board 3a =0 shared board|সবার বোর্ড; r man 1b Rafi|রাফি; d diary 2b his diary|নিজের ডায়েরি; m woman #2f7d5b 5b Mitu|মিতু; e diary 4b her diary|নিজের ডায়েরি
+> The board hangs in the yard, for everybody. Each person also has a private diary. || উঠানের বোর্ডটা সবার। আর প্রত্যেকের আছে নিজের ডায়েরি। || r:"I write in my diary.|আমি আমার ডায়েরিতে লিখি।"
+> Rafi writes on the board. Mitu can see it too. || রাফি বোর্ডে লিখল। মিতুও দেখতে পায়। || b=5, *b
+> Mitu can change it as well. || মিতু সেটা বদলাতেও পারে। || b=8, m:"Now it is 8.|এখন ৮।"
+> But she cannot read Rafi's diary. She does not even know what is in it. || কিন্তু রাফির ডায়েরি সে পড়তে পারে না। ভেতরে কী আছে, জানেও না। || *d
+? Which one can both of them change? || দুজনেই কোনটা বদলাতে পারে?
+! b Yes. It is outside both rooms, like an external variable. || ঠিক। এটা দুই ঘরের বাইরে, এক্সটার্নাল ভ্যারিয়েবলের মতো।
+x d That one is private to Rafi. || এটা শুধু রাফির।
+x e That one is private to Mitu. || এটা শুধু মিতুর।
+CODE ch1_shared.c
+TERM external (global) variable | এক্সটার্নাল (গ্লোবাল) ভ্যারিয়েবল | Made outside all functions. All of them can use it. | সব ফাংশনের বাইরে বানানো। সবাই ব্যবহার করতে পারে।
+TERM automatic variable | অটোমেটিক ভ্যারিয়েবল | Made when a function starts, gone when it ends. | ফাংশন শুরু হলে তৈরি, শেষ হলে নেই।
+TERM scope | স্কোপ | The part of the program where a name can be used. | প্রোগ্রামের যতটুকু জায়গায় একটা নাম চেনা যায়।
+TERM extern | এক্সটার্ন | "This variable is made somewhere else." | "এই ভ্যারিয়েবল অন্য কোথাও বানানো আছে।"

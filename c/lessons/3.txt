@@ -1,0 +1,142 @@
+# 3 | Deciding and repeating | সিদ্ধান্ত নেওয়া ও বারবার করা
+How a program chooses a path, goes round again, and stops. || প্রোগ্রাম কীভাবে পথ বাছে, আবার ঘুরে আসে, আর থামে।
+
+## 3.1 Statements and blocks · স্টেটমেন্ট ও ব্লক
+EN: A statement is one instruction ending with `;`. Curly brackets `{ }` tie several statements into one bundle, called a block. Anywhere C expects one statement, you can give it a block.
+BN: স্টেটমেন্ট হলো `;` দিয়ে শেষ একটা নির্দেশ। কোঁকড়া বন্ধনী `{ }` কয়েকটা স্টেটমেন্টকে এক আঁটিতে বাঁধে, নাম ব্লক। সি যেখানে একটা স্টেটমেন্ট চায়, সেখানে একটা ব্লকও দেওয়া যায়।
+TECH: A serious Apple security bug in 2014, called "goto fail", came from one extra line under an `if` that had no brackets. || ২০১৪ সালে অ্যাপলের এক বড় নিরাপত্তা ত্রুটি "goto fail" এসেছিল বন্ধনী ছাড়া এক `if`-এর নিচে একটা বাড়তি লাইন থেকে।
+WARN: Indenting without brackets. C does not look at spaces. Only `{ }` makes a block. || বন্ধনী ছাড়া শুধু ভেতরে সরিয়ে লেখা। সি ফাঁকা জায়গা দেখে না। ব্লক হয় শুধু `{ }` দিয়ে।
+@ m woman 1b Mother|মা; a cloth 2a wash|ধোয়া; b sun 3a dry|শুকানো; c shirt 4a fold|ভাঁজ; ~k basket 4b block { }|ব্লক { }
+> Three small jobs, each one a statement. || তিনটা ছোট কাজ, প্রতিটা একটা স্টেটমেন্ট। || m:"Wash; dry; fold;|ধোও; শুকাও; ভাঁজ করো;"
+> Put them in one basket. Now they are one bundle. || এক ঝুড়িতে রাখো। এখন এক আঁটি। || +k
+> "If it is Friday, do the basket" now means all three jobs. || "শুক্রবার হলে ঝুড়ির কাজ করো" মানে এখন তিনটা কাজই। || *k, *a, *b, *c
+? What makes three jobs count as one? || তিনটা কাজকে একটা বানায় কে?
+! k Yes. The brackets { } are the basket. || ঠিক। { } বন্ধনীই সেই ঝুড়ি।
+x a This is only one of the statements. || এটা শুধু একটা স্টেটমেন্ট।
+CODE ch3_block.c
+TERM block (compound statement) | ব্লক | Statements tied together with `{ }`. | `{ }` দিয়ে বাঁধা কয়েকটা স্টেটমেন্ট।
+TERM expression statement | এক্সপ্রেশন স্টেটমেন্ট | An expression with `;` after it, like `n++;`. | শেষে `;` দেওয়া এক্সপ্রেশন, যেমন `n++;`।
+TERM null statement | খালি স্টেটমেন্ট | A lonely `;` that does nothing. | একলা `;`, যেটা কিছু করে না।
+
+## 3.2 if and else · যদি, নইলে
+EN: `if` asks a question. If the answer is yes, the next statement is done. `else` says what to do otherwise. Only one of the two paths is ever taken.
+BN: `if` একটা প্রশ্ন করে। উত্তর হ্যাঁ হলে পরের কাজটা হয়। `else` বলে, না হলে কী করবে। দুই পথের মধ্যে সবসময় একটাই নেওয়া হয়।
+TECH: Every "Your balance is too low" message is an `if`: `if (amount > balance) refuse(); else pay();` || "ব্যালান্স যথেষ্ট নেই" বার্তার পেছনে আছে `if`: `if (amount > balance) refuse(); else pay();`
+WARN: Two `if`s and one `else`. The `else` belongs to the nearest `if`. Use brackets to show what you mean. || দুটো `if`, একটা `else`। `else` যায় সবচেয়ে কাছের `if`-এর সঙ্গে। কী চান তা বন্ধনী দিয়ে দেখান।
+@ b child 1b Rafi|রাফি; q sign 3a =rain? question|প্রশ্ন; w cloud 5a sky|আকাশ; h house 3b home|বাড়ি; f tree 5b field|মাঠ
+> Rafi wants to play. The question: is it raining? || রাফি খেলতে চায়। প্রশ্ন: বৃষ্টি হচ্ছে? || b:"Where do I go?|কোথায় যাব?"
+> Yes, it is. Take the if path: stay at home. || হ্যাঁ, হচ্ছে। if-এর পথ: বাড়িতে থাকো। || *w, *h
+> The else path, the field, is not used today. || else-এর পথ, মাঠ, আজ নেওয়া হলো না। || b>2b
+? It stops raining tomorrow. Which path will else choose? || কাল বৃষ্টি নেই। else কোন পথ নেবে?
+! f Yes. When the question is false, else is done. || ঠিক। প্রশ্ন মিথ্যা হলে else হয়।
+x h This is the if path, for rain. || এটা if-এর পথ, বৃষ্টি হলে।
+CODE ch3_if.c
+TERM if | ইফ | Do something only when the condition is true. | শর্ত সত্য হলে তবেই কাজ করো।
+TERM else | এলস | What to do when it is false. | মিথ্যা হলে কী করবে।
+TERM dangling else | ঝুলন্ত else | The puzzle of which `if` an `else` belongs to. | `else` কোন `if`-এর, এই গোলমাল।
+
+## 3.3 A ladder of questions · প্রশ্নের সিঁড়ি
+EN: With `else if` you can ask one question after another. C goes down the ladder and stops at the first yes. The rest is skipped. A last `else` catches everything that is left.
+BN: `else if` দিয়ে একটার পর একটা প্রশ্ন করা যায়। সি সিঁড়ি ধরে নামে আর প্রথম হ্যাঁ-তেই থামে। বাকিগুলো বাদ। শেষে একটা `else` বাকি সবকিছু ধরে।
+TECH: Binary search is a ladder with three steps: too small, too big, or found. It finds one name among a million in about 20 questions. || বাইনারি সার্চ তিন ধাপের সিঁড়ি: ছোট, বড়, নাকি পেয়ে গেছি। দশ লাখ নামের মধ্যে একটা খুঁজতে লাগে প্রায় ২০টা প্রশ্ন।
+WARN: Wrong order. If you ask "more than 33?" before "more than 80?", nobody ever gets an A+. || ক্রমে ভুল। "৮০-র বেশি?"-র আগে "৩৩-এর বেশি?" জিজ্ঞেস করলে কেউ কখনো A+ পাবে না।
+@ t woman 1b Teacher|আপা; m card 1a =72 mark|নম্বর; a sign 2a =>=80? step 1|ধাপ ১; b sign 3a =>=70? step 2|ধাপ ২; c sign 4a =>=33? step 3|ধাপ ৩; ~r medal 3b grade A|গ্রেড A
+> 72 marks. The teacher goes down the ladder. || ৭২ নম্বর। আপা সিঁড়ি ধরে নামেন। 
+> 80 or more? No. Next. || ৮০ বা বেশি? না। পরেরটা। || *a
+> 70 or more? Yes. The grade is A, and she stops. || ৭০ বা বেশি? হ্যাঁ। গ্রেড A, এখানেই থামলেন। || *b, +r
+> The third question is never asked, although 72 is above 33 too. || তৃতীয় প্রশ্ন আর করাই হয় না, যদিও ৭২ তো ৩৩-এর চেয়েও বেশি। 
+? Which question was skipped? || কোন প্রশ্নটা বাদ গেল?
+! c Yes. After the first yes, the rest is skipped. || ঠিক। প্রথম হ্যাঁ-র পর বাকি সব বাদ।
+x a This one was asked, and the answer was no. || এটা জিজ্ঞেস করা হয়েছিল, উত্তর ছিল না।
+x b This one gave the answer. || এটাতেই উত্তর মিলেছে।
+CODE ch3_search.c
+TERM else-if | এলস-ইফ | One more question when the last one was false. | আগেরটা মিথ্যা হলে আরেকটা প্রশ্ন।
+TERM binary search | বাইনারি সার্চ | Finding something in a sorted list by halving it again and again. | সাজানো তালিকা বারবার অর্ধেক করে খোঁজা।
+
+## 3.4 switch: choosing by number · switch দিয়ে বাছাই
+EN: `switch` looks at one value and jumps to the matching `case`. `break` means "done, leave". If no case matches, `default` is used. It is tidier than a long ladder when you compare one thing with fixed values.
+BN: `switch` একটা মান দেখে সোজা মিলে যাওয়া `case`-এ চলে যায়। `break` মানে "শেষ, বেরোও"। কোনোটা না মিললে `default`। একটা জিনিসকে নির্দিষ্ট কয়েকটা মানের সঙ্গে মেলাতে লম্বা সিঁড়ির চেয়ে এটা গোছানো।
+TECH: "Press 1 for Bangla, 2 for English" in a phone menu is a `switch` on the key you pressed. || ফোনের মেনুতে "বাংলার জন্য ১, ইংরেজির জন্য ২", এটা চাপা বোতামের ওপর `switch`।
+WARN: Forgetting `break`. C then runs on into the next case. This is called fall through. || `break` ভুলে যাওয়া। তখন সি পরের case-ও চালিয়ে যায়। একে বলে ফল থ্রু।
+@ l woman 1b Passenger|যাত্রী; p card 1a =2 pressed|চাপলেন; a door 2a 1: shop|1: দোকান; b door 3a 2: doctor|2: ডাক্তার; c door 4a 3: roof|3: ছাদ; d door #8492a2 5a default
+> She presses 2 in the lift. || লিফটে তিনি ২ চাপলেন। 
+> The lift does not stop at 1. It goes straight to case 2. || লিফট ১-এ থামে না। সোজা case 2-এ যায়। || *b
+> break: she gets out here. || break: তিনি এখানেই নামলেন। || l>3b
+> Without break, the lift would open the doors at 3 and default as well. || break না থাকলে ৩ আর default-এর দরজাও খুলত। || *c, *d
+? Somebody presses 9. Which door opens? || কেউ ৯ চাপল। কোন দরজা খুলবে?
+! d Yes. default is for everything without its own case. || ঠিক। যার নিজের case নেই, তার জন্য default।
+x a This is only for 1. || এটা শুধু ১-এর জন্য।
+x c This is only for 3. || এটা শুধু ৩-এর জন্য।
+CODE ch3_switch.c
+TERM switch | সুইচ | Jumps to the case that matches a value. | মান যেটার সঙ্গে মেলে, সেই case-এ যায়।
+TERM case | কেস | One possible value inside a `switch`. | `switch`-এর একটা সম্ভাব্য মান।
+TERM default | ডিফল্ট | Used when no case matches. | কোনো case না মিললে এটা।
+TERM fall through | ফল থ্রু | Running on into the next case because there is no `break`. | `break` না থাকায় পরের case-এ গড়িয়ে যাওয়া।
+
+## 3.5 while and for · while ও for
+EN: `while` asks first and then works, again and again, until the answer is no. `for` is the same loop with its start and its change written on the first line. Use `for` when you count, `while` when you wait for something to happen.
+BN: `while` আগে জিজ্ঞেস করে, তারপর কাজ করে, উত্তর না হওয়া পর্যন্ত বারবার। `for` একই লুপ, শুধু শুরু আর বদলটা প্রথম লাইনেই লেখা। গুনতে `for`, কোনো কিছুর অপেক্ষায় থাকলে `while`।
+TECH: A web server is a `while` loop that never ends: wait for a visitor, answer, wait again. || ওয়েব সার্ভার একটা `while` লুপ, যা শেষ হয় না: দর্শকের অপেক্ষা, উত্তর, আবার অপেক্ষা।
+WARN: Nothing changes inside the loop. Then the answer stays yes for ever: an endless loop. || লুপের ভেতরে কিছুই না বদলানো। তখন উত্তর চিরকাল হ্যাঁ: অন্তহীন লুপ।
+@ w woman 1b Rina|রিনা; p pump 3b tap|কল; t tin 4b =0 bucket: litres|বালতি: লিটার; s sign 3a =<_3? full?|ভরেছে?
+> while the bucket has less than 3 litres, pump. || বালতিতে ৩ লিটারের কম থাকা পর্যন্ত পাম্প করো। || w:"0 is less than 3.|০ তো ৩-এর কম।"
+> One push: 1 litre. She asks again. || এক চাপ: ১ লিটার। আবার প্রশ্ন। || t=1, *s
+> Again: 2. She asks again. || আবার: ২। আবার প্রশ্ন। || t=2, *s
+> 3 litres. Is 3 less than 3? No. She stops. || ৩ লিটার। ৩ কি ৩-এর কম? না। থামল। || t=3, w:"Done.|হয়ে গেছে।"
+? What must change in each round, so that the loop can end? || লুপ যাতে শেষ হয়, প্রতিবার কোনটা বদলাতেই হবে?
+! t Yes. The water rises, so one day the answer is no. || ঠিক। পানি বাড়ে, তাই একসময় উত্তর হয় না।
+x s The question stays the same. || প্রশ্নটা একই থাকে।
+x w She only does the work. || সে শুধু কাজটা করে।
+CODE ch3_loops.c
+TERM while | হোয়াইল | Ask, work, ask again. | প্রশ্ন, কাজ, আবার প্রশ্ন।
+TERM infinite loop | অন্তহীন লুপ | A loop that never ends, sometimes on purpose: `for (;;)`. | যে লুপ শেষ হয় না, কখনো ইচ্ছে করেই: `for (;;)`।
+TERM iteration | এক পাক | One round of a loop. | লুপের একবার ঘোরা।
+TERM comma operator | কমা অপারেটর | Does two things where C expects one, as in `i++, j--`. | এক জায়গায় দুটো কাজ, যেমন `i++, j--`।
+
+## 3.6 do-while: work first, ask later · আগে কাজ, পরে প্রশ্ন
+EN: `do ... while` does the work once and only then asks whether to go on. So it always runs at least one time.
+BN: `do ... while` আগে একবার কাজ করে, তারপর জিজ্ঞেস করে আবার করবে কি না। তাই অন্তত একবার চলবেই।
+TECH: A menu is shown at least once: `do { show_menu(); read_choice(); } while (choice != QUIT);` || মেনু অন্তত একবার দেখাতেই হয়: `do { show_menu(); read_choice(); } while (choice != QUIT);`
+WARN: Forgetting the `;` after `while (...)` at the end of a do-while. Here it is needed. || do-while-এর শেষে `while (...)`-এর পর `;` ভুলে যাওয়া। এখানে এটা লাগে।
+@ c cook 1b Cook|রাঁধুনি; p pot 3b curry|তরকারি; s bowl 4b taste|চাখা; q sign 4a =plain? ask: too plain?|প্রশ্ন: পানসে?; ~z salt 3a salt|লবণ
+> You can't judge a curry before tasting it. So: taste first. || না চেখে তরকারির বিচার হয় না। তাই আগে চাখা। || c:"One spoon.|এক চামচ।"
+> Then ask: is it too plain? Yes. Add salt. || তারপর প্রশ্ন: পানসে? হ্যাঁ। লবণ দাও। || *q, +z
+> Taste again, ask again. Now it is right. Stop. || আবার চাখো, আবার প্রশ্ন। এবার ঠিক। থামো। || *s, c:"Perfect.|দারুণ।"
+? What happens at least once, whatever the answer is? || উত্তর যা-ই হোক, কোনটা অন্তত একবার হবেই?
+! s Yes. do comes before the question. || ঠিক। do প্রশ্নের আগে।
+x z Salt is added only if the answer is yes. || লবণ পড়ে উত্তর হ্যাঁ হলে।
+CODE ch3_dowhile.c
+TERM do-while | ডু-হোয়াইল | A loop that works first and asks at the end. | যে লুপ আগে কাজ করে, শেষে প্রশ্ন করে।
+
+## 3.7 break and continue · break ও continue
+EN: `break` jumps out of the loop at once. `continue` skips the rest of this round and goes on with the next one.
+BN: `break` সঙ্গে সঙ্গে লুপ থেকে বের করে দেয়। `continue` এই পাকের বাকিটা বাদ দিয়ে পরের পাকে যায়।
+TECH: Reading a file of orders: an empty line means `continue`, the line "END" means `break`. || অর্ডারের ফাইল পড়া: খালি লাইন হলে `continue`, "END" লাইন এলে `break`।
+WARN: Expecting `break` to leave two loops. It leaves only the innermost one. || `break` দিয়ে দুটো লুপ থেকে বেরোনোর আশা। বেরোয় শুধু সবচেয়ে ভেতরেরটা থেকে।
+@ w woman 1b Mother|মা; a mango 2a good|ভালো; b mango 3a rotten|পচা; c mango 4a good|ভালো; d no 5a snake!|সাপ!; k basket 3b basket|ঝুড়ি; n tin 4b =0 taken|নেওয়া
+> She goes along the row of mangoes. The first is good: take it. || তিনি আমের সারি ধরে যান। প্রথমটা ভালো: নিলেন। || *a, n=1
+> This one is rotten. continue: skip it and go to the next. || এটা পচা। continue: বাদ দিয়ে পরেরটায়। || *b, w:"Not this one.|এটা না।"
+> Good again. Take it. || আবার ভালো। নিলেন। || *c, n=2
+> A snake! break: leave the whole row, now. || সাপ! break: পুরো সারি ছেড়ে চলে যাও, এখনই। || *d, w:"Run!|পালাও!"
+? Which one made her skip only one mango? || কোনটার জন্য শুধু একটা আম বাদ গেল?
+! b Yes. That is continue. || ঠিক। এটাই continue।
+x d That was break: everything stopped. || এটা ছিল break: সব থেমে গেল।
+CODE ch3_break.c
+TERM break | ব্রেক | Leave the loop or `switch` now. | এখনই লুপ বা `switch` ছাড়ো।
+TERM continue | কন্টিনিউ | Skip to the next round. | পরের পাকে চলে যাও।
+
+## 3.8 goto and labels · goto ও লেবেল
+EN: `goto` jumps straight to a named place in the same function. It can make a program hard to follow, so use it rarely. Its best use is leaving several loops at once, or going to one clean-up place when something fails.
+BN: `goto` একই ফাংশনের নাম দেওয়া একটা জায়গায় সোজা লাফ দেয়। এতে প্রোগ্রাম বোঝা কঠিন হয়, তাই খুব কম ব্যবহার করুন। সবচেয়ে কাজে লাগে একসঙ্গে কয়েকটা লুপ ছাড়তে, বা কিছু ভুল হলে গুছিয়ে বেরোনোর এক জায়গায় যেতে।
+TECH: Linux kernel code uses `goto out;` a lot, for one reason: every error path ends at the same clean-up lines. || লিনাক্স কার্নেলে `goto out;` অনেক আছে, এক কারণে: সব ভুলের পথ শেষ হয় একই পরিষ্কারের লাইনে।
+WARN: Using `goto` to jump back and forth. A loop says the same thing much more clearly. || `goto` দিয়ে এদিক-ওদিক লাফানো। লুপ দিয়ে একই কথা অনেক পরিষ্কার বলা যায়।
+@ m child 1b Rafi|রাফি; a door 2a room 1|ঘর ১; b door 3a room 2|ঘর ২; k key 3b key|চাবি; e house #2f7d5b 5b label found:|লেবেল found:
+> Rafi looks for the key: room by room, shelf by shelf. Two loops. || রাফি চাবি খোঁজে: ঘরে ঘরে, তাকে তাকে। দুটো লুপ। || m:"Not in room 1.|ঘর ১-এ নেই।"
+> There it is, on a shelf in room 2! || এই তো, ঘর ২-এর তাকে! || *k, *b
+> break would leave only the shelves. goto found leaves everything at once. || break শুধু তাক থেকে বের করত। goto found এক লাফে সব থেকে। || m>4b, *e
+? Where does goto found land? || goto found কোথায় গিয়ে নামে?
+! e Yes. At the label with that name. || ঠিক। ওই নামের লেবেলে।
+x a That is just one of the loops. || এটা লুপের একটা অংশ।
+CODE ch3_goto.c
+TERM goto | গোটু | Jump to a label in the same function. | একই ফাংশনের এক লেবেলে লাফ।
+TERM label | লেবেল | A name with a colon that marks a place, like `found:`. | কোলনসহ নাম, যা একটা জায়গা চিহ্নিত করে, যেমন `found:`।

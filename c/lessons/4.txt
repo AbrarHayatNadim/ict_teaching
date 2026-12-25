@@ -1,0 +1,198 @@
+# 4 | Functions and bigger programs | ফাংশন ও বড় প্রোগ্রাম
+Cutting a big job into small helpers, sharing between files, and what the preprocessor does before compiling. || বড় কাজকে ছোট সাহায্যকারীতে ভাগ করা, ফাইলের মধ্যে ভাগাভাগি, আর কম্পাইলের আগে প্রিপ্রসেসরের কাজ।
+
+## 4.1 Why we cut work into functions · কাজ ভাগ করা কেন
+EN: A big job is easier as small jobs with names. Each function does one thing, can be tested alone, and can be used again. `main` then reads like a short story: get a line, look for the word, show it.
+BN: বড় কাজ সহজ হয় নাম দেওয়া ছোট ছোট কাজে ভাগ করলে। প্রতিটা ফাংশন এক কাজ করে, আলাদা পরীক্ষা করা যায়, আবার ব্যবহারও করা যায়। তখন `main` পড়তে ছোট গল্পের মতো লাগে: লাইন নাও, শব্দ খোঁজো, দেখাও।
+TECH: Searching inside a chat works like this example: one function gives the next message, another checks whether your word is in it. || চ্যাটে খোঁজাও এই উদাহরণের মতো: এক ফাংশন পরের মেসেজ দেয়, আরেকটা দেখে আপনার শব্দ তাতে আছে কি না।
+WARN: One giant function of 300 lines. If you can't say its job in one short sentence, cut it. || ৩০০ লাইনের এক বিশাল ফাংশন। এক ছোট বাক্যে তার কাজ বলতে না পারলে ভাগ করুন।
+@ m man 1a main|মেইন; a woman 3a next_line|লাইন আনে; b man #2f7d5b 4a find|খোঁজে; c woman #7a55a5 5a show|দেখায়; p slip 1b line|লাইন
+> A wedding needs many hands. main only gives the orders. || বিয়েবাড়িতে অনেক হাত লাগে। main শুধু নির্দেশ দেয়। 
+> next_line brings one line of text. || next_line এক লাইন লেখা আনে। || p>3b, a:"Here it is.|এই নিন।"
+> find checks: is the word in it? || find দেখে: শব্দটা এতে আছে? || p>4b, b:"Yes, at place 6.|আছে, ৬ নম্বর ঘরে।"
+> show puts it on the screen. Each has one job. || show সেটা পর্দায় দেখায়। প্রত্যেকের একটা কাজ। || p>5b, *c
+? The search is wrong. Whom do you check? || খোঁজায় ভুল হচ্ছে। কাকে পরীক্ষা করবেন?
+! b Yes. Small functions make mistakes easy to find. || ঠিক। ছোট ফাংশনে ভুল খুঁজে পাওয়া সহজ।
+x c show only prints. || show শুধু ছাপে।
+x a next_line only brings the text. || next_line শুধু লেখা আনে।
+CODE ch4_find.c
+TERM function definition | ফাংশনের সংজ্ঞা | The function with its body: what it really does. | ফাংশনের পুরো অংশ: আসলে কী করে।
+TERM call | কল | Asking a function to do its job. | ফাংশনকে কাজটা করতে বলা।
+TERM void | ভয়েড | "Nothing": no value comes back, or no arguments go in. | "কিছু না": কিছু ফেরত আসে না, বা কিছু ঢোকে না।
+TERM source file | সোর্স ফাইল | A text file with C code, ending in `.c`. | সি কোডের ফাইল, শেষে `.c`।
+
+## 4.2 Functions that return other types · অন্য ধরনের ফেরত মান
+EN: A function can give back any kind of value: an `int`, a `double`, a character. Say the type before its name, and announce it at the top so that everyone who calls it knows what comes back.
+BN: ফাংশন যেকোনো ধরনের মান ফেরত দিতে পারে: `int`, `double`, অক্ষর। নামের আগে ধরন লিখুন, আর ওপরে ঘোষণা দিন, যাতে যে ডাকে সে জানে কী ফিরবে।
+TECH: Web forms send everything as text. A function like `atof` or `strtod` turns the text "49.50" into the number 49.5 before any calculation. || ওয়েব ফর্ম সবকিছু লেখা হিসেবে পাঠায়। হিসাবের আগে `atof` বা `strtod`-এর মতো ফাংশন "49.50" লেখাকে ৪৯.৫ সংখ্যা বানায়।
+WARN: Calling a function without announcing it. Old C guessed that it returns `int`, and the answer was nonsense. Modern compilers refuse. || ঘোষণা না দিয়ে ফাংশন ডাকা। পুরোনো সি ধরে নিত `int` ফেরে, তখন উত্তর হতো ভুল। এখনকার কম্পাইলার আটকে দেয়।
+@ m man 1b main|মেইন; p card 2a ="3.5" text|লেখা; f mill 3b to_number|to_number; ~r tin 5b =3.5 double
+> The customer wrote 3.5 on a slip. It is text, not a number yet. || গ্রাহক কাগজে লিখেছেন 3.5। এটা এখনো লেখা, সংখ্যা নয়। || m:"I can't add text.|লেখা যোগ করা যায় না।"
+> It goes into the function to_number. || এটা যায় to_number ফাংশনে। || p>3a, *f
+> A double comes out. Now we can calculate. || বেরোয় একটা double। এবার হিসাব চলবে। || -p, +r, *r
+? What kind of thing came back from the function? || ফাংশন থেকে কী ফিরল?
+! r Yes. A number of type double. || ঠিক। double ধরনের একটা সংখ্যা।
+x f That is the function itself. || এটা ফাংশন নিজে।
+CODE ch4_number.c
+TERM return type | ফেরত মানের ধরন | The type written before the function's name. | ফাংশনের নামের আগে লেখা ধরন।
+TERM atof, atoi | এটুএফ, এটুআই | Library functions that turn text into a number. | লেখা থেকে সংখ্যা বানানোর লাইব্রেরি ফাংশন।
+
+## 4.3 Sharing through external variables: a stack · সবার ভ্যারিয়েবল দিয়ে স্ট্যাক
+EN: Sometimes a few functions must work on the same data. Then the data can live outside them. A good example is a stack: a pile where you put things on top (`push`) and take from the top (`pop`). The last one in is the first one out.
+BN: কখনো কয়েকটা ফাংশনকে একই তথ্যে কাজ করতে হয়। তখন তথ্য থাকে তাদের বাইরে। ভালো উদাহরণ স্ট্যাক: একটা গাদা, যার ওপরে রাখা যায় (`push`) আর ওপর থেকে নেওয়া যায় (`pop`)। যে শেষে ঢোকে, সে আগে বেরোয়।
+TECH: The Undo button is a stack. Your last change is on top, so it is undone first. || Undo বোতাম একটা স্ট্যাক। শেষ বদলটা ওপরে থাকে, তাই সেটাই আগে ফেরে।
+WARN: Popping from an empty stack. Always check that something is there. || খালি স্ট্যাক থেকে তোলা। আগে দেখে নিন কিছু আছে কি না।
+@ g woman 1b push and pop|রাখা ও তোলা; a card 2b =3 bottom|নিচে; ~b card 3b =4 on top|ওপরে; ~p card 4b =+ sign|চিহ্ন; ~r card 5b =7 result|ফল
+> A calculator that reads 3 4 +. First push 3 on the pile. || ক্যালকুলেটর পড়ে 3 4 +। আগে ৩ গাদায় রাখো। || g:"push 3|৩ রাখো"
+> push 4. It lies on top of 3. || ৪ রাখো। এটা ৩-এর ওপরে। || +b, g:"push 4|৪ রাখো"
+> + comes: pop two, first 4 and then 3. || + এলো: দুটো তোলো, আগে ৪, পরে ৩। || +p, *a, *b
+> Add them and push the answer, 7. || যোগ করে উত্তর ৭ রাখো। || -a, -b, -p, +r
+? On the pile 3, 4, 7 with 7 put on last, which comes out first? Tap the number put on last. || গাদায় সবার শেষে যেটা রাখা হয়েছে, সেটাই আগে বেরোয়। কোনটা শেষে রাখা হয়েছে?
+! r Yes. Last in, first out. || ঠিক। শেষে ঢুকে আগে বেরোয়।
+x g She works with the pile, but is not on it. || সে গাদা নিয়ে কাজ করে, গাদায় নেই।
+CODE ch4_stack.c
+TERM stack | স্ট্যাক | A pile: last in, first out. | গাদা: যে শেষে ঢোকে, সে আগে বেরোয়।
+TERM push, pop | পুশ, পপ | Put on top, take from the top. | ওপরে রাখা, ওপর থেকে তোলা।
+TERM reverse Polish notation | রিভার্স পোলিশ | Writing `3 4 +` instead of `3 + 4`. No brackets needed. | `3 + 4`-এর বদলে `3 4 +` লেখা। বন্ধনী লাগে না।
+
+## 4.4 Where a name is known · নাম কতদূর চেনা যায়
+EN: The scope of a name is the part of the program that can use it. A name made inside a function is known only there. A name made outside is known from that line to the end of the file. `extern` lets another file use it too.
+BN: নামের স্কোপ হলো প্রোগ্রামের যতটুকু জায়গায় সেটা ব্যবহার করা যায়। ফাংশনের ভেতরে বানানো নাম শুধু সেখানেই চেনা। বাইরে বানানো নাম সেই লাইন থেকে ফাইলের শেষ পর্যন্ত। `extern` দিয়ে অন্য ফাইলও ব্যবহার করতে পারে।
+TECH: If two parts of a program both have a private variable called `count`, nothing goes wrong. Small scope means that people can work side by side. || প্রোগ্রামের দুই অংশেই নিজের `count` থাকলে কোনো সমস্যা নেই। স্কোপ ছোট হলে অনেকে পাশাপাশি কাজ করতে পারে।
+WARN: Giving a local variable the same name as a shared one. The local one hides it, and your change goes to the wrong place. || সবার ভ্যারিয়েবলের নামেই লোকাল ভ্যারিয়েবল বানানো। লোকালটা ওটাকে ঢেকে দেয়, বদল যায় ভুল জায়গায়।
+@ h house 1a Rafi's home|রাফির বাড়ি; j house #2b6ca3 5a Mitu's home|মিতুর বাড়ি; a child 1b "Khoka"|"খোকা"; b child #2f7d5b 5b "Khoka"|"খোকা"; m man 3b Mayor|চেয়ারম্যান
+> Two homes, and in each a boy who is called Khoka. No confusion. || দুই বাড়ি, দুটোতেই একজন খোকা। কোনো গোলমাল নেই। 
+> Inside Rafi's home, "Khoka" means this boy only. || রাফির বাড়িতে "খোকা" মানে শুধু এই ছেলে। || *h, *a
+> In the other home it means the other one. || অন্য বাড়িতে মানে অন্যজন। || *j, *b
+> But "the Mayor" is known in every home. He is outside them all. || কিন্তু "চেয়ারম্যান" সব বাড়িতেই চেনা। তিনি সবার বাইরে। || *m, m:"Everybody knows me.|আমাকে সবাই চেনে।"
+? Who is like an external variable? || এক্সটার্নাল ভ্যারিয়েবলের মতো কে?
+! m Yes. Known everywhere. || ঠিক। সব জায়গায় চেনা।
+x a Known in one home only, like a local variable. || শুধু এক বাড়িতে চেনা, লোকাল ভ্যারিয়েবলের মতো।
+CODE ch4_scope.c
+TERM scope rules | স্কোপের নিয়ম | Where each name can be seen. | কোন নাম কোথায় দেখা যায়।
+TERM declaration and definition | ঘোষণা ও সংজ্ঞা | "It exists" versus "here it is made". A thing is made only once. | "এটা আছে" আর "এখানে বানানো হলো"। বানানো হয় একবারই।
+
+## 4.5 Header files · হেডার ফাইল
+EN: When a program has many files, they share a notice board: a header file ending in `.h`. It lists what is available: the functions, their arguments and the shared names. Each `.c` file reads it with `#include`.
+BN: প্রোগ্রামে অনেক ফাইল থাকলে তারা একটা নোটিশ বোর্ড ভাগ করে: হেডার ফাইল, শেষে `.h`। তাতে লেখা থাকে কী কী পাওয়া যায়: ফাংশন, তাদের আর্গুমেন্ট, সবার নাম। প্রতিটা `.c` ফাইল `#include` দিয়ে সেটা পড়ে।
+TECH: When you use a library such as zlib or SQLite, you include its header. You see what you can call, without seeing how it works inside. || zlib বা SQLite-এর মতো লাইব্রেরি ব্যবহার করলে তার হেডার নেন। কী কী ডাকা যায় দেখেন, ভেতরে কীভাবে হয় তা নয়।
+WARN: Putting whole functions into a header. Two files include it, the function is made twice, and the linker complains. || হেডারে পুরো ফাংশন লেখা। দুই ফাইল নিলে ফাংশন দুবার তৈরি হয়, লিংকার আপত্তি করে।
+@ b board 3a =area() calc.h|calc.h; m man 1b main.c; a cook 5b area.c; ~r card 3b =20 answer|উত্তর
+> The board calc.h says: "area takes two numbers and gives one back." || calc.h বোর্ডে লেখা: "area দুটো সংখ্যা নেয়, একটা ফেরত দেয়।" 
+> main.c reads the board and knows how to ask. || main.c বোর্ড পড়ে জানল কীভাবে চাইতে হবে। || *b, m:"area(4, 5), please.|area(4, 5) দিন।"
+> area.c does the real work, in another file. || আসল কাজ করে area.c, আলাদা ফাইলে। || a:"4 x 5|৪ x ৫", *a
+> The linker joined the two files, so the answer arrives. || লিংকার দুই ফাইল জুড়ে দিয়েছে, তাই উত্তর পৌঁছায়। || +r
+? What do both files read, so that they agree? || দুই ফাইল কী পড়ে, যাতে মিল থাকে?
+! b Yes. The header is the shared notice. || ঠিক। হেডারই সবার নোটিশ।
+x a This file does the work. || এই ফাইল কাজটা করে।
+x r This is only the result. || এটা শুধু ফল।
+CODE* ch4_header.c
+TERM header file | হেডার ফাইল | A `.h` file with the notices that several files share. | `.h` ফাইল, যাতে কয়েক ফাইলের সবার নোটিশ থাকে।
+TERM linker | লিংকার | Joins the compiled pieces into one program. | কম্পাইল করা টুকরোগুলো জুড়ে এক প্রোগ্রাম বানায়।
+TERM library | লাইব্রেরি | Ready-made functions that you can use. | আগে থেকে তৈরি ফাংশন, যা আপনি ব্যবহার করতে পারেন।
+
+## 4.6 static: private and remembering · static: নিজের, আর মনে রাখে
+EN: `static` has two uses. On a name outside functions it means "private to this file". On a variable inside a function it means "do not forget": the value stays from one call to the next.
+BN: `static`-এর দুই কাজ। ফাংশনের বাইরের নামে মানে "শুধু এই ফাইলের"। ফাংশনের ভেতরের ভ্যারিয়েবলে মানে "ভুলো না": এক ডাক থেকে পরের ডাক পর্যন্ত মান থেকে যায়।
+TECH: A function that gives out order numbers needs to remember the last one. A `static int` inside it does that, and no other code can touch it. || অর্ডার নম্বর দেওয়ার ফাংশনকে শেষ নম্বরটা মনে রাখতে হয়। ভেতরে একটা `static int` সেটা করে, অন্য কেউ হাত দিতে পারে না।
+WARN: Thinking `static int n = 0;` runs at every call. It is set once, at the very beginning. || প্রতি ডাকে `static int n = 0;` আবার চলে ভাবা। এটা শুধু একবার, একদম শুরুতে হয়।
+@ a man 1b forgetful helper|ভুলোমনা; x tin 2b =0 n; b woman #2f7d5b 4b helper with static|static যার আছে; y tin 5b =0 static n
+> Two helpers count visitors. Both start at 0. || দুজন অতিথি গোনে। দুজনেই শুরু করে ০ থেকে। 
+> First visitor: both say 1. || প্রথম অতিথি: দুজনেই বলে ১। || x=1, y=1
+> The visit is over. The first one's tin is emptied. The static one keeps its value. || অতিথি গেল। প্রথমজনের কৌটা খালি হয়ে গেল। static-এর মান থেকে গেল। || x=0, *y
+> Second visitor: one says 1 again, the other says 2. || দ্বিতীয় অতিথি: একজন আবার বলে ১, অন্যজন বলে ২। || x=1, y=2, b:"I remember.|আমার মনে আছে।"
+? Which tin remembers between calls? || এক ডাক থেকে আরেক ডাক পর্যন্ত কোনটা মনে রাখে?
+! y Yes. static keeps its value. || ঠিক। static মান ধরে রাখে।
+x x An ordinary local variable is new each time. || সাধারণ লোকাল ভ্যারিয়েবল প্রতিবার নতুন।
+CODE ch4_static.c
+TERM static | স্ট্যাটিক | Private to a file, or remembering between calls. | ফাইলের নিজস্ব, অথবা ডাকের মাঝে মনে রাখা।
+TERM information hiding | তথ্য আড়াল করা | Showing others only what they need. | অন্যদের শুধু দরকারিটুকু দেখানো।
+
+## 4.7 register · register
+EN: `register` is a hint: "I will use this variable very often, please keep it close at hand." The compiler may ignore it. Modern compilers choose better than we do, so you will rarely write it.
+BN: `register` একটা ইঙ্গিত: "এই ভ্যারিয়েবল খুব বেশি লাগবে, হাতের কাছে রাখো।" কম্পাইলার না-ও মানতে পারে। এখনকার কম্পাইলার আমাদের চেয়ে ভালো বাছে, তাই এটা প্রায় লিখতেই হয় না।
+TECH: A processor has only a handful of registers but billions of bytes of memory. Choosing what stays in the registers is one of the main jobs of a compiler. || প্রসেসরে রেজিস্টার থাকে হাতে গোনা, মেমরি থাকে শত কোটি বাইট। রেজিস্টারে কী থাকবে, তা বাছা কম্পাইলারের বড় কাজগুলোর একটা।
+WARN: Asking for its address. `&n` is not allowed when `n` is `register`. || এর ঠিকানা চাওয়া। `n` যদি `register` হয়, `&n` চলে না।
+@ c cook 1b Cook|রাঁধুনি; s salt 2b in the hand|হাতের কাছে; r cupboard 5b far cupboard|দূরের আলমারি; k card 5a =spice rarely used|কম লাগে
+> Salt is needed every minute. It stays beside the stove. || লবণ লাগে প্রতি মিনিটে। থাকে চুলার পাশে। || *s, c:"Always near me.|সবসময় কাছে।"
+> A spice used once a year lives in the far cupboard. || বছরে একবার লাগে এমন মসলা থাকে দূরের আলমারিতে। || *k, *r
+> There is little room beside the stove. The cook decides what stays. || চুলার পাশে জায়গা অল্প। কী থাকবে, ঠিক করে রাঁধুনি। || c:"I know best.|আমিই ভালো জানি।"
+? Which one is like a register variable? || register ভ্যারিয়েবলের মতো কোনটা?
+! s Yes. Used all the time, kept close. || ঠিক। সবসময় লাগে, তাই কাছে।
+x k Rarely used, so memory is fine for it. || কম লাগে, তাই মেমরিতে থাকলেই চলে।
+CODE ch4_register.c
+TERM register | রেজিস্টার | A very fast place inside the processor, and a hint to use it. | প্রসেসরের ভেতরের খুব দ্রুত জায়গা, আর সেটা ব্যবহারের ইঙ্গিত।
+
+## 4.8 Blocks inside blocks · ব্লকের ভেতরে ব্লক
+EN: You can make a variable inside any `{ }`. It exists only until the closing bracket. If it has the same name as one outside, the inner one is used inside, and the outer one waits unchanged.
+BN: যেকোনো `{ }`-এর ভেতরে ভ্যারিয়েবল বানানো যায়। শেষ বন্ধনী পর্যন্তই তার জীবন। বাইরে একই নামের কেউ থাকলে ভেতরে ভেতরেরটাই ব্যবহার হয়, বাইরেরটা যেমন ছিল তেমনই থাকে।
+TECH: `for (int i = 0; ...)` uses this: `i` is born with the loop and gone after it, so the next loop can have its own `i`. || `for (int i = 0; ...)` এটাই করে: লুপের সঙ্গে `i`-এর জন্ম, লুপ শেষে শেষ, তাই পরের লুপের নিজের `i` থাকতে পারে।
+WARN: Using the same name twice on purpose. It is legal, but the reader will be confused. || ইচ্ছে করে একই নাম দুবার দেওয়া। নিয়মে চলে, কিন্তু যে পড়বে সে গুলিয়ে ফেলবে।
+@ h house 4a outer room|বাইরের ঘর; x tin 2a =5 x outside|বাইরের x; ~d door 3b inner room { }|ভেতরের ঘর { }; ~y tin 4b =9 x inside|ভেতরের x; m woman 1b reader|পাঠক
+> In the outer room there is a tin called x, with 5 in it. || বাইরের ঘরে x নামের কৌটা, ভেতরে ৫। || m:"x is 5.|x হলো ৫।"
+> She goes into an inner room. It has its own tin x: 9. || তিনি ভেতরের ঘরে গেলেন। সেখানে নিজের x কৌটা: ৯। || +d, +y, m>2b, *y
+> Inside, "x" means 9. The outer x is only hidden, not changed. || ভেতরে "x" মানে ৯। বাইরের x ঢাকা পড়েছে, বদলায়নি। || *x
+> She comes out. The inner tin is gone, and x is 5 again. || তিনি বেরিয়ে এলেন। ভেতরের কৌটা নেই, x আবার ৫। || -y, -d, m>1b, m:"5 again.|আবার ৫।"
+? After the inner room, which x is left? || ভেতরের ঘরের পর কোন x রইল?
+! x Yes. The outer one, still 5. || ঠিক। বাইরেরটা, এখনো ৫।
+x h That is the room, not the variable. || এটা ঘর, ভ্যারিয়েবল নয়।
+CODE ch4_nested.c
+TERM block structure | ব্লকের গঠন | Variables can be made in any block and live only there. | যেকোনো ব্লকে ভ্যারিয়েবল বানানো যায়, থাকে শুধু সেখানেই।
+TERM shadowing | ঢেকে ফেলা | An inner name hiding an outer one. | ভেতরের নাম বাইরের একই নামকে ঢেকে দেওয়া।
+
+## 4.9 First values · প্রথম মান
+EN: External and `static` variables start at 0 by themselves. Ordinary local variables start with rubbish, so give them a value. An array can be filled with a list, and C counts the boxes for you if you leave the size out.
+BN: এক্সটার্নাল আর `static` ভ্যারিয়েবল নিজে থেকেই ০ দিয়ে শুরু হয়। সাধারণ লোকাল ভ্যারিয়েবলে থাকে আবর্জনা, তাই মান দিন। অ্যারে একটা তালিকা দিয়ে ভরা যায়, মাপ না লিখলে সি নিজেই ঘর গুনে নেয়।
+TECH: Reading memory that was never set is a real security risk: it may still hold someone else's password. Tools like Valgrind look for it. || মান না দেওয়া মেমরি পড়া সত্যিই নিরাপত্তার ঝুঁকি: সেখানে অন্যের পাসওয়ার্ড পড়ে থাকতে পারে। Valgrind-এর মতো টুল এটা খোঁজে।
+WARN: Giving fewer values than boxes and expecting rubbish. The rest becomes 0: `int a[5] = {1, 2};` ends with three zeros. || ঘরের চেয়ে কম মান দিলে বাকিতে আবর্জনা ভাবা। বাকিগুলো হয় ০: `int a[5] = {1, 2};`-এর শেষে তিনটা শূন্য।
+@ m woman 1b Mother|মা; a tin 2b =0 shared|সবার; b tin 3b =? local|লোকাল; c cell 2a =31 days[0]; d cell 3a =28 days[1]; e cell 4a =0 days[2]
+> A shared tin is washed before use: 0. || সবার কৌটা আগে থেকেই ধোয়া: ০। || *a
+> A local tin comes with old leftovers: ? || লোকাল কৌটায় পুরোনো কিছু লেগে আছে: ? || *b
+> An array with a list: two values given, so the third box becomes 0. || তালিকা দেওয়া অ্যারে: দুটো মান দেওয়া, তাই তৃতীয় ঘর ০। || *c, *d, *e
+? Which tin must you fill yourself before using it? || ব্যবহারের আগে কোনটা নিজে ভরতেই হবে?
+! b Yes. A local variable starts with rubbish. || ঠিক। লোকাল ভ্যারিয়েবলে শুরুতে আবর্জনা।
+x a This one starts at 0. || এটা ০ দিয়ে শুরু।
+x e C filled this with 0. || এটা সি নিজেই ০ দিয়ে ভরেছে।
+CODE ch4_init.c
+TERM initializer | ইনিশিয়ালাইজার | The value or list after `=` in a declaration. | ঘোষণায় `=`-এর পরের মান বা তালিকা।
+TERM zero initialization | শূন্য দিয়ে শুরু | External and static variables start at 0. | এক্সটার্নাল ও স্ট্যাটিক ভ্যারিয়েবল ০ দিয়ে শুরু হয়।
+
+## 4.10 Recursion · রিকার্শন
+EN: A function may call itself with a smaller job. Each call waits for the one below. At the smallest job it stops, and the answers travel back up. Without that smallest job it would never end.
+BN: ফাংশন ছোট একটা কাজ দিয়ে নিজেকেই ডাকতে পারে। প্রতিটা ডাক নিচেরটার জন্য অপেক্ষা করে। সবচেয়ে ছোট কাজে গিয়ে থামে, তারপর উত্তর ওপরে উঠে আসে। সেই ছোট কাজটা না থাকলে কখনো শেষ হতো না।
+TECH: Counting the size of a folder is recursion: add the files, and for each folder inside, do the same again. || ফোল্ডারের মাপ বের করা রিকার্শন: ফাইলগুলো যোগ করো, আর ভেতরের প্রতিটা ফোল্ডারে আবার একই কাজ।
+WARN: No stopping point. The calls pile up until memory for them runs out: stack overflow. || থামার জায়গা না রাখা। ডাক জমতে জমতে জায়গা শেষ হয়ে যায়: স্ট্যাক ওভারফ্লো।
+@ a man 1a Rafi: 3!|রাফি: ৩!; b woman 2a Mitu: 2!|মিতু: ২!; c child 3a Joy: 1!|জয়: ১!; ~z card 3b =1 ; ~y card 2b =2 ; ~x card 1b =6 
+> What is 3 x 2 x 1? Rafi asks Mitu for the smaller part, 2 x 1. || ৩ x ২ x ১ কত? রাফি মিতুকে জিজ্ঞেস করে ছোট অংশটা, ২ x ১। || a:"Mitu, how much is 2!?|মিতু, ২! কত?", a->b
+> Mitu asks Joy for an even smaller one: 1. || মিতু জয়কে জিজ্ঞেস করে আরও ছোটটা: ১। || b:"Joy, and 1!?|জয়, ১! কত?", b->c
+> Joy knows this without asking: 1. This is the stopping point. || জয় কাউকে না জিজ্ঞেস করেই জানে: ১। এটাই থামার জায়গা। || +z, c:"It is 1.|এটা ১।"
+> Back up: Mitu says 2 x 1 = 2, and Rafi says 3 x 2 = 6. || এবার ওপরে: মিতু বলে ২ x ১ = ২, রাফি বলে ৩ x ২ = ৬। || +y, +x, a-/b, b-/c
+? Who stops the chain of questions? || প্রশ্নের শিকল কে থামায়?
+! c Yes. The smallest case needs no further call. || ঠিক। সবচেয়ে ছোট কাজে আর ডাকতে হয় না।
+x a Rafi started it. || রাফি শুরু করেছিল।
+x b Mitu had to ask again. || মিতুকেও জিজ্ঞেস করতে হয়েছে।
+CODE ch4_recursion.c
+TERM recursion | রিকার্শন | A function that calls itself with a smaller job. | যে ফাংশন ছোট কাজ দিয়ে নিজেকেই ডাকে।
+TERM base case | থামার শর্ত | The smallest job, answered directly. | সবচেয়ে ছোট কাজ, যার উত্তর সোজা জানা।
+TERM call stack | কল স্ট্যাক | The pile of functions that are waiting for an answer. | উত্তরের অপেক্ষায় থাকা ফাংশনের গাদা।
+
+## 4.11 The preprocessor · প্রিপ্রসেসর
+EN: Before the compiler reads your file, a helper goes over it. Lines starting with `#` are for him. `#include` pastes in another file. `#define` replaces words. `#if` and `#ifdef` keep some lines and leave others out.
+BN: কম্পাইলার ফাইল পড়ার আগে এক সাহায্যকারী সেটা দেখে নেয়। `#` দিয়ে শুরু লাইনগুলো তার জন্য। `#include` অন্য ফাইল এনে বসায়। `#define` শব্দ বদলায়। `#if` আর `#ifdef` কিছু লাইন রাখে, কিছু বাদ দেয়।
+TECH: One source can build for Windows and Linux: `#ifdef _WIN32` picks the lines for each system. || এক সোর্স থেকেই উইন্ডোজ আর লিনাক্সের প্রোগ্রাম হয়: `#ifdef _WIN32` একেক সিস্টেমের লাইন বেছে নেয়।
+WARN: Macros without brackets. With `#define SQUARE(x) x * x`, `SQUARE(2 + 1)` becomes `2 + 1 * 2 + 1`, which is 5, not 9. || বন্ধনী ছাড়া ম্যাক্রো। `#define SQUARE(x) x * x` লিখলে `SQUARE(2 + 1)` হয় `2 + 1 * 2 + 1`, মানে ৫, ৯ নয়।
+@ w woman 1b You|আপনি; s paper 2b your page|আপনার পাতা; p man #7a55a5 3b preprocessor|প্রিপ্রসেসর; ~a book 2a #include|#include; ~b card 3a =PI->3.14 #define; ~c no 4a #if 0; m mill 5b compiler|কম্পাইলার
+> You hand in your page. First the preparer takes it. || আপনি পাতা জমা দিলেন। আগে সেটা নেয় প্রস্তুতকারী। || p:"Lines with #? Mine.|# আছে? আমার কাজ।"
+> #include: he pastes a whole booklet at the top. || #include: ওপরে একটা পুরো পুস্তিকা জুড়ে দেয়। || +a
+> #define: every PI becomes 3.14. || #define: প্রতিটা PI হয়ে যায় 3.14। || +b
+> #if 0: these lines are crossed out. The clean page goes to the compiler. || #if 0: এই লাইনগুলো বাদ। পরিষ্কার পাতা যায় কম্পাইলারে। || +c, s>4b, *m
+? Who replaced PI by 3.14? || PI-র জায়গায় 3.14 বসাল কে?
+! p Yes. The preprocessor, before compiling. || ঠিক। প্রিপ্রসেসর, কম্পাইলের আগে।
+x m The compiler never sees the word PI. || কম্পাইলার PI শব্দটা দেখেই না।
+CODE ch4_macro.c
+TERM preprocessor | প্রিপ্রসেসর | Prepares the text before compiling. | কম্পাইলের আগে লেখা তৈরি করে দেয়।
+TERM #include | ইনক্লুড | Pastes another file here. | অন্য ফাইল এখানে এনে বসায়।
+TERM macro | ম্যাক্রো | A `#define` that is replaced in the text, sometimes with arguments. | লেখার মধ্যে বদলে যাওয়া `#define`, কখনো আর্গুমেন্টসহ।
+TERM conditional inclusion (#if, #ifdef) | শর্তসাপেক্ষ অংশ | Keeping or dropping lines before compiling. | কম্পাইলের আগে লাইন রাখা বা বাদ দেওয়া।
+TERM #undef | আনডেফ | Forgets a `#define`. | `#define` করা নাম ভুলিয়ে দেয়।
+TERM # and ## in macros | ম্যাক্রোর # ও ## | Turn an argument into text, or glue two names together. | আর্গুমেন্টকে লেখা বানায়, বা দুটো নাম জোড়া দেয়।

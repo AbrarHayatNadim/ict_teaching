@@ -1,0 +1,343 @@
+# A | Rule book, toolbox and history | নিয়মের বই, টুলের বাক্স ও ইতিহাস
+Appendix A is the exact rules, B is the library, C is what changed over time. Character tests (B2) are in lesson 7.8.1, maths (B4) in 7.8.6 and changing arguments (B7) in 7.3. || পরিশিষ্ট A হলো খুঁটিনাটি নিয়ম, B লাইব্রেরি, C কী কী বদলেছে। অক্ষর পরীক্ষা (B2) আছে পাঠ ৭.৮.১-এ, অঙ্ক (B4) ৭.৮.৬-এ, আর যত খুশি আর্গুমেন্ট (B7) ৭.৩-এ।
+
+## A2 The compiler reads in pieces: tokens · কম্পাইলার টুকরো করে পড়ে: টোকেন
+EN: Before it understands anything, the compiler cuts your program into tokens, as you cut a sentence into words. Spaces and comments only separate them. It always takes the longest piece that makes sense.
+BN: কিছু বোঝার আগে কম্পাইলার প্রোগ্রামকে টোকেনে ভাগ করে, যেমন আপনি বাক্যকে শব্দে ভাগ করেন। ফাঁকা জায়গা আর মন্তব্য শুধু আলাদা করে। সে সবসময় সবচেয়ে লম্বা অর্থপূর্ণ টুকরোটা নেয়।
+TECH: The colours in a code editor come from this step: keywords in one colour, texts in another, numbers in a third. || কোড এডিটরের রং আসে এই ধাপ থেকে: কিওয়ার্ড এক রঙে, লেখা আরেক রঙে, সংখ্যা তৃতীয় রঙে।
+WARN: Using a keyword as a name. `int for = 3;` is an error, because `for` belongs to the language. || কিওয়ার্ডকে নাম বানানো। `int for = 3;` ভুল, কারণ `for` ভাষার নিজের শব্দ।
+@ c woman 1b Compiler|কম্পাইলার; a card 1a =int keyword|কিওয়ার্ড; b card 2a =rice name|নাম; e card 3a == operator|অপারেটর; d card 4a =60 constant|ধ্রুবক; s card 5a =; end|শেষ
+> The line int rice = 60; arrives as one long row of letters. || int rice = 60; লাইনটা আসে অক্ষরের এক লম্বা সারি হয়ে। 
+> It is cut into five tokens. || এটা পাঁচ টোকেনে ভাগ হয়। || *a, *b, *e, *d, *s
+> int is a keyword: the language owns it. rice is a name you chose. || int কিওয়ার্ড: ভাষার নিজের। rice আপনার দেওয়া নাম। || *a, *b
+? Which token is a name that you chose? || কোন টোকেনটা আপনার দেওয়া নাম?
+! b Yes. An identifier. || ঠিক। আইডেন্টিফায়ার।
+x a int is a keyword. || int কিওয়ার্ড।
+x d 60 is a constant. || ৬০ ধ্রুবক।
+CODE chA_tokens.c
+TERM token | টোকেন | The smallest piece with a meaning. | অর্থ আছে এমন সবচেয়ে ছোট টুকরো।
+TERM keyword | কিওয়ার্ড | A word that belongs to the language, such as `if`. | ভাষার নিজের শব্দ, যেমন `if`।
+TERM identifier | আইডেন্টিফায়ার | A name you choose for a variable, function or type. | ভ্যারিয়েবল, ফাংশন বা ধরনের জন্য আপনার দেওয়া নাম।
+
+## A4 What a name carries: const and volatile · নামের সঙ্গে কী থাকে: const ও volatile
+EN: Every variable has a type, a lifetime and a place where it is known. Two extra words can be added. `const` means "I promise not to change this". `volatile` means "this may change by itself, so look again every time".
+BN: প্রতিটা ভ্যারিয়েবলের আছে ধরন, আয়ু, আর কোথায় চেনা যায় তার সীমা। আরও দুটো শব্দ যোগ করা যায়। `const` মানে "কথা দিলাম, বদলাব না"। `volatile` মানে "এটা নিজে নিজেই বদলাতে পারে, তাই প্রতিবার আবার দেখো"।
+TECH: In an Arduino the pin of a button is read through a `volatile` address, because a finger changes it and not the program. || আরডুইনোতে বোতামের পিন পড়া হয় `volatile` ঠিকানা দিয়ে, কারণ সেটা বদলায় আঙুল, প্রোগ্রাম নয়।
+WARN: `const char *p` and `char *const p` are different. In the first the text is fixed, in the second the pointer. || `const char *p` আর `char *const p` আলাদা। প্রথমটায় লেখা স্থির, দ্বিতীয়টায় পয়েন্টার।
+@ l lock 2a const; b sign 2b =24 hours in a day|দিনে ঘণ্টা; s sun 4a volatile; t sign #b0312a 4b =31 outside, degrees|বাইরের তাপ; m man 1b You|আপনি
+> 24 hours in a day. It will never change: const. || দিনে ২৪ ঘণ্টা। কখনো বদলাবে না: const। || *l, *b
+> The temperature outside changes, whether you do something or not. || বাইরের তাপমাত্রা বদলায়, আপনি কিছু করুন বা না করুন। || t=33, *s
+> So don't trust your memory. Look again each time: volatile. || তাই মনে রাখা মানে ভরসা নয়। প্রতিবার আবার দেখুন: volatile। || t=34, m:"Let me look again.|আবার দেখি।"
+? Which one must be looked at again every time? || কোনটা প্রতিবার আবার দেখতে হয়?
+! t Yes. It changes from outside. || ঠিক। এটা বাইরে থেকে বদলায়।
+x b 24 stays 24. || ২৪ তো ২৪-ই থাকে।
+CODE chA_const.c
+TERM const | কনস্ট | "I won't change this." The compiler watches over it. | "এটা বদলাব না।" কম্পাইলার পাহারা দেয়।
+TERM volatile | ভোলাটাইল | "This may change from outside. Read it again each time." | "বাইরে থেকে বদলাতে পারে। প্রতিবার আবার পড়ো।"
+TERM type qualifier | ধরনের বিশেষণ | The common name for `const` and `volatile`. | `const` আর `volatile`-এর সাধারণ নাম।
+
+## A5 Places and values: lvalue · জায়গা ও মান: lvalue
+EN: Some expressions name a place, like `x` or `a[2]`. You can put something in it. Others are only values, like `5` or `x + 1`. Only a place, called an lvalue, may stand on the left of `=`.
+BN: কিছু এক্সপ্রেশন একটা জায়গার নাম, যেমন `x` বা `a[2]`। সেখানে কিছু রাখা যায়। অন্যগুলো শুধু মান, যেমন `5` বা `x + 1`। `=`-এর বাঁয়ে শুধু জায়গা বসতে পারে, যার নাম lvalue।
+TECH: "lvalue required as left operand of assignment" is a common compiler message. It means: there is no place on the left. || "lvalue required as left operand of assignment" কম্পাইলারের পরিচিত বার্তা। মানে: বাঁ পাশে কোনো জায়গা নেই।
+WARN: Writing `x + 1 = 5;`. A sum is not a place, so nothing can be stored there. || `x + 1 = 5;` লেখা। যোগফল কোনো জায়গা নয়, তাই সেখানে কিছু রাখা যায় না।
+@ m man 1b You|আপনি; x tin 2b =7 x; a tin 3b =4 a[2]; v card 4b =5 just a value|শুধু মান; p card 1a =9 to put away|রাখার জন্য
+> x is a tin. You can put 9 into it. || x একটা কৌটা। এতে ৯ রাখা যায়। || p>2a, *x
+> a[2] is a tin too. Fine. || a[2]-ও কৌটা। ঠিক আছে। || x=9, p>3a, *a
+> 5 is only a number on paper. There is nowhere to put the 9. || ৫ শুধু কাগজে লেখা সংখ্যা। ৯ রাখার জায়গা নেই। || a=9, p>4a, *v
+? Which one may NOT stand on the left of = ? || কোনটা =-এর বাঁয়ে বসতে পারে না?
+! v Yes. A value is not a place. || ঠিক। মান কোনো জায়গা নয়।
+x x x is a place. || x একটা জায়গা।
+x a a[2] is a place. || a[2] একটা জায়গা।
+CODE chA_lvalue.c
+TERM lvalue | এলভ্যালু | An expression that names a place in memory. | যে এক্সপ্রেশন মেমরির একটা জায়গার নাম।
+TERM object | অবজেক্ট | In C: a named or borrowed place in memory. | সি-তে: মেমরির নাম দেওয়া বা ধার করা একটা জায়গা।
+
+## A6 Mixing kinds: which one wins · ধরন মেশালে কে জেতে
+EN: When two different kinds meet, C first turns the smaller one into the bigger one, and then calculates. `int` with `double` becomes `double`. The surprise is `unsigned`: a negative number beside it turns into a huge one.
+BN: দুই ধরন মিললে সি আগে ছোটটাকে বড়টার মতো বানায়, তারপর হিসাব করে। `int` আর `double` মিলে `double`। চমকটা `unsigned`-এ: পাশে ঋণাত্মক সংখ্যা থাকলে সেটা বিশাল হয়ে যায়।
+TECH: `if (i < strlen(s))` with `i = -1` is false, because strlen gives an unsigned type. Compilers warn about it with `-Wextra`. || `i = -1` হলে `if (i < strlen(s))` মিথ্যা, কারণ strlen দেয় unsigned ধরন। কম্পাইলার `-Wextra` দিলে সতর্ক করে।
+WARN: Putting a big value into a small type. `char c = 300;` keeps only the part that fits. || ছোট ধরনে বড় মান রাখা। `char c = 300;` শুধু যেটুকু ধরে, সেটুকু রাখে।
+@ a card 1a =3 int; b card 2a =0.5 double; m mill 3a +; r card 5a =? result|ফল; w woman 1b You|আপনি
+> 3 is an int, 0.5 is a double. They want to be added. || ৩ হলো int, ০.৫ হলো double। যোগ করতে হবে। || *a, *b
+> First the int becomes a double: 3.0. Nothing is lost. || আগে int হয় double: ৩.০। কিছুই হারায় না। || a=3.0
+> Now both are the same kind. The answer is a double: 3.5. || এখন দুটোই এক ধরনের। উত্তর double: ৩.৫। || r=3.5, *m
+? Which one was changed before adding? || যোগের আগে কোনটা বদলানো হলো?
+! a Yes. The smaller kind goes up to the bigger one. || ঠিক। ছোট ধরন বড়টার মতো হয়।
+x b The double stayed as it was. || double যেমন ছিল তেমনই।
+CODE chA_convert.c
+TERM usual arithmetic conversions | সাধারণ রূপান্তর | The rules for making two kinds equal before calculating. | হিসাবের আগে দুই ধরনকে এক করার নিয়ম।
+TERM integral promotion | ছোট থেকে int | `char` and `short` become `int` before calculating. | হিসাবের আগে `char` আর `short` হয়ে যায় `int`।
+TERM signed, unsigned | চিহ্নসহ, চিহ্ন ছাড়া | With or without negative numbers. | ঋণাত্মক সংখ্যা থাকবে কি না।
+
+## A7 Three kinds of "it depends" · তিন রকমের "নির্ভর করে"
+EN: C leaves some things open. The size of `int` is chosen by the machine, but it is written down. Which argument is worked out first is open and nobody promises it. And some things, such as reading outside an array, are forbidden: then anything at all may happen.
+BN: সি কিছু ব্যাপার খোলা রাখে। `int`-এর মাপ যন্ত্র ঠিক করে, তবে সেটা লেখা থাকে। কোন আর্গুমেন্ট আগে হিসাব হবে তা খোলা, কেউ কথা দেয় না। আর কিছু জিনিস নিষেধ, যেমন অ্যারের বাইরে পড়া: তখন যা খুশি হতে পারে।
+TECH: Many security holes in the news are the third kind. Tools such as `-fsanitize=undefined,address` find them while testing. || খবরে আসা অনেক নিরাপত্তার ফাঁক এই তৃতীয় ধরনের। টেস্টের সময় `-fsanitize=undefined,address` এগুলো ধরে।
+WARN: "It works on my computer" proves nothing for the third kind. || "আমার কম্পিউটারে তো চলে" কথাটা তৃতীয় ধরনের বেলায় কিছুই প্রমাণ করে না।
+@ a bus 1a size differs|মাপ আলাদা; b man 3a who boards first|কে আগে উঠবে; c lock 5a not allowed|নিষেধ; x sign 1b =written on ticket|টিকিটে লেখা; y sign 3b =open no promise|কথা নেই; z sign #b0312a 5b =danger! anything|যা খুশি
+> A bus has 40 or 60 seats. It differs, but you can read it on the ticket. || বাসে আসন ৪০ বা ৬০। আলাদা, কিন্তু টিকিটে লেখা থাকে। || *a, *x
+> Two people stand at the door. Who boards first? Either is fine, don't count on it. || দরজায় দুজন। কে আগে উঠবে? যে কেউ, এর ওপর ভরসা করবেন না। || *b, *y
+> A locked bridge. If you drive on anyway, nobody can say what will happen. || বন্ধ সেতু। তবু উঠলে কী হবে কেউ বলতে পারে না। || *c, *z
+? Reading a[10] in an array of 5 boxes. Which kind is it? || ৫ ঘরের অ্যারেতে a[10] পড়া। এটা কোন ধরন?
+! z Yes. Forbidden: undefined behaviour. || ঠিক। নিষেধ: অনির্ধারিত আচরণ।
+x x That is for things like the size of int. || এটা int-এর মাপের মতো ব্যাপারে।
+x y That is for things like the order of arguments. || এটা আর্গুমেন্টের ক্রমের মতো ব্যাপারে।
+CODE chA_depends.c
+TERM implementation-defined | যন্ত্র ঠিক করে | Differs, but must be written in the compiler's manual. | আলাদা হয়, তবে কম্পাইলারের বইয়ে লেখা থাকতে হয়।
+TERM unspecified | খোলা | One of several ways, nobody says which. | কয়েক উপায়ের একটা, কোনটা কেউ বলে না।
+TERM undefined behaviour | অনির্ধারিত আচরণ | Against the rules. Anything may happen. | নিয়মের বাইরে। যা খুশি হতে পারে।
+
+## A8 Types that are not finished yet · এখনো পুরো না হওয়া ধরন
+EN: You may tell the compiler "there is a struct called box" and give the details later, or never. Until then you can only have pointers to it. This is how a library hides its inside from its users.
+BN: কম্পাইলারকে বলা যায় "box নামে একটা struct আছে", বিস্তারিত পরে, বা কখনোই নয়। ততক্ষণ শুধু তার পয়েন্টার রাখা যায়। লাইব্রেরি এভাবেই ভেতরের জিনিস ব্যবহারকারীর কাছ থেকে লুকায়।
+TECH: The database SQLite gives you only an `sqlite3 *`. What is inside may change with every version, and your program still works. || SQLite ডেটাবেস আপনাকে দেয় শুধু `sqlite3 *`। ভেতরটা প্রতি সংস্করণে বদলাতে পারে, আপনার প্রোগ্রাম তবু চলে।
+WARN: Asking for `sizeof` of an unfinished type. The compiler doesn't know it yet. || পুরো না হওয়া ধরনের `sizeof` চাওয়া। কম্পাইলার তখনো জানে না।
+@ m woman 1b User|ব্যবহারকারী; k key 2b pointer|পয়েন্টার; b fridge 4b struct box; ~d sign 5a =? inside: hidden|ভেতর: লুকানো; ~s man 4a Library|লাইব্রেরি
+> "There is a box." More is not said. || "একটা box আছে।" এর বেশি বলা হয় না। || *b, +d
+> You receive a key to it: a pointer. || আপনি পান তার চাবি: একটা পয়েন্টার। || k->b, *k
+> Only the library knows the inside. You ask it to do the work. || ভেতরটা জানে শুধু লাইব্রেরি। কাজটা তাকে দিয়ে করান। || +s, s:"I'll open it.|আমি খুলছি।"
+? What do you hold in your hand? || আপনার হাতে কী থাকে?
+! k Yes. Only a pointer. || ঠিক। শুধু একটা পয়েন্টার।
+x b The box stays with the library. || বাক্স থাকে লাইব্রেরির কাছে।
+CODE chA_opaque.c
+TERM incomplete type | অসম্পূর্ণ ধরন | A type whose details are not known yet. | যে ধরনের বিস্তারিত এখনো জানা নেই।
+TERM opaque pointer | আড়াল করা পয়েন্টার | A pointer to something whose inside is hidden. | যার ভেতরটা লুকানো, তার পয়েন্টার।
+TERM abstract declarator | নাম ছাড়া ঘোষণা | A type without a name, as in `sizeof(int *)`. | নাম ছাড়া ধরন, যেমন `sizeof(int *)`-এ।
+
+## A9 All statements on one page · সব স্টেটমেন্ট এক পাতায়
+EN: C has only six families of statements: labels, expressions, blocks, choices, loops and jumps. If you know these six, you can read any C program.
+BN: সি-তে স্টেটমেন্টের পরিবার মাত্র ছয়টা: লেবেল, এক্সপ্রেশন, ব্লক, বাছাই, লুপ, লাফ। এই ছয়টা জানলে যেকোনো সি প্রোগ্রাম পড়া যায়।
+TECH: Java, JavaScript, C# and PHP took over the same families, nearly with the same words. || জাভা, জাভাস্ক্রিপ্ট, সি-শার্প, পিএইচপি একই পরিবার নিয়েছে, প্রায় একই শব্দে।
+WARN: A lonely `;` is a statement too, the empty one. After `while (...)` it makes a loop that does nothing. || একলা `;`-ও একটা স্টেটমেন্ট, খালিটা। `while (...)`-এর পরে বসলে লুপ কিছুই করে না।
+@ a card 1a =x=1; expression|এক্সপ্রেশন; b card 2a ={...} block|ব্লক; c card 3a =if choice|বাছাই; d card 4a =for loop|লুপ; e card 5a =return jump|লাফ; f card 5b =case: label|লেবেল; w woman 1b Reader|পাঠক
+> Expression: do one thing. x = 1; || এক্সপ্রেশন: একটা কাজ করো। x = 1; || *a
+> Block: several things tied together with { }. || ব্লক: কয়েকটা কাজ { } দিয়ে বাঁধা। || *b
+> Choice: if and switch. Loop: while, for, do. || বাছাই: if ও switch। লুপ: while, for, do। || *c, *d
+> Jump: return, break, continue, goto. Label: case, default, or a name for goto. || লাফ: return, break, continue, goto। লেবেল: case, default, বা goto-র নাম। || *e, *f
+? "Stir 10 times." Which family? || "১০ বার নাড়ো।" কোন পরিবার?
+! d Yes. A loop. || ঠিক। লুপ।
+x c A choice does something once or not at all. || বাছাই একবার করে, বা একেবারেই না।
+x e A jump goes somewhere else. || লাফ অন্য জায়গায় যায়।
+CODE chA_statements.c
+TERM statement | স্টেটমেন্ট | One complete instruction. | একটা পূর্ণ নির্দেশ।
+TERM compound statement (block) | ব্লক | Several statements between `{` and `}`. | `{` আর `}`-এর মাঝে কয়েকটা স্টেটমেন্ট।
+TERM null statement | খালি স্টেটমেন্ট | A lonely `;` that does nothing. | একলা `;`, যা কিছু করে না।
+
+## A11 Who knows whom: linkage · কে কাকে চেনে: লিংকেজ
+EN: Scope says where in a file a name is known. Linkage says whether other files mean the same thing by it. An ordinary function is known everywhere. With `static` it stays inside its own file.
+BN: স্কোপ বলে ফাইলের কোথায় নামটা চেনা। লিংকেজ বলে অন্য ফাইলও ওই নামে একই জিনিস বোঝে কি না। সাধারণ ফাংশন সবাই চেনে। `static` দিলে সেটা নিজের ফাইলের ভেতরেই থাকে।
+TECH: Two libraries may both have a helper called `check`. With `static` they don't disturb each other. Without it the linker says "multiple definition". || দুই লাইব্রেরিতেই `check` নামে সাহায্যকারী থাকতে পারে। `static` দিলে ঝগড়া হয় না। না দিলে লিংকার বলে "multiple definition"।
+WARN: Defining a variable in a header. Every file that includes it gets its own copy. Put only `extern int n;` in the header. || হেডারে ভ্যারিয়েবল বানানো। যে ফাইলই নেয়, সে নিজের কপি পায়। হেডারে শুধু `extern int n;` রাখুন।
+@ h house 1b shop.c; k house #2b6ca3 5b bank.c; a man 1a Karim: known to all|করিম: সবাই চেনে; b child 2b "Khoka", at home|"খোকা", ঘরে; c child 4b "Khoka", at home|"খোকা", ঘরে
+> Karim the shopkeeper is known in the whole town: external linkage. || দোকানদার করিমকে পুরো শহর চেনে: বাইরের লিংকেজ। || *a, a->k
+> At home a child is called Khoka. In another house there is a Khoka too. || বাড়িতে এক ছেলেকে ডাকে খোকা। আরেক বাড়িতেও আছে খোকা। || a-/k, *b, *c
+> No confusion: that name is only used inside the house. That is static. || গোলমাল নেই: নামটা শুধু ঘরের ভেতরে চলে। এটাই static। || *b, *c
+? Who can be called from another house? || অন্য বাড়ি থেকে কাকে ডাকা যায়?
+! a Yes. A name with external linkage. || ঠিক। বাইরের লিংকেজ আছে এমন নাম।
+x b That is a name only for the house. || এটা শুধু ঘরের নাম।
+x c That is a name only for the house. || এটা শুধু ঘরের নাম।
+CODE chA_linkage.c
+TERM external linkage | বাইরের লিংকেজ | The name means the same thing in all files. | সব ফাইলে নামটা একই জিনিস বোঝায়।
+TERM internal linkage | ভেতরের লিংকেজ | The name belongs to one file only (`static`). | নামটা শুধু এক ফাইলের (`static`)।
+TERM translation unit | ট্রান্সলেশন ইউনিট | One source file together with all its headers. | একটা সোর্স ফাইল, সব হেডারসহ।
+
+## A12 More tricks before compiling · কম্পাইলের আগের আরও কৌশল
+EN: The preprocessor can turn a name into a text (`#x`), glue two names together (`a ## b`), and tell you the file and line (`__FILE__`, `__LINE__`). `#error` stops the building with your message.
+BN: প্রিপ্রসেসর নামকে লেখা বানাতে পারে (`#x`), দুই নাম জুড়তে পারে (`a ## b`), আর ফাইল ও লাইন বলতে পারে (`__FILE__`, `__LINE__`)। `#error` আপনার বার্তা দেখিয়ে বানানো থামায়।
+TECH: Debug messages like "main.c:42: count = 7" are written with exactly these: `__FILE__`, `__LINE__` and `#x`. || "main.c:42: count = 7"-এর মতো ডিবাগ বার্তা ঠিক এগুলো দিয়েই লেখা: `__FILE__`, `__LINE__` আর `#x`।
+WARN: Clever macros are hard to read. If a function can do it, write a function. || চালাক ম্যাক্রো পড়া কঠিন। ফাংশনে হলে ফাংশনই লিখুন।
+@ p man 1b Preprocessor|প্রিপ্রসেসর; a card 2a =rice name|নাম; b stamp 3a #x; ~c card #d9efe2 4a ="rice" text|লেখা; d card 2b =day_1 day ## 1; ~e card #d9efe2 4b =day1 one name|এক নাম
+> #x : the name rice... || #x : rice নামটা... || *a, *b
+> ...becomes the text "rice". || ...হয়ে গেল লেখা "rice"। || +c
+> ## : glue two pieces, day and 1, into one name: day1. || ## : day আর 1 দুই টুকরো জুড়ে এক নাম: day1। || *d, +e
+? Which result is a text you can print? || কোন ফলটা ছাপানোর মতো লেখা?
+! c Yes. The quotes show it. || ঠিক। উদ্ধৃতি চিহ্ন দেখেই বোঝা যায়।
+x e This is a name, not a text. || এটা নাম, লেখা নয়।
+CODE chA_prepro.c
+TERM # (stringize) | লেখা বানানো | Turns a macro argument into a text. | ম্যাক্রোর আর্গুমেন্টকে লেখা বানায়।
+TERM ## (paste) | জোড়া লাগানো | Joins two tokens into one. | দুই টোকেনকে এক করে।
+TERM __FILE__, __LINE__, __DATE__ | আগে থেকে থাকা নাম | Names that the compiler fills in itself. | যে নামগুলো কম্পাইলার নিজেই ভরে।
+TERM #error, #pragma | থামানো ও বিশেষ নির্দেশ | Stop with a message. Special orders to one compiler. | বার্তা দিয়ে থামানো। নির্দিষ্ট কম্পাইলারকে বিশেষ নির্দেশ।
+
+## A13 The grammar of C · সি-র ব্যাকরণ
+EN: The grammar is a list of recipes. "A sum is a sum + a product, or just a product." Big things are made of smaller ones, down to the tokens. This is how the compiler knows that `2 + 3 * 4` means 14.
+BN: ব্যাকরণ হলো রেসিপির তালিকা। "যোগ মানে যোগ + গুণ, অথবা শুধু গুণ।" বড় জিনিস ছোট জিনিস দিয়ে বানানো, একদম টোকেন পর্যন্ত। এভাবেই কম্পাইলার জানে `2 + 3 * 4` মানে ১৪।
+TECH: Tools such as yacc and bison read a grammar and write the reading part of a compiler from it. || yacc আর bison-এর মতো টুল ব্যাকরণ পড়ে কম্পাইলারের পড়ার অংশটা বানিয়ে দেয়।
+WARN: A program can be correct in its grammar and still be nonsense, like the sentence "The table eats rice". || ব্যাকরণ ঠিক হয়েও প্রোগ্রাম অর্থহীন হতে পারে, যেমন "টেবিল ভাত খায়" বাক্যটা।
+@ s card 3a =+ sum|যোগ; a card 2b =2 ; m card 4a =* product|গুণ; b card 4b =3 ; c card 5b =4 ; w woman 1a Reader|পাঠক
+> 2 + 3 * 4 is a sum: 2, and a product. || 2 + 3 * 4 একটা যোগ: ২, আর একটা গুণ। || *s, s->a, s->m
+> The product is made of 3 and 4. || গুণটা ৩ আর ৪ দিয়ে বানানো। || *m, m->b, m->c
+> The lowest parts are finished first: 3 * 4 = 12. || সবচেয়ে নিচেরটা আগে শেষ হয়: ৩ × ৪ = ১২। || m=12
+> Then the sum: 14. || তারপর যোগ: ১৪। || s=14
+? Which part was finished first? || কোন অংশ আগে শেষ হলো?
+! m Yes. The product hangs lower in the tree. || ঠিক। গুণ গাছের নিচের দিকে ঝোলে।
+x s The sum had to wait for it. || যোগকে অপেক্ষা করতে হয়েছে।
+CODE chA_grammar.c
+TERM grammar (syntax) | ব্যাকরণ | The rules that say which programs are well formed. | কোন প্রোগ্রাম ঠিকমতো গড়া, তার নিয়ম।
+TERM syntax tree | বাক্যের গাছ | A program drawn as big parts made of smaller ones. | বড় অংশ ছোট অংশ দিয়ে গড়া, এভাবে আঁকা প্রোগ্রাম।
+TERM parser | পার্সার | The part of a compiler that reads by the grammar. | কম্পাইলারের যে অংশ ব্যাকরণ ধরে পড়ে।
+
+## B1 More for files: stdio.h · ফাইলের আরও কাজ: stdio.h
+EN: Besides reading and writing text you can rename and remove files, jump to a place (`fseek`), and move whole blocks of raw data at once (`fread`, `fwrite`).
+BN: লেখা পড়া আর লেখা ছাড়াও ফাইলের নাম বদলানো, মোছা, কোনো জায়গায় লাফ (`fseek`), আর কাঁচা তথ্যের পুরো ব্লক একবারে নেওয়া (`fread`, `fwrite`) যায়।
+TECH: A picture or a trained AI model is read with `fread`, because it is raw numbers and not text. || ছবি বা শেখানো এআই মডেল পড়া হয় `fread` দিয়ে, কারণ সেটা কাঁচা সংখ্যা, লেখা নয়।
+WARN: On Windows open raw files with `"rb"` and `"wb"`. Otherwise some bytes are changed on the way. || উইন্ডোজে কাঁচা ফাইল `"rb"` আর `"wb"` দিয়ে খুলুন। নইলে পথে কিছু বাইট বদলে যায়।
+@ m man 1b You|আপনি; a card 2a =fwrite whole block|পুরো ব্লক; b card 3a =fseek jump|লাফ; c card 4a =rename new name|নতুন নাম; d card 5a =remove delete|মোছা; f folder 3b =prices 12 bytes|১২ বাইট; z bin 5b remove
+> fwrite puts three numbers into the file in one go. || fwrite তিনটা সংখ্যা একবারে ফাইলে রাখে। || *a, *f
+> fseek jumps to the third, without reading the first two. || fseek লাফ দেয় তৃতীয়টায়, প্রথম দুটো না পড়েই। || *b
+> rename gives the file another name. remove takes it away. || rename ফাইলের নাম বদলায়। remove সরিয়ে দেয়। || *c, *d
+? You want the last number only. What helps? || শুধু শেষ সংখ্যাটা চাই। কোনটা কাজে লাগে?
+! b Yes. Jump there with fseek. || ঠিক। fseek দিয়ে সেখানে লাফ।
+x a fwrite puts data in. || fwrite তথ্য রাখে।
+x c rename changes only the name. || rename শুধু নাম বদলায়।
+CODE chA_blocks.c
+TERM fread, fwrite | ব্লক পড়া-লেখা | Move many raw items in one call. | এক ডাকে অনেক কাঁচা জিনিস নেয় বা রাখে।
+TERM fseek, ftell, rewind | জায়গা বদলানো | Jump, ask where you are, go back to the start. | লাফ দেওয়া, কোথায় আছি জানা, শুরুতে ফেরা।
+TERM remove, rename, tmpfile | ফাইলের কাজ | Delete, give a new name, make a file that vanishes by itself. | মোছা, নতুন নাম, নিজে থেকেই মুছে যায় এমন ফাইল।
+TERM binary file | কাঁচা ফাইল | A file with raw bytes, not meant to be read as text. | কাঁচা বাইটের ফাইল, লেখা হিসেবে পড়ার জন্য নয়।
+
+## B3 Moving blocks of memory: string.h · মেমরির ব্লক সরানো: string.h
+EN: `strcpy` stops at `\0`. The `mem...` functions don't care about letters: they copy, compare or fill exactly as many bytes as you say. If the two places overlap, use `memmove`.
+BN: `strcpy` থামে `\0`-এ। `mem...` ফাংশনগুলো অক্ষর বোঝে না: ঠিক যত বাইট বলবেন তত কপি করে, মেলায় বা ভরে। দুই জায়গা একটার ওপর আরেকটা পড়লে `memmove` নিন।
+TECH: Clearing a picture to black is one line: `memset(pixels, 0, size)`. || ছবি পুরো কালো করা এক লাইন: `memset(pixels, 0, size)`।
+WARN: `memset(a, 1, sizeof a)` doesn't put 1 in every `int`. It fills every byte with 1, which gives 16843009. || `memset(a, 1, sizeof a)` প্রতি `int`-এ ১ রাখে না। প্রতি বাইটে ১ রাখে, তাতে হয় 16843009।
+@ m man 1a memmove; a cell 1b =A 0; b cell 2b =B 1; c cell 3b =C 2; d cell 4b =_ 3; n card 5a =3 bytes how many|কতটা
+> Three things: A, B, C. We want room at the front. || তিনটা জিনিস: A, B, C। সামনে জায়গা চাই। || *a, *b, *c
+> Move all by one place. The places overlap, so begin at the back. || সব এক ঘর সরাও। জায়গা একটার ওপর আরেকটা, তাই পেছন থেকে শুরু। || d=C, *n
+> Then B, then A. Nothing was overwritten too early. || তারপর B, তারপর A। আগেভাগে কিছু মুছে যায়নি। || c=B, b=A
+> The front place is free for something new. || সামনের ঘর নতুন কিছুর জন্য খালি। || a=Z, m:"Done.|হয়ে গেছে।"
+? Which one had to be moved first? Tap where it is now. || কোনটা আগে সরাতে হয়েছিল? এখন যেখানে আছে, ছুঁয়ে দেখান।
+! d Yes. The last one, C. || ঠিক। শেষেরটা, C।
+x b A was moved last. || A সরেছে সবার শেষে।
+CODE chA_mem.c
+TERM memcpy, memmove | ব্লক কপি | Copy bytes. `memmove` is safe when the places overlap. | বাইট কপি করে। জায়গা মিশে গেলে `memmove` নিরাপদ।
+TERM memset, memcmp | ভরা, মেলানো | Fill bytes, compare bytes. | বাইট ভরে, বাইট মেলায়।
+TERM strncpy, strncmp | সীমা দিয়ে | Like strcpy and strcmp, but for at most n letters. | strcpy, strcmp-এর মতো, তবে সর্বোচ্চ n অক্ষর।
+TERM strtok | টুকরো করা | Cuts a text into words at given signs. | নির্দিষ্ট চিহ্নে লেখা কেটে শব্দ বানায়।
+
+## B5 Useful things: stdlib.h · দরকারি জিনিস: stdlib.h
+EN: Turn text into numbers (`strtol`, `strtod`), sort (`qsort`), search quickly in sorted things (`bsearch`), leave something to be done at the end (`atexit`), and read settings (`getenv`).
+BN: লেখা থেকে সংখ্যা (`strtol`, `strtod`), সাজানো (`qsort`), সাজানো জিনিসে দ্রুত খোঁজা (`bsearch`), শেষে করার কাজ রেখে দেওয়া (`atexit`), আর সেটিং পড়া (`getenv`)।
+TECH: Servers get passwords and addresses from the environment with `getenv("DATABASE_URL")`, so that they don't stand in the code. || সার্ভার পাসওয়ার্ড আর ঠিকানা নেয় `getenv("DATABASE_URL")` দিয়ে, যাতে সেগুলো কোডে লেখা না থাকে।
+WARN: `atoi("abc")` gives 0, exactly like `atoi("0")`. `strtol` also tells you where it stopped, so you can see the mistake. || `atoi("abc")` দেয় ০, ঠিক `atoi("0")`-র মতো। `strtol` কোথায় থেমেছে তা-ও বলে, তাই ভুল ধরা যায়।
+@ w woman 1b strtol; a card 1a =1 ; b card 2a =2 ; c card 3a =k first other sign|প্রথম অন্য চিহ্ন; d card 4a =g ; n tin 3b =0 number|সংখ্যা; ~s stamp 5b stopped here|এখানে থামল
+> The text "12kg" arrives. || "12kg" লেখাটা এলো। 
+> 1 is a digit, 2 is a digit: the number is 12. || ১ সংখ্যা, ২-ও সংখ্যা: হলো ১২। || *a, *b, n=12
+> k is no digit. Stop, and remember the place. || k সংখ্যা নয়। থামো, আর জায়গাটা মনে রাখো। || *c, +s
+? Where did strtol stop? || strtol কোথায় থামল?
+! c Yes. The rest is "kg". || ঠিক। বাকি রইল "kg"।
+x b 2 still belongs to the number. || ২ এখনো সংখ্যার অংশ।
+CODE chA_stdlib.c
+TERM strtol, strtod, atoi | লেখা থেকে সংখ্যা | Turn text into a number. The first two also report where they stopped. | লেখাকে সংখ্যা বানায়। প্রথম দুটো কোথায় থেমেছে তা-ও বলে।
+TERM bsearch | দ্রুত খোঁজা | Halves a sorted list again and again. | সাজানো তালিকা বারবার অর্ধেক করে খোঁজে।
+TERM getenv | গেটএনভ | Reads a setting from outside the program. | প্রোগ্রামের বাইরে রাখা সেটিং পড়ে।
+TERM atexit, abort | শেষের কাজ, হঠাৎ শেষ | Something to do at the end. Stop at once. | শেষে করার কাজ। সঙ্গে সঙ্গে থামা।
+
+## B6 assert: a guard inside your code · assert: কোডের ভেতরের পাহারাদার
+EN: `assert(x > 0)` says "here x must be bigger than 0". If that is true, nothing happens. If not, the program stops at once and prints the file and the line. It finds your own mistakes early.
+BN: `assert(x > 0)` বলে "এখানে x অবশ্যই ০-র বেশি"। সত্য হলে কিছুই হয় না। না হলে প্রোগ্রাম সঙ্গে সঙ্গে থামে, ফাইল আর লাইন ছাপে। এতে নিজের ভুল তাড়াতাড়ি ধরা পড়ে।
+TECH: The release version is often built with `-DNDEBUG`. Then all asserts vanish and cost no time. || শেষ সংস্করণ প্রায়ই `-DNDEBUG` দিয়ে বানানো হয়। তখন সব assert উধাও, সময়ও লাগে না।
+WARN: Using assert to check what users type. That is not your mistake, so answer them politely with `if`. || মানুষ কী টাইপ করল তা assert দিয়ে দেখা। সেটা আপনার ভুল নয়, `if` দিয়ে ভদ্রভাবে উত্তর দিন।
+@ g guard 2a assert(money >= 0); a card 1b =50 money|টাকা; d door 4b continue|এগোও; ~x sign #b0312a 5a =STOP line 12|লাইন ১২
+> The guard stands at the door with one rule: money may not be below 0. || পাহারাদারের একটাই নিয়ম: টাকা ০-র কম হতে পারবে না। || *g
+> 50: fine, he says nothing. || ৫০: ঠিক আছে, সে কিছু বলে না। || a>3b, *d
+> Now -20. That can only be a mistake in the program. || এবার -২০। এটা শুধু প্রোগ্রামের ভুলেই হতে পারে। || a>1b, a=-20
+> Stop at once, and say exactly where. || সঙ্গে সঙ্গে থামো, আর ঠিক কোথায় তা বলো। || +x, g:"Something is wrong here!|এখানে কিছু ভুল আছে!"
+? What does the guard do when all is well? Tap where the value goes. || সব ঠিক থাকলে কী হয়? মান কোথায় যায়, ছুঁয়ে দেখান।
+! d Yes. It just goes on, without a word. || ঠিক। চুপচাপ এগিয়ে যায়।
+x x That happens only when the rule is broken. || এটা হয় শুধু নিয়ম ভাঙলে।
+CODE chA_assert.c
+TERM assert | অ্যাসার্ট | Stops the program if something that must be true is false. | যা সত্য হতেই হবে তা মিথ্যা হলে প্রোগ্রাম থামায়।
+TERM NDEBUG | এনডিবাগ | Switches all asserts off. | সব assert বন্ধ করে।
+
+## B8 The emergency exit: setjmp and longjmp · জরুরি দরজা: setjmp ও longjmp
+EN: Normally functions go back one by one. `setjmp` marks a place, and `longjmp` jumps straight back to it from deep inside, past all functions between. It is for emergencies only.
+BN: সাধারণত ফাংশন একটা একটা করে ফেরে। `setjmp` একটা জায়গায় চিহ্ন দেয়, আর `longjmp` অনেক ভেতর থেকে সোজা সেখানে লাফ দেয়, মাঝের সব ফাংশন পেরিয়ে। শুধু জরুরি সময়ের জন্য।
+TECH: The image library libpng used this for damaged files: deep inside something is broken, so jump out and report it. Later languages made `try` and `catch` for the same need. || ছবির লাইব্রেরি libpng নষ্ট ফাইলের জন্য এটা ব্যবহার করেছে: ভেতরে কিছু ভাঙা, তাই লাফিয়ে বেরিয়ে খবর দাও। পরের ভাষাগুলোতে এ জন্যই এসেছে `try` আর `catch`।
+WARN: Jumping back into a function that has already ended. That is forbidden. || শেষ হয়ে যাওয়া ফাংশনে লাফ দেওয়া। এটা নিষেধ।
+@ m man 1b You|আপনি; s stamp 1a setjmp: mark|setjmp: চিহ্ন; a door 2b read_file; b door 3b read_page; c door 4b read_line; ~f fire 5a trouble|বিপদ
+> Before going in, mark the place: setjmp. || ভেতরে যাওয়ার আগে জায়গায় চিহ্ন: setjmp। || *s
+> Through one door, a second and a third. || এক দরজা, দ্বিতীয়, তৃতীয়। || m>5b, *a, *b, *c
+> Trouble! Going back door by door would take too long. || বিপদ! এক এক করে ফিরতে দেরি হবে। || +f
+> longjmp: straight back to the mark. || longjmp: সোজা চিহ্নের কাছে। || m>1b, *s
+? Where does longjmp bring you? || longjmp আপনাকে কোথায় আনে?
+! s Yes. To the place marked with setjmp. || ঠিক। setjmp দিয়ে চিহ্ন দেওয়া জায়গায়।
+x c Not to the last door. || শেষ দরজায় নয়।
+CODE chA_jump.c
+TERM setjmp, longjmp | চিহ্ন ও লাফ | Mark a place, jump back to it from deep inside. | জায়গায় চিহ্ন দেয়, ভেতর থেকে সেখানে লাফ দেয়।
+TERM jmp_buf | জাম্প বাফার | The variable that remembers the marked place. | চিহ্ন দেওয়া জায়গা মনে রাখার ভ্যারিয়েবল।
+
+## B9 Signals: a tap on the shoulder · সিগন্যাল: কাঁধে টোকা
+EN: The system can interrupt a program: someone pressed Ctrl+C, or a timer ran out. That is a signal. You can say which function should answer it. Do very little there: note it down and go on.
+BN: সিস্টেম প্রোগ্রামকে থামিয়ে ডাকতে পারে: কেউ Ctrl+C চেপেছে, বা টাইমার শেষ। এটাই সিগন্যাল। কোন ফাংশন উত্তর দেবে তা বলে দেওয়া যায়। সেখানে খুব অল্প করুন: টুকে রাখুন, তারপর এগোন।
+TECH: When a server is shut down it first gets SIGTERM. Good programs then finish the open work and stop cleanly. || সার্ভার বন্ধের আগে প্রোগ্রাম পায় SIGTERM। ভালো প্রোগ্রাম তখন হাতের কাজ শেষ করে গুছিয়ে থামে।
+WARN: Calling `printf` in the signal function. It may just have been interrupted itself. Only set a flag there. || সিগন্যালের ফাংশনে `printf` ডাকা। হয়তো সেটাই মাঝপথে থেমে আছে। শুধু একটা ফ্ল্যাগ বসান।
+@ c cook 1b Your program|আপনার প্রোগ্রাম; p pot 2b work|কাজ; b bell 4a Ctrl+C; n card 5b =0 note|নোট; g guard 4b System|সিস্টেম
+> The cook is busy. || রাঁধুনি ব্যস্ত। || *p
+> Someone rings: Ctrl+C. The system taps the program on the shoulder. || কেউ বেল বাজাল: Ctrl+C। সিস্টেম প্রোগ্রামের কাঁধে টোকা দিল। || *b
+> He only writes a note: "asked to stop = 1". || সে শুধু নোট লিখল: "থামতে বলেছে = ১"। || n=1
+> He finishes the dish, sees the note, and stops tidily. || রান্না শেষ করে নোট দেখে গুছিয়ে থামল। || *n, *p, c:"Finished. Now I stop.|শেষ। এবার থামি।"
+? What is the only thing to do inside the signal function? || সিগন্যালের ফাংশনে শুধু কী করা উচিত?
+! n Yes. Set a flag, and look at it later. || ঠিক। ফ্ল্যাগ বসান, পরে দেখুন।
+x p Finishing the work comes afterwards. || কাজ শেষ করা পরে।
+CODE* chA_signal.c
+TERM signal | সিগন্যাল | A short interruption from the system. | সিস্টেমের ছোট একটা ডাক, মাঝপথে।
+TERM signal handler | সিগন্যালের ফাংশন | Your function that answers a signal. | সিগন্যালের উত্তর দেওয়া আপনার ফাংশন।
+TERM SIGINT, SIGTERM, SIGSEGV | সিগন্যালের নাম | Ctrl+C, "please stop", and "wrong memory address". | Ctrl+C, "থামো", আর "ভুল মেমরি ঠিকানা"।
+
+## B10 Dates and time · তারিখ ও সময়
+EN: `time()` gives one big number, on most systems the seconds since 1 January 1970. `localtime` splits it into day, month and hour, and `strftime` prints it nicely.
+BN: `time()` দেয় একটা বড় সংখ্যা, বেশিরভাগ সিস্টেমে ১৯৭০ সালের ১ জানুয়ারি থেকে কত সেকেন্ড। `localtime` সেটা দিন, মাস, ঘণ্টায় ভাগ করে, আর `strftime` সুন্দর করে ছাপে।
+TECH: Old systems keep this number in 32 bits. It overflows in January 2038, so they must change to 64 bits before that. || পুরোনো সিস্টেমে এই সংখ্যা ৩২ বিটে থাকে। ২০৩৮ সালের জানুয়ারিতে উপচে পড়বে, তাই তার আগে ৬৪ বিটে যেতে হবে।
+WARN: In `struct tm` January is month 0, and the year counts from 1900. 2026 is written as 126. || `struct tm`-এ জানুয়ারি হলো মাস ০, আর বছর গোনা হয় ১৯০০ থেকে। ২০২৬ লেখা হয় ১২৬।
+@ c clock 1a time(); n card 2a =1782 million seconds|মিলিয়ন সেকেন্ড; m mill 3b localtime; d card 5a =16 tm_mday; e card 4a =5 tm_mon; y card 5b =126 tm_year; w woman 1b You|আপনি
+> The clock gives one huge number of seconds. || ঘড়ি দেয় সেকেন্ডের এক বিশাল সংখ্যা। || *c, *n
+> localtime splits it: day 16, month 5, year 126. || localtime ভাগ করে: দিন ১৬, মাস ৫, বছর ১২৬। || *m, *d, *e, *y
+> Month 5 is June, because January is 0. And 1900 + 126 = 2026. || মাস ৫ মানে জুন, কারণ জানুয়ারি ০। আর ১৯০০ + ১২৬ = ২০২৬। || *e, *y
+? Which value needs + 1 before people read it? || মানুষের পড়ার আগে কোনটায় + ১ লাগে?
+! e Yes. Months count from 0. || ঠিক। মাস গোনা শুরু ০ থেকে।
+x d The day is already right. || দিন আগেই ঠিক আছে।
+x y The year needs + 1900. || বছরে লাগে + ১৯০০।
+CODE chA_time.c
+TERM time_t, time() | সময়ের সংখ্যা | The moment as one number. | মুহূর্তটা এক সংখ্যায়।
+TERM struct tm | সময়ের কার্ড | The moment split into day, month, year, hour... | মুহূর্তটা দিন, মাস, বছর, ঘণ্টায় ভাগ করা।
+TERM strftime, mktime, clock | সময়ের টুল | Print a date, turn it back into a number, measure working time. | তারিখ ছাপা, আবার সংখ্যা বানানো, কাজের সময় মাপা।
+
+## B11 How big can it get: limits.h · কত বড় হতে পারে: limits.h
+EN: Each type has a biggest and a smallest value. `<limits.h>` tells you the ones for whole numbers, `<float.h>` those for decimals. Use the names (`INT_MAX`), not your memory.
+BN: প্রতিটা ধরনের সবচেয়ে বড় আর ছোট মান আছে। পূর্ণ সংখ্যারটা বলে `<limits.h>`, দশমিকেরটা `<float.h>`। মুখস্থ নয়, নাম (`INT_MAX`) ব্যবহার করুন।
+TECH: In 2014 the counter of the video "Gangnam Style" came close to 2,147,483,647, the biggest 32-bit number. YouTube moved to 64 bits. || ২০১৪ সালে "Gangnam Style" ভিডিওর গোনা ২,১৪৭,৪৮৩,৬৪৭-এর কাছে পৌঁছায়, এটাই ৩২ বিটের সবচেয়ে বড় সংখ্যা। ইউটিউব ৬৪ বিটে চলে যায়।
+WARN: `INT_MAX + 1` is forbidden, not simply "a big number". Test before you add. || `INT_MAX + 1` নিষেধ, শুধু "বড় সংখ্যা" নয়। যোগের আগেই দেখুন।
+@ a tin 1b =127 signed char; b tin 3b =255 unsigned char; c tin 5b =2.1_bn int; w woman 1a You|আপনি; ~x card 3a =256 one too many|একটা বেশি
+> A small tin: signed char holds up to 127. || ছোট কৌটা: signed char ধরে ১২৭ পর্যন্ত। || *a
+> The same tin without a minus sign: up to 255. || একই কৌটা, মাইনাস ছাড়া: ২৫৫ পর্যন্ত। || *b
+> int is much bigger: about 2 billion. || int অনেক বড়: প্রায় ২১৪ কোটি। || *c
+> 256 does not fit into 255. Choose the bigger tin in time. || ২৫৫-তে ২৫৬ ধরে না। সময় থাকতে বড় কৌটা নিন। || +x
+? You count the people of Bangladesh, about 170 million. Which tin? || বাংলাদেশের মানুষ গুনবেন, প্রায় ১৭ কোটি। কোন কৌটা?
+! c Yes. int is enough. || ঠিক। int যথেষ্ট।
+x a 127 is far too small. || ১২৭ অনেক ছোট।
+x b 255 is far too small. || ২৫৫ অনেক ছোট।
+CODE chA_limits.c
+TERM INT_MAX, INT_MIN, CHAR_BIT | পূর্ণ সংখ্যার সীমা | Biggest int, smallest int, bits in a char. | সবচেয়ে বড় int, ছোট int, char-এ কয় বিট।
+TERM DBL_MAX, DBL_EPSILON | দশমিকের সীমা | Biggest double, and how fine it is. | সবচেয়ে বড় double, আর কতটা সূক্ষ্ম।
+TERM overflow | উপচে পড়া | A result too big for its type. | ধরনের চেয়ে বড় ফল।
+
+## C How C grew up · সি কীভাবে বড় হলো
+EN: C was made in the early 1970s. The first book came in 1978. In 1989 the rules became an official standard, and the second edition of the book describes that version. The biggest gain: a function now says what kinds of arguments it wants, and the compiler checks them.
+BN: সি বানানো হয় ১৯৭০-এর দশকের শুরুতে। প্রথম বই আসে ১৯৭৮ সালে। ১৯৮৯ সালে নিয়মগুলো আনুষ্ঠানিক মান হয়, বইয়ের দ্বিতীয় সংস্করণ সেটাই বোঝায়। সবচেয়ে বড় লাভ: ফাংশন এখন বলে সে কোন ধরনের আর্গুমেন্ট চায়, আর কম্পাইলার মিলিয়ে দেখে।
+TECH: Later came C99 (`//` comments, `long long`, variables anywhere), C11 (threads, no more `gets`) and C23. Most programs in this course would also compile as old C89. || পরে এসেছে C99 (`//` মন্তব্য, `long long`, যেকোনো জায়গায় ভ্যারিয়েবল), C11 (থ্রেড, `gets` বাদ) আর C23। এই কোর্সের বেশিরভাগ প্রোগ্রাম পুরোনো C89-তেও চলবে।
+WARN: Old books show `main()` without a type and arguments without kinds. Today write `int main(void)`. || পুরোনো বইয়ে `main()` ধরন ছাড়া, আর্গুমেন্টও ধরন ছাড়া দেখা যায়। আজ লিখুন `int main(void)`।
+@ a book 1a 1978: first book|১৯৭৮: প্রথম বই; b book #2f7d5b 2a 1989: standard|১৯৮৯: মান; c book #b0413e 3a 1999: C99|১৯৯৯: C99; d book #7a4ea3 4a 2011: C11|২০১১: C11; ~g guard 2b checks arguments|আর্গুমেন্ট দেখে; ~s card 3b =// new comments|নতুন মন্তব্য; ~z bin 4b gets() removed|gets() বাদ; w woman 1b You|আপনি
+> 1978: the language as its makers first described it. || ১৯৭৮: নির্মাতারা প্রথম যেভাবে লিখেছিলেন। || *a
+> 1989: one official rule book. Arguments are checked now. || ১৯৮৯: একটা আনুষ্ঠানিক নিয়মের বই। এখন আর্গুমেন্ট মিলিয়ে দেখা হয়। || *b, +g
+> 1999: comments with // and longer numbers. || ১৯৯৯: // দিয়ে মন্তব্য, আরও বড় সংখ্যা। || *c, +s
+> 2011: the dangerous gets() is thrown out. || ২০১১: বিপজ্জনক gets() ফেলে দেওয়া হলো। || *d, +z
+? Which step does the second edition of the book describe? || বইয়ের দ্বিতীয় সংস্করণ কোন ধাপের কথা বলে?
+! b Yes. The standard of 1989, called ANSI C or C89. || ঠিক। ১৯৮৯-এর মান, নাম ANSI C বা C89।
+x a That was the first edition. || সেটা প্রথম সংস্করণ।
+x d C11 came much later. || C11 অনেক পরে এসেছে।
+CODE chA_history.c
+TERM ANSI C, C89 | আনসি সি | The first official standard of C. | সি-র প্রথম আনুষ্ঠানিক মান।
+TERM C99, C11, C23 | পরের মানগুলো | Later versions of the rules. | নিয়মের পরের সংস্করণগুলো।
+TERM function prototype | ফাংশনের পরিচয় | A declaration that also says the kinds of the arguments. | যে ঘোষণায় আর্গুমেন্টের ধরনও বলা থাকে।

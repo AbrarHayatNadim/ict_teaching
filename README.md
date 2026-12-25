@@ -24,6 +24,11 @@ code and questions are original.
 | SSC 5 | [Multimedia and Graphics](ssc/ch5/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/ssc-5/) |
 | SSC 6 | [Problem Solving through Programming](ssc/ch6/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/ssc-6/) |
 
+## C language, made easy
+
+[100 short lessons on C](c/) in English and Bangla for complete beginners, with interactive stories, recorded program
+runs and explained terms: [web page](https://abrarhayatnadim.github.io/teaching/c/).
+
 ## Each chapter folder
 
 ```

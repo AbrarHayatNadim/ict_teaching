@@ -1,0 +1,226 @@
+# 2 | Kinds of values and what you can do with them | মানের ধরন আর তাদের কাজ
+Which tins exist, how big they are, and every sign you can use to calculate, compare and combine. || কী কী কৌটা আছে, কত বড়, আর হিসাব, তুলনা ও জোড়া দেওয়ার সব চিহ্ন।
+
+## 2.1 Choosing names · নাম রাখা
+EN: You choose the names of your variables. Use letters, digits and `_`, but do not start with a digit. Capital and small letters are different: `Rice` and `rice` are two tins. Words that C uses itself, like `int` and `if`, are taken.
+BN: ভ্যারিয়েবলের নাম আপনি রাখেন। অক্ষর, সংখ্যা আর `_` চলে, তবে শুরুতে সংখ্যা চলে না। বড় হাতের আর ছোট হাতের অক্ষর আলাদা: `Rice` আর `rice` দুটো আলাদা কৌটা। `int`, `if`-এর মতো সি-র নিজের শব্দ নেওয়া যাবে না।
+TECH: Teams agree on a style, such as small letters for variables and CAPITALS for `#define` names, so that anyone can read anyone's code. || দলের সবাই একটা নিয়ম মানে, যেমন ভ্যারিয়েবলে ছোট হাতের আর `#define`-এ বড় হাতের অক্ষর, যাতে একে অন্যের কোড পড়তে পারে।
+WARN: Names like `a1`, `x2`, `tmp3`. They work, but next month even you will not know what they hold. || `a1`, `x2`, `tmp3`-এর মতো নাম। চলে ঠিকই, কিন্তু এক মাস পরে আপনি নিজেই বুঝবেন না ভেতরে কী।
+@ t woman 1b Teacher|আপা; a card 2a =rice\_kg name 1|নাম ১; b card 3a =2kg name 2|নাম ২; c card 4a =int name 3|নাম ৩; ~n no 3b not allowed|চলবে না; ~m no 4b not allowed|চলবে না; ~y ok 2b allowed|চলবে
+> Three names want a place in the class register. || তিনটা নাম হাজিরা খাতায় উঠতে চায়। || t:"Let me see.|দেখি তো।"
+> rice_kg is fine: letters and a joining line. || rice_kg ঠিক আছে: অক্ষর আর নিচের দাগ। || +y, *a
+> 2kg starts with a digit. Not allowed. || 2kg শুরু হয়েছে সংখ্যা দিয়ে। চলবে না। || +n, *b
+> int is a word C uses itself. Also not allowed. || int সি-র নিজের শব্দ। এটাও চলবে না। || +m, *c
+? Which name may be used for a variable? || ভ্যারিয়েবলের নাম হিসেবে কোনটা চলবে?
+! a Yes. It is clear, too. || ঠিক। নামটা পরিষ্কারও।
+x b A name cannot start with a digit. || নাম সংখ্যা দিয়ে শুরু হয় না।
+x c int is reserved for C itself. || int সি-র নিজের জন্য রাখা।
+CODE ch2_names.c
+TERM identifier | আইডেন্টিফায়ার | A name you give to something in a program. | প্রোগ্রামে কোনো কিছুকে দেওয়া নাম।
+TERM keyword | কিওয়ার্ড | A word that belongs to C, like `if`, `int`, `return`. | সি-র নিজের শব্দ, যেমন `if`, `int`, `return`।
+TERM case sensitive | বড়-ছোট হাতের পার্থক্য | `Rice` and `rice` are different names. | `Rice` আর `rice` আলাদা নাম।
+
+## 2.2 Types and sizes · ধরন ও মাপ
+EN: Every tin has a size. `char` is tiny and holds one letter. `int` holds an ordinary whole number. `long long` holds very big ones. `float` and `double` hold numbers with a decimal point, and `double` is more exact. `unsigned` means "never negative".
+BN: প্রতিটা কৌটার একটা মাপ আছে। `char` খুব ছোট, এক অক্ষর ধরে। `int` ধরে সাধারণ পূর্ণ সংখ্যা। `long long` ধরে অনেক বড় সংখ্যা। `float` আর `double` ধরে দশমিকসহ সংখ্যা, `double` বেশি নিখুঁত। `unsigned` মানে "কখনো ঋণাত্মক নয়"।
+TECH: In 2014 the view counter of a famous YouTube video came close to the limit of a 32-bit number, 2,147,483,647. YouTube moved to a 64-bit counter. || ২০১৪ সালে ইউটিউবের এক বিখ্যাত ভিডিওর ভিউ ৩২-বিট সংখ্যার সীমার কাছে পৌঁছায়: ২,১৪৭,৪৮৩,৬৪৭। ইউটিউব তখন ৬৪-বিটের গণক নেয়।
+WARN: Thinking the sizes are the same on every computer. `long` is 8 bytes on most Linux machines but 4 on Windows. Check with `sizeof`. || সব কম্পিউটারে মাপ এক ভাবা। `long` বেশিরভাগ লিনাক্সে ৮ বাইট, উইন্ডোজে ৪। `sizeof` দিয়ে দেখে নিন।
+@ c cook 1b Cook|রাঁধুনি; a tin 2a =A char; i tin 3a =250 int; d tin 4a =2.75 double; s salt 2b a pinch|এক চিমটি; r bag 3b rice|চাল; o oil 4b oil|তেল
+> A kitchen has containers of different sizes, one for each kind of thing. || রান্নাঘরে নানা মাপের পাত্র, একেক জিনিসের একেকটা। || c:"Right thing, right tin.|যার যেখানে জায়গা।"
+> char is the small one. It holds a single letter. || char ছোটটা। এতে থাকে একটা অক্ষর। || *a
+> int holds whole numbers, like 250 bags. || int-এ থাকে পূর্ণ সংখ্যা, যেমন ২৫০ বস্তা। || *i
+> double holds parts too, like 2.75 litres of oil. || double-এ ভগ্নাংশও থাকে, যেমন ২.৭৫ লিটার তেল। || *d
+? The price is 49.50. Which container do you need? || দাম ৪৯.৫০। কোন পাত্র লাগবে?
+! d Yes. It has room for the part after the point. || ঠিক। দশমিকের পরের অংশের জায়গা এতে আছে।
+x i int would keep only 49. || int রাখবে শুধু ৪৯।
+x a char is for one letter. || char এক অক্ষরের জন্য।
+CODE ch2_sizes.c
+TERM type | ধরন (টাইপ) | What kind of value a variable holds. | ভ্যারিয়েবলে কী ধরনের মান থাকে।
+TERM char | ক্যার | One byte. Holds one character. | এক বাইট। এক অক্ষর ধরে।
+TERM double | ডাবল | A decimal number with about 15 exact digits. | দশমিক সংখ্যা, প্রায় ১৫ ঘর পর্যন্ত নিখুঁত।
+TERM short, long | শর্ট, লং | Smaller or bigger whole numbers. | ছোট বা বড় মাপের পূর্ণ সংখ্যা।
+TERM signed, unsigned | সাইন্ড, আনসাইন্ড | With minus values, or only zero and above. | ঋণাত্মকসহ, অথবা শুধু শূন্য ও তার বেশি।
+TERM byte | বাইট | Eight bits. The unit in which sizes are measured. | আট বিট। মাপের একক।
+TERM sizeof | সাইজঅফ | Tells how many bytes something takes. | কোনো কিছু কত বাইট জায়গা নেয়, তা বলে।
+
+## 2.3 Constants · ধ্রুবক
+EN: A constant is a value written straight into the program: `25`, `3.5`, `'A'`, `"tea"`. Single quotes mean one character. Double quotes mean text, with the hidden `\0` at the end. `enum` gives names to a list of numbers.
+BN: ধ্রুবক হলো প্রোগ্রামে সরাসরি লেখা মান: `25`, `3.5`, `'A'`, `"tea"`। একক কোটেশন মানে এক অক্ষর। ডাবল কোটেশন মানে লেখা, শেষে লুকানো `\0`। `enum` এক তালিকা সংখ্যাকে নাম দেয়।
+TECH: An online order moves through NEW, PAID, SENT and DONE. Inside the program these are an `enum`: 0, 1, 2, 3 with names people can read. || অনলাইন অর্ডার যায় NEW, PAID, SENT, DONE ধাপে। প্রোগ্রামের ভেতরে এটা একটা `enum`: ০, ১, ২, ৩, কিন্তু মানুষের পড়ার মতো নামসহ।
+WARN: Mixing up `'x'` and `"x"`. The first is one character. The second is text of two bytes: `x` and `\0`. || `'x'` আর `"x"` গুলিয়ে ফেলা। প্রথমটা এক অক্ষর। দ্বিতীয়টা দুই বাইটের লেখা: `x` আর `\0`।
+@ g woman 1b Grandma|দাদি; a card 3a ='A' character|অক্ষর; ~n card 4a =65 its number|তার নম্বর; b card 3b ="A" text|লেখা; ~h card 4b =A_\0 two bytes|দুই বাইট
+> They look alike: 'A' and "A". Only the quotes differ. || দেখতে একই: 'A' আর "A"। তফাত শুধু কোটেশনে। || g:"Same thing?|একই জিনিস?"
+> With single quotes it is one character. Inside, it is the number 65. || একক কোটেশনে এক অক্ষর। ভেতরে সেটা ৬৫ সংখ্যা। || +n, *a
+> With double quotes it is text: the letter and a hidden \0. || ডাবল কোটেশনে সেটা লেখা: অক্ষরটা আর লুকানো \0। || +h, *b
+> One bangle, or a box with one bangle in it. Not the same! || একটা চুড়ি, আর একটা চুড়ি ভরা বাক্স। এক নয়! || g:"Now I see.|এবার বুঝলাম।"
+? Which one has a hidden \0 with it? || কোনটার সঙ্গে লুকানো \0 আছে?
+! b Yes. Text in double quotes always ends with \0. || ঠিক। ডাবল কোটেশনের লেখা সবসময় \0 দিয়ে শেষ।
+x a This is a single character, nothing more. || এটা শুধু একটা অক্ষর।
+CODE ch2_constants.c
+TERM constant | ধ্রুবক | A value written directly in the code. | কোডে সরাসরি লেখা মান।
+TERM octal, hexadecimal | অক্টাল, হেক্সাডেসিমেল | Numbers in base 8 (`031`) and base 16 (`0x19`). | ৮-ভিত্তিক (`031`) আর ১৬-ভিত্তিক (`0x19`) সংখ্যা।
+TERM enumeration (enum) | ইনাম | Names for a list of whole numbers, starting from 0. | পূর্ণ সংখ্যার তালিকার নাম, শুরু ০ থেকে।
+TERM ASCII | অ্যাসকি | The table that gives each letter a number. `'A'` is 65. | যে তালিকায় প্রতিটা অক্ষরের নম্বর আছে। `'A'` হলো ৬৫।
+TERM suffix | সাফিক্স | A letter after a number: `5L` is long, `2.5f` is float. | সংখ্যার পরের অক্ষর: `5L` মানে long, `2.5f` মানে float।
+
+## 2.4 Declarations and const · ঘোষণা ও const
+EN: Before you use a variable, announce it: type first, then name. You may give the first value at the same time. Write `const` in front, and the value is locked. The compiler will complain if anyone tries to change it.
+BN: ব্যবহারের আগে ভ্যারিয়েবলের ঘোষণা দিতে হয়: আগে ধরন, পরে নাম। সঙ্গে প্রথম মানও দেওয়া যায়। সামনে `const` লিখলে মানটা তালাবন্ধ। কেউ বদলাতে গেলে কম্পাইলার আপত্তি করে।
+TECH: A function that only reads your text says so with `const char *`. Then callers know their data is safe. || যে ফাংশন শুধু পড়ে, সে `const char *` লিখে সেটা জানায়। তখন যে ডাকে সে জানে তার তথ্য নিরাপদ।
+WARN: Using a variable before giving it a value. Inside a function it starts with rubbish, shown as `?` in our recordings. || মান দেওয়ার আগেই ভ্যারিয়েবল ব্যবহার। ফাংশনের ভেতরে শুরুতে থাকে আবর্জনা, আমাদের রেকর্ডিংয়ে যেটা `?`।
+@ m man 1b Shopkeeper|দোকানি; a tin 3b =10 stock|মজুত; b tin 4b =31 DAYS; ~l lock 4a const; ~h child 5a Boy|ছেলে
+> Two tins, both with a first value. || দুটো কৌটা, দুটোতেই প্রথম মান দেওয়া। || m:"Announce, then use.|আগে নাম, পরে কাজ।"
+> The second one gets a lock: const. || দ্বিতীয়টায় তালা পড়ল: const। || +l, *b
+> stock can change during the day. || stock সারা দিনে বদলাতে পারে। || a=9
+> The boy tries to change DAYS. The compiler stops him at once. || ছেলেটা DAYS বদলাতে চায়। কম্পাইলার সঙ্গে সঙ্গে আটকায়। || +h, h:"It will not open!|খুলছে না!"
+? Which tin can still get a new value? || কোন কৌটায় এখনো নতুন মান রাখা যায়?
+! a Yes. It has no const lock. || ঠিক। এতে const-এর তালা নেই।
+x b const keeps this value the same. || const এই মান একই রাখে।
+CODE ch2_const.c
+TERM initialization | প্রথম মান দেওয়া | Giving a value in the same line as the declaration. | ঘোষণার লাইনেই মান দেওয়া।
+TERM const | কনস্ট | "This value will not be changed here." | "এই মান এখানে বদলানো হবে না।"
+TERM garbage value | আবর্জনা মান | The leftover rubbish in a variable that was never set. | মান না দেওয়া ভ্যারিয়েবলে পড়ে থাকা আবর্জনা।
+
+## 2.5 Arithmetic signs · হিসাবের চিহ্ন
+EN: You know `+`, `-`, `*` and `/`. The new one is `%`: it gives what is left over after dividing. Multiplying and dividing happen before adding, as in school, and brackets come first.
+BN: `+`, `-`, `*`, `/` তো চেনেন। নতুনটা হলো `%`: ভাগ করার পর যা বাকি থাকে। স্কুলের মতোই গুণ-ভাগ আগে, যোগ-বিয়োগ পরে, আর বন্ধনী সবার আগে।
+TECH: `%` keeps things going round: `(hour + 5) % 24` never goes past 23, and `ticket % 3` shares customers among three counters. || `%` জিনিস ঘোরায়: `(hour + 5) % 24` কখনো ২৩ পেরোয় না, আর `ticket % 3` গ্রাহকদের তিন কাউন্টারে ভাগ করে।
+WARN: Using `%` with decimals. It works only for whole numbers. For decimals use `fmod`. || দশমিক সংখ্যায় `%` ব্যবহার। এটা শুধু পূর্ণ সংখ্যায় চলে। দশমিকের জন্য `fmod`।
+@ g woman 1b Grandma|দাদি; t card 2a =17 mangoes|আম; a child 3b Rafi|রাফি; b child #2f7d5b 4b Mitu|মিতু; c child #7a55a5 5b Joy|জয়; ~l basket 3a left over|বাকি; ~d card 4a =17/3=5 each|প্রত্যেকে; ~r card 5a =17%3=2 left|বাকি
+> 17 mangoes, 3 grandchildren. || ১৭টা আম, ৩ নাতি-নাতনি। || g:"Equal shares!|সমান ভাগ!"
+> Each child gets 5. That is 17 / 3. || প্রত্যেকে পায় ৫টা। এটাই 17 / 3। || +d
+> Two mangoes stay in the basket. That is 17 % 3. || ঝুড়িতে থাকে ২টা। এটাই 17 % 3। || +l, +r
+? Which card is made by the % sign? || % চিহ্ন দিয়ে কোন কার্ডটা পাওয়া গেল?
+! r Yes. % gives the remainder. || ঠিক। % দেয় ভাগশেষ।
+x d This is the share, from the / sign. || এটা ভাগফল, / চিহ্ন থেকে।
+x t This is what we started with. || এটা দিয়ে শুরু হয়েছিল।
+CODE ch2_share.c
+TERM operator | অপারেটর | A sign that does something with values, like `+`. | যে চিহ্ন মান নিয়ে কাজ করে, যেমন `+`।
+TERM operand | অপারেন্ড | A value the sign works on. | যে মানের ওপর চিহ্ন কাজ করে।
+TERM modulus (%) | মডুলাস | The remainder after division. | ভাগশেষ।
+TERM expression | এক্সপ্রেশন | A piece of code that gives a value, like `a + 2`. | যে টুকরো থেকে একটা মান পাওয়া যায়, যেমন `a + 2`।
+
+## 2.6 Comparing and combining · তুলনা ও শর্ত জোড়া
+EN: `==` asks "are they equal?", `!=` "are they different?", and `<`, `>`, `<=`, `>=` compare sizes. The answer is 1 for true and 0 for false. `&&` means both, `||` means at least one, `!` means not.
+BN: `==` জিজ্ঞেস করে "সমান কি?", `!=` "আলাদা কি?", আর `<`, `>`, `<=`, `>=` ছোট-বড় মেলায়। উত্তর সত্য হলে ১, মিথ্যা হলে ০। `&&` মানে দুটোই, `||` মানে অন্তত একটা, `!` মানে না।
+TECH: A cash machine checks `card_ok && pin_ok`. If the card is bad, C does not even look at the PIN. This is called short circuit. || এটিএম দেখে `card_ok && pin_ok`। কার্ড খারাপ হলে সি পিন আর দেখেই না। একে বলে শর্ট সার্কিট।
+WARN: Writing `if (x = 5)` instead of `if (x == 5)`. One `=` puts 5 into x, and the test is always true. || `if (x == 5)`-এর বদলে `if (x = 5)` লেখা। একটা `=` মানে x-এ ৫ রাখা, তখন শর্ত সবসময় সত্য।
+@ g guard 3b Gatekeeper|দারোয়ান; t card 1a =1 ticket?|টিকিট আছে?; m child 1b Boy|ছেলে; a card 5a =0 with parent?|অভিভাবক আছে?; ~r no 5b result|ফল
+> Rule at the gate: a ticket AND a parent. || গেটের নিয়ম: টিকিট এবং সঙ্গে অভিভাবক। || g:"Both, please.|দুটোই চাই।"
+> Ticket: yes, 1. || টিকিট: আছে, ১। || *t
+> Parent: no, 0. || অভিভাবক: নেই, ০। || *a
+> 1 && 0 is 0. He may not go in. || 1 && 0 হলো 0। ঢুকতে পারবে না। || +r
+? If the rule were OR (at least one), which card would have been enough? || নিয়ম যদি হতো অন্তত একটা, তাহলে কোন কার্ডটাই যথেষ্ট ছিল?
+! t Yes. For OR, a single 1 is enough. || ঠিক। "অথবা"-র বেলায় একটা ১ থাকলেই চলে।
+x a This is 0, so it does not help. || এটা ০, তাই কাজে লাগে না।
+CODE ch2_gate.c
+TERM relational operator | তুলনার চিহ্ন | `<`, `>`, `<=`, `>=`: compares two values. | `<`, `>`, `<=`, `>=`: দুটো মান তুলনা করে।
+TERM == and != | সমান ও অসমান | Equal, and not equal. | সমান কি না, অসমান কি না।
+TERM && (and), \|\| (or), ! (not) | এবং, অথবা, না | Join or flip true and false. | সত্য-মিথ্যা জোড়া দেয় বা উল্টে দেয়।
+TERM true and false | সত্য ও মিথ্যা | In C, 0 is false and everything else is true. | সি-তে ০ মিথ্যা, বাকি সব সত্য।
+TERM short circuit | শর্ট সার্কিট | Stopping as soon as the answer is known. | উত্তর জানা হয়ে গেলে বাকিটা না দেখা।
+
+## 2.7 Changing the type · ধরন বদলানো
+EN: When a small kind meets a bigger kind, C quietly makes the small one bigger: `int` with `double` becomes `double`. Going down loses something: 3.9 put into an `int` becomes 3. You can ask for a change yourself with a cast: `(double) x`.
+BN: ছোট ধরন আর বড় ধরন একসঙ্গে এলে সি চুপচাপ ছোটটাকে বড় করে নেয়: `int` আর `double` মিলে `double`। উল্টো দিকে গেলে কিছু হারায়: ৩.৯-কে `int`-এ রাখলে হয় ৩। নিজে বদলাতে চাইলে লিখুন `(double) x`।
+TECH: The Ariane 5 rocket was lost in 1996 after a large decimal number was squeezed into a 16-bit whole number and did not fit. || ১৯৯৬ সালে আরিয়ান ৫ রকেট নষ্ট হয়, কারণ একটা বড় দশমিক সংখ্যাকে ১৬-বিটের পূর্ণ সংখ্যায় ঠেসে ঢোকানো হয়েছিল, আঁটেনি।
+WARN: `(double)(1 / 2)` is 0, because the division happens first, with whole numbers. Write `(double) 1 / 2`. || `(double)(1 / 2)` হয় ০, কারণ আগে পূর্ণ সংখ্যার ভাগ হয়। লিখুন `(double) 1 / 2`।
+@ g woman 1b Grandma|দাদি; j tin 3b =3.9 double; c tin 4b int; ~w bin 5b lost|হারাল; ~a card 3a =(int) cast|বদলের আদেশ
+> 3.9 litres of milk in the big jar. || বড় বয়ামে ৩.৯ লিটার দুধ। || g:"I need the other jar.|অন্য বয়ামে ঢালি।"
+> The other jar takes whole litres only. She pours. || অন্য বয়ামে শুধু পুরো লিটার ধরে। সে ঢালল। || +a, *j
+> 3 goes in. The 0.9 is lost. It is not rounded to 4! || ঢুকল ৩। বাকি ০.৯ হারাল। ৪ হয় না! || c=3, +w
+? Where is the fraction 0.9 after going into an int? || int-এ যাওয়ার পর ০.৯ অংশটা কোথায়?
+! w Yes. It is simply thrown away. || ঠিক। সোজা ফেলে দেওয়া হয়।
+x c The int keeps only 3. || int-এ থাকে শুধু ৩।
+CODE ch2_convert.c
+TERM type conversion | ধরন বদল | Turning a value of one type into another. | এক ধরনের মানকে আরেক ধরনে নেওয়া।
+TERM cast | কাস্ট | A conversion you ask for: `(double) x`. | নিজে চেয়ে নেওয়া বদল: `(double) x`।
+TERM promotion | প্রমোশন | Small kinds like `char` become `int` in calculations. | হিসাবের সময় `char`-এর মতো ছোট ধরন `int` হয়ে যায়।
+TERM truncation | ছেঁটে ফেলা | Cutting off the fraction without rounding. | রাউন্ড না করে ভগ্নাংশ বাদ দেওয়া।
+
+## 2.8 ++ and -- · এক বাড়ানো, এক কমানো
+EN: `n++` adds one and `n--` takes one away. The place of the sign matters: `n++` uses the old value first and then adds. `++n` adds first and then uses the new value.
+BN: `n++` এক যোগ করে, `n--` এক কমায়। চিহ্ন কোথায় বসল তা জরুরি: `n++` আগে পুরোনো মান ব্যবহার করে, পরে যোগ করে। `++n` আগে যোগ করে, পরে নতুন মান ব্যবহার করে।
+TECH: Copying text in C is often one short line: `while ((*to++ = *from++) != '\0')`. The `++` moves both pointers one letter on each round. || সি-তে লেখা কপি করা অনেক সময় এক লাইনে হয়: `while ((*to++ = *from++) != '\0')`। `++` প্রতিবার দুটো পয়েন্টারকে এক অক্ষর এগিয়ে দেয়।
+WARN: Using it twice on one variable in one line, like `i = i++ + 1`. The C rules give no answer to that. || এক লাইনে একই ভ্যারিয়েবলে দুবার ব্যবহার, যেমন `i = i++ + 1`। সি-র নিয়মে এর কোনো নির্দিষ্ট উত্তর নেই।
+@ a man 1a Rafi: n++|রাফি: n++; n tin 3a =5 n; x tin 5a got|পেল; b woman 1b Mitu: ++m|মিতু: ++m; m tin 3b =5 m; y tin 5b got|পেল
+> Two number machines, both showing 5. || দুটো নম্বরের যন্ত্র, দুটোতেই ৫। || a:"Mine first.|আগে আমারটা।"
+> n++ : Rafi takes the old number, 5. Then the machine moves to 6. || n++ : রাফি নিল পুরোনো নম্বর, ৫। তারপর যন্ত্র হলো ৬। || x=5, n=6
+> ++m : the machine moves to 6 first. Then Mitu takes 6. || ++m : যন্ত্র আগে হলো ৬। তারপর মিতু নিল ৬। || m=6, y=6
+? Which tin holds the old value, taken before adding? || যোগ করার আগের পুরোনো মান কোন কৌটায়?
+! x Yes. n++ gives the old value. || ঠিক। n++ দেয় পুরোনো মান।
+x y ++m gives the new value. || ++m দেয় নতুন মান।
+CODE ch2_plusplus.c
+TERM increment | ইনক্রিমেন্ট | Adding one: `++`. | এক বাড়ানো: `++`।
+TERM decrement | ডিক্রিমেন্ট | Taking one away: `--`. | এক কমানো: `--`।
+TERM prefix, postfix | প্রিফিক্স, পোস্টফিক্স | Sign before the name (change first) or after it (use first). | চিহ্ন নামের আগে (আগে বদল) বা পরে (আগে ব্যবহার)।
+
+## 2.9 Working with single bits · এক এক বিট নিয়ে কাজ
+EN: Inside the machine a number is a row of tiny switches, each on (1) or off (0). `&` keeps a switch only if both are on. `|` turns it on if either is on. `^` is on when they differ. `~` flips all. `<<` and `>>` slide the row left or right.
+BN: যন্ত্রের ভেতরে সংখ্যা মানে একসারি ছোট সুইচ, চালু (১) বা বন্ধ (০)। `&` দুটোই চালু থাকলে চালু রাখে। `|` যেকোনো একটা চালু থাকলেই চালু। `^` দুটো আলাদা হলে চালু। `~` সব উল্টে দেয়। `<<` আর `>>` পুরো সারি বাঁয়ে বা ডানে সরায়।
+TECH: File permissions in Linux are bits: read 4, write 2, run 1. `4 | 2` gives 6, "read and write". || লিনাক্সে ফাইলের অনুমতি আসলে বিট: পড়া ৪, লেখা ২, চালানো ১। `4 | 2` হয় ৬, মানে "পড়া ও লেখা"।
+WARN: Mixing up `&` and `&&`. The first works on every bit, the second asks one yes-or-no question. || `&` আর `&&` গুলিয়ে ফেলা। প্রথমটা প্রতিটা বিটে কাজ করে, দ্বিতীয়টা একটা হ্যাঁ-না প্রশ্ন।
+@ m man 1b Father|বাবা; a bulb 2a 4: kitchen|৪: রান্নাঘর; b bulb! 3a 2: porch|২: বারান্দা; c bulb! 4a 1: yard|১: উঠান; ~d bulb 3b 2: porch|২: বারান্দা; n tin 5b =4 number|সংখ্যা
+> Three lamps, worth 4, 2 and 1. Only the kitchen is on: the number is 4. || তিনটা বাতি, দাম ৪, ২ আর ১। শুধু রান্নাঘর জ্বলছে: সংখ্যা ৪। || m:"100 in switches.|সুইচে 100।"
+> number | 2 switches on lamp 2 and leaves the others alone. || number | 2 শুধু ২ নম্বর বাতি জ্বালায়, বাকিগুলো যেমন ছিল তেমনই। || -b, d>3a, n=6
+> number & 4 asks: is lamp 4 on? Yes. || number & 4 জিজ্ঞেস করে: ৪ নম্বর জ্বলছে? হ্যাঁ। || *a
+? Which lamp is still off, so number & 1 gives 0? || কোন বাতিটা এখনো নেভা, তাই number & 1 দেয় ০?
+! c Yes. Its bit is 0. || ঠিক। এর বিট ০।
+x a This one is on, worth 4. || এটা জ্বলছে, দাম ৪।
+x d We switched this on with | 2. || এটা আমরা | 2 দিয়ে জ্বালিয়েছি।
+CODE ch2_bits.c
+TERM bit | বিট | One switch: 0 or 1. | একটা সুইচ: ০ বা ১।
+TERM & \| ^ ~ | বিটের চিহ্ন | And, or, different, flip, done on every bit. | প্রতিটা বিটে: এবং, অথবা, আলাদা, উল্টো।
+TERM << and >> | বাঁয়ে ও ডানে সরানো | Slide the bits. One step left doubles the number. | বিট সরায়। এক ধাপ বাঁয়ে মানে দ্বিগুণ।
+TERM mask | মাস্ক | A number used to pick out certain bits. | নির্দিষ্ট বিট বাছার জন্য ব্যবহৃত সংখ্যা।
+
+## 2.10 Short ways to assign · ছোট করে মান বদলানো
+EN: `total = total + 5` is so common that C has a short form: `total += 5`. The same works with `-=`, `*=`, `/=`, `%=` and the bit signs. Read it as "increase total by 5".
+BN: `total = total + 5` এত বেশি লাগে যে সি-তে ছোট রূপ আছে: `total += 5`। একইভাবে `-=`, `*=`, `/=`, `%=` আর বিটের চিহ্নও চলে। পড়ুন "total ৫ বাড়াও"।
+TECH: In long names it also prevents mistakes: `order.items[i].price *= 0.9` names the place once, so it cannot be mistyped the second time. || লম্বা নামে ভুলও কমে: `order.items[i].price *= 0.9` লিখলে জায়গাটা একবারই লিখতে হয়, দ্বিতীয়বার ভুল লেখার ভয় নেই।
+WARN: `x *= y + 1` means `x = x * (y + 1)`, not `x * y + 1`. || `x *= y + 1` মানে `x = x * (y + 1)`, `x * y + 1` নয়।
+@ s man 1b Shopkeeper|দোকানি; t tin 3b =100 cash box|ক্যাশ বাক্স; a card 2a =+=_50 sale|বিক্রি; b card 3a =-=_30 tea|চা; c card 4a =*=_2 good day|ভালো দিন
+> The cash box holds 100 taka. || ক্যাশ বাক্সে ১০০ টাকা। || s:"Three slips today.|আজ তিনটা চিরকুট।"
+> += 50 : put 50 more in. Now 150. || += 50 : আরও ৫০ রাখো। এখন ১৫০। || *a, t=150
+> -= 30 : take 30 out. Now 120. || -= 30 : ৩০ বের করো। এখন ১২০। || *b, t=120
+> *= 2 : double it. Now 240. || *= 2 : দ্বিগুণ করো। এখন ২৪০। || *c, t=240
+? Which slip made the box smaller? || কোন চিরকুটে টাকা কমল?
+! b Yes. -= takes away. || ঠিক। -= কমায়।
+x a += adds. || += বাড়ায়।
+x c *= multiplies. || *= গুণ করে।
+CODE ch2_assign.c
+TERM compound assignment | যৌগিক অ্যাসাইনমেন্ট | `+=`, `-=`, `*=` and friends: change a variable in place. | `+=`, `-=`, `*=` ইত্যাদি: ভ্যারিয়েবলকে জায়গাতেই বদলানো।
+TERM bit count | বিট গোনা | Counting how many switches are on, one shift at a time. | এক ঘর করে সরিয়ে কয়টা সুইচ চালু তা গোনা।
+
+## 2.11 The ? : choice · ? : দিয়ে বাছাই
+EN: `a > b ? a : b` is a question with two answers. If the question is true you get the first, otherwise the second. It is a small `if` that gives a value.
+BN: `a > b ? a : b` হলো এক প্রশ্ন, দুই উত্তর। প্রশ্ন সত্য হলে প্রথমটা, না হলে দ্বিতীয়টা। এটা এমন এক ছোট `if`, যেটা মান দেয়।
+TECH: Good messages use it: `n == 1 ? "message" : "messages"` prints "1 message" but "2 messages". || ভালো বার্তা লিখতে লাগে: `n == 1 ? "message" : "messages"` লিখলে "1 message" কিন্তু "2 messages" ছাপে।
+WARN: Putting one `?:` inside another. It works, but few people can read it. Use `if` then. || একটা `?:`-এর ভেতরে আরেকটা। চলে, কিন্তু পড়া কঠিন। তখন `if` লিখুন।
+@ m woman 1b Mother|মা; q cloud 2a raining?|বৃষ্টি?; a umbrella 4a umbrella|ছাতা; b glasses 4b sunglasses|রোদচশমা; ~r bag 2b bag|ব্যাগ
+> raining ? umbrella : sunglasses || raining ? ছাতা : রোদচশমা || m:"What goes in the bag?|ব্যাগে কী নেব?"
+> The question first: is it raining? Yes. || আগে প্রশ্ন: বৃষ্টি হচ্ছে? হ্যাঁ। || *q
+> So the value is the one before the colon: the umbrella. || তাই মান হলো কোলনের আগেরটা: ছাতা। || +r, a>3b
+? If it were not raining, which one would she take? || বৃষ্টি না হলে কোনটা নিত?
+! b Yes. The part after the colon. || ঠিক। কোলনের পরের অংশ।
+x a This is for "true". || এটা "সত্য" হলে।
+CODE ch2_choice.c
+TERM conditional expression (?:) | শর্তযুক্ত এক্সপ্রেশন | Question ? value if true : value if false. | প্রশ্ন ? সত্য হলে এই মান : মিথ্যা হলে ওই মান।
+TERM ternary operator | টার্নারি অপারেটর | Another name for `?:`, because it has three parts. | `?:`-এর আরেক নাম, কারণ এর তিনটা অংশ।
+
+## 2.12 Who goes first · কে আগে
+EN: When many signs meet in one line, C follows an order: brackets, then `* / %`, then `+ -`, then comparing, then `&&`, then `||`, and last `=`. If you are not sure, use brackets. Readers will thank you.
+BN: এক লাইনে অনেক চিহ্ন থাকলে সি একটা ক্রম মানে: বন্ধনী, তারপর `* / %`, তারপর `+ -`, তারপর তুলনা, তারপর `&&`, তারপর `||`, সবশেষে `=`। সন্দেহ থাকলে বন্ধনী দিন। যে পড়বে সে খুশি হবে।
+TECH: Compilers warn about risky lines such as `if (flags & 1 == 0)`. There `==` goes first, which is almost never what you want. || কম্পাইলার `if (flags & 1 == 0)`-এর মতো লাইনে সতর্ক করে। এখানে `==` আগে হয়, যা প্রায় কখনোই চাওয়া হয় না।
+WARN: Thinking C works out the two sides of `+` in a fixed order. In `f() + g()`, either one may run first. || `+`-এর দুই পাশ নির্দিষ্ট ক্রমে হয় ভাবা। `f() + g()`-তে যেকোনোটা আগে চলতে পারে।
+@ g guard 1b Queue keeper|লাইনের মানুষ; a card 2a =2 ; p card 3a =+ later|পরে; b card 4a =3*4 first|আগে; ~r tin 4b =12 ; ~s tin 3b =14 answer|উত্তর
+> 2 + 3 * 4. Who goes first, + or *? || 2 + 3 * 4। কে আগে, + না *? || g:"* is the elder.|* হলো মুরব্বি।"
+> * has a higher place, so 3 * 4 goes first: 12. || *-এর মর্যাদা বেশি, তাই আগে 3 * 4: ১২। || *b, +r
+> Then 2 + 12 is 14. Not 20! || তারপর 2 + 12 হলো ১৪। ২০ নয়! || *p, -r, +s
+? In (2 + 3) * 4, which part has to wait? || (2 + 3) * 4 লিখলে কোন অংশকে অপেক্ষা করতে হয়?
+! b Yes. With (2 + 3) * 4 the multiplication waits, and you get 20. || ঠিক। (2 + 3) * 4 লিখলে গুণ অপেক্ষা করে, উত্তর ২০।
+x p With brackets, + is the first to go. || বন্ধনী দিলে + সবার আগে হয়।
+CODE ch2_order.c
+TERM precedence | অগ্রাধিকার | Which sign is worked out first. | কোন চিহ্নের কাজ আগে হবে।
+TERM associativity | অ্যাসোসিয়েটিভিটি | For equal signs: left to right, or right to left. | সমান মর্যাদার চিহ্নে: বাঁ থেকে ডানে, নাকি ডান থেকে বাঁয়ে।
+TERM side effect | পার্শ্বপ্রভাব | A change that happens while a value is worked out, like in `n++`. | মান বের করার সময় ঘটে যাওয়া বদল, যেমন `n++`।

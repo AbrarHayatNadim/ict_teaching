@@ -1,0 +1,162 @@
+# 6 | Structures | স্ট্রাকচার
+Putting things that belong together into one bundle, and joining bundles into lists and trees. || যেগুলো একসঙ্গে থাকার কথা, সেগুলো এক আঁটিতে বাঁধা, আর আঁটি জুড়ে তালিকা ও গাছ বানানো।
+
+## 6.1 One bundle with a name · এক আঁটিতে সব তথ্য
+EN: A structure ties different kinds of values into one thing, like an identity card: name, age, height. Each part is called a member, and a dot reaches it: `girl.age`.
+BN: স্ট্রাকচার নানা ধরনের মানকে এক জিনিসে বাঁধে, পরিচয়পত্রের মতো: নাম, বয়স, উচ্চতা। প্রতিটা অংশের নাম মেম্বার, ডট দিয়ে পৌঁছানো যায়: `girl.age`।
+TECH: A contact in your phone is a structure: name, number, picture, birthday, all moving together. || ফোনের একটা কন্ট্যাক্ট আসলে স্ট্রাকচার: নাম, নম্বর, ছবি, জন্মদিন, সব একসঙ্গে চলে।
+WARN: Forgetting the `;` after the closing bracket of the structure. The error message then points to the wrong line. || স্ট্রাকচারের শেষ বন্ধনীর পর `;` ভুলে যাওয়া। তখন ভুলের বার্তা অন্য লাইন দেখায়।
+@ g woman 1b Mother|মা; a card 2a =Rina name|নাম; b card 3a =9 age|বয়স; c card 4a =1.3 height|উচ্চতা; ~s folder 3b girl|girl
+> Three loose slips about one child. Easy to lose. || এক মেয়ের তিনটা আলগা চিরকুট। হারানো সহজ। || g:"Where is the age?|বয়সেরটা কোথায়?"
+> Put them into one folder. That is a structure. || এক ফোল্ডারে রাখো। এটাই স্ট্রাকচার। || +s, *a, *b, *c
+> girl.age means: open the folder girl, take the slip age. || girl.age মানে: girl ফোল্ডার খুলে age চিরকুট নাও। || *s, *b
+> Hand over one folder, and everything goes along. || একটা ফোল্ডার দিলেই সব সঙ্গে যায়। || s>2b, g:"Here, all of it.|নিন, সব একসঙ্গে।"
+? Which one is the structure, not a member? || কোনটা স্ট্রাকচার, মেম্বার নয়?
+! s Yes. The folder holds the members. || ঠিক। ফোল্ডারে মেম্বারগুলো থাকে।
+x b age is a member. || age একটা মেম্বার।
+x a name is a member. || name একটা মেম্বার।
+CODE ch6_person.c
+TERM structure (struct) | স্ট্রাকচার | Several values of different kinds under one name. | নানা ধরনের কয়েকটা মান, এক নামে।
+TERM member | মেম্বার | One part of a structure. | স্ট্রাকচারের একটা অংশ।
+TERM . (dot) | ডট | Takes a member: `girl.age`. | মেম্বার নেয়: `girl.age`।
+TERM structure tag | স্ট্রাকচারের নাম | The name after `struct`, such as `person`. | `struct`-এর পরের নাম, যেমন `person`।
+
+## 6.2 Structures and functions · স্ট্রাকচার ও ফাংশন
+EN: You can give a structure to a function and get one back. The function gets a copy, as always. If the structure is big, or should be changed, give its address, and use the arrow: `p->x` means "the x of the thing p points at".
+BN: ফাংশনে স্ট্রাকচার দেওয়া যায়, ফেরতও নেওয়া যায়। বরাবরের মতো ফাংশন পায় কপি। বড় হলে বা বদলাতে চাইলে ঠিকানা দিন, আর তীর চিহ্ন লিখুন: `p->x` মানে "p যাকে দেখায় তার x"।
+TECH: Every C library for windows, files or networks works with `thing->member`. You will see the arrow all over the Linux kernel. || উইন্ডো, ফাইল, নেটওয়ার্ক, সব সি লাইব্রেরি চলে `thing->member` দিয়ে। লিনাক্সের ভেতরেও সবখানে এই তীর।
+WARN: Writing `*p.x`. The dot goes first, so it is wrong. Write `(*p).x` or better `p->x`. || `*p.x` লেখা। ডট আগে হয়, তাই ভুল। লিখুন `(*p).x`, আরও ভালো `p->x`।
+@ m man 1b main|মেইন; b car 2b taxi|ট্যাক্সি; x card 3b =5 taxi.x; f woman 5b move|সরায়; p card 5a =&taxi address|ঠিকানা
+> The taxi stands at place 5. || ট্যাক্সি দাঁড়িয়ে ৫ নম্বর জায়গায়। 
+> main tells move where the taxi is. It hands over the address. || main বলল ট্যাক্সি কোথায়। দিল ঠিকানা। || *p, p->b
+> p->x += 3 : she goes there and moves the real taxi. || p->x += 3 : সে গিয়ে আসল ট্যাক্সিটাই সরাল। || x=8
+> No copy was made. main sees 8 too. || কোনো কপি হয়নি। main-ও দেখে ৮। || p-/b, m:"It is at 8 now.|এখন ৮-এ।"
+? What did main hand to move? || main কী দিয়েছিল?
+! p Yes. The address, so p-> could be used. || ঠিক। ঠিকানা, তাই p-> চলল।
+x b The taxi itself was not copied. || ট্যাক্সি নিজে কপি হয়নি।
+CODE ch6_point.c
+TERM -> (arrow) | তীর | Takes a member through a pointer: `p->x`. | পয়েন্টার দিয়ে মেম্বার নেয়: `p->x`।
+TERM structure assignment | স্ট্রাকচার কপি | `a = b` copies all members at once. | `a = b` লিখলে সব মেম্বার একসঙ্গে কপি হয়।
+
+## 6.3 A list of structures · স্ট্রাকচারের তালিকা
+EN: One structure is one card. An array of structures is the whole card box: every student, each with a roll number and a mark. `list[2].mark` is the mark on the third card.
+BN: একটা স্ট্রাকচার মানে একটা কার্ড। স্ট্রাকচারের অ্যারে মানে পুরো কার্ডের বাক্স: প্রতিটা ছাত্র, রোল আর নম্বরসহ। `list[2].mark` মানে তৃতীয় কার্ডের নম্বর।
+TECH: A table in a database, when read into a C program, usually becomes exactly this: one structure for each row. || ডেটাবেসের টেবিল সি প্রোগ্রামে পড়লে সাধারণত এটাই হয়: প্রতি সারির জন্য একটা স্ট্রাকচার।
+WARN: Keeping two separate arrays, `roll[]` and `mark[]`, and sorting only one. Now everybody has somebody else's mark. || `roll[]` আর `mark[]` আলাদা অ্যারে রেখে শুধু একটা সাজানো। তখন সবার নম্বর অন্যের হয়ে যায়।
+@ t woman 1b Teacher|আপা; a card 2a =Asma list[0].name; b card 3a =Bilu list[1].name; c card 4a =Joy list[2].name; d card #d9efe2 2b =78 list[0].mark; e card #d9efe2 3b =64 list[1].mark; f card #d9efe2 4b =91 list[2].mark
+> Three cards. Each has a name and a mark, one above the other. || তিনটা কার্ড। প্রতিটায় নাম আর নম্বর, ওপরে-নিচে। 
+> list[0] is the whole first card: Asma and 78. || list[0] মানে পুরো প্রথম কার্ড: Asma আর ৭৮। || *a, *d
+> list[1].mark is one number on the second card. || list[1].mark দ্বিতীয় কার্ডের একটা সংখ্যা। || *e
+? Tap list[2].mark. || list[2].mark ছুঁয়ে দেখান।
+! f Yes. Third card, the mark: 91. || ঠিক। তৃতীয় কার্ড, নম্বর: ৯১।
+x c That is list[2].name. || এটা list[2].name।
+x d That is list[0].mark. || এটা list[0].mark।
+CODE ch6_class.c
+TERM array of structures | স্ট্রাকচারের অ্যারে | A row of cards, all of the same kind. | একই রকম কার্ডের সারি।
+TERM record | রেকর্ড | One card: everything about one thing. | একটা কার্ড: এক জিনিসের সব তথ্য।
+
+## 6.4 Walking along with a pointer · পয়েন্টার দিয়ে কার্ড দেখা
+EN: Instead of `list[i]` you can keep a pointer to the current card. `p++` goes to the next whole card, however big it is. Never guess a structure's size: the computer may leave gaps inside, so ask `sizeof`.
+BN: `list[i]`-এর বদলে এখনকার কার্ডের একটা পয়েন্টার রাখা যায়। `p++` মানে পরের পুরো কার্ড, যত বড়ই হোক। স্ট্রাকচারের মাপ আন্দাজ করবেন না: ভেতরে ফাঁকা থাকতে পারে, `sizeof` দিয়ে জানুন।
+TECH: A `char` followed by an `int` often takes 8 bytes, not 5, because the machine reads an `int` faster at places that divide by 4. This is alignment. || `char`-এর পরে `int` থাকলে প্রায়ই লাগে ৮ বাইট, ৫ নয়। কারণ ৪ দিয়ে ভাগ যায় এমন জায়গা থেকে যন্ত্র `int` দ্রুত পড়ে। এর নাম অ্যালাইনমেন্ট।
+WARN: Going below the start of an array with a pointer. Even making such a pointer is not allowed in C. || পয়েন্টার নিয়ে অ্যারের শুরুর আগে যাওয়া। সি-তে এমন পয়েন্টার বানানোও নিষেধ।
+@ p man 1a p; a cupboard 1b list[0]; b cupboard 2b list[1]; c cupboard 3b list[2]; ~g bin 5b gap inside|ভেতরের ফাঁকা; ~s sign 5a =8_not_5 sizeof
+> p stands at the first cupboard. || p দাঁড়িয়ে প্রথম আলমারির সামনে। || *a
+> p++ : one step, and he is at the next cupboard. The size of the step fits the cupboard. || p++ : এক পা, আর সে পরের আলমারিতে। পায়ের মাপ আলমারির সমান। || p>2a, *b
+> Again p++. || আবার p++। || p>3a, *c
+> A cupboard may have an empty gap inside. So ask sizeof, don't guess. || আলমারির ভেতরে ফাঁকা থাকতে পারে। তাই আন্দাজ নয়, sizeof। || +g, +s
+? How far does p++ go? Tap what it steps over in one go. || p++ একবারে কতটা পার হয়?
+! c Yes. One whole cupboard, whatever its size. || ঠিক। পুরো একটা আলমারি, মাপ যা-ই হোক।
+x g Not only the gap. || শুধু ফাঁকাটুকু নয়।
+CODE ch6_walk.c
+TERM padding | ফাঁকা জায়গা | Unused bytes inside a structure. | স্ট্রাকচারের ভেতরের অব্যবহৃত বাইট।
+TERM alignment | অ্যালাইনমেন্ট | Placing values at addresses the machine likes. | যন্ত্রের সুবিধামতো ঠিকানায় মান রাখা।
+
+## 6.5 Things that point to their own kind: a tree · নিজের মতো আরেকজনকে দেখানো: গাছ
+EN: A structure can hold pointers to other structures of the same kind. A word with "smaller words to the left, bigger to the right" gives a tree. Finding a word is quick, because each step throws away one side.
+BN: স্ট্রাকচারের ভেতরে একই ধরনের আরেকটা স্ট্রাকচারের পয়েন্টার থাকতে পারে। প্রতিটা শব্দের "বাঁয়ে ছোট শব্দ, ডানে বড় শব্দ" রাখলে হয় গাছ। খোঁজা দ্রুত হয়, কারণ প্রতি ধাপে এক পাশ বাদ পড়ে।
+TECH: Folders on your disk, the parts of a web page and database indexes are all trees made of such nodes. || ডিস্কের ফোল্ডার, ওয়েব পাতার অংশ, ডেটাবেসের ইনডেক্স, সবই এমন নোডের গাছ।
+WARN: Putting a whole node inside itself: `struct node left;`. It would never end. It must be a pointer: `struct node *left;`. || নোডের ভেতরে পুরো নোড রাখা: `struct node left;`। এটা কখনো শেষ হতো না। চাই পয়েন্টার: `struct node *left;`।
+@ m card 3a =mango root|মূল; ~a card 2b =fish smaller|ছোট; ~b card 4b =rice bigger|বড়; ~d card 5b =tea bigger again|আরও বড়; w woman 1a Reader|পাঠক
+> The first word, mango, becomes the top of the tree. || প্রথম শব্দ mango হলো গাছের মাথা। || *m
+> fish comes before mango in the dictionary: go left. || অভিধানে fish আসে mango-র আগে: বাঁয়ে যাও। || +a, m->a
+> rice comes after mango: go right. || rice আসে mango-র পরে: ডানে যাও। || +b, m->b
+> tea: after mango, right. After rice, right again. || tea: mango-র পরে, ডানে। rice-এরও পরে, আবার ডানে। || +d, b->d
+? The word egg arrives. Under which word will it hang? || egg শব্দ এলো। কোন শব্দের নিচে ঝুলবে?
+! a Yes. Before mango, then before fish. || ঠিক। mango-র আগে, fish-এরও আগে।
+x b rice is on the side of the bigger words. || rice বড় শব্দের পাশে।
+x d tea is far on the bigger side. || tea একদম বড় পাশে।
+CODE ch6_tree.c
+TERM self-referential structure | নিজেকে দেখানো স্ট্রাকচার | A structure with pointers to its own kind. | যার ভেতরে একই ধরনের স্ট্রাকচারের পয়েন্টার থাকে।
+TERM node | নোড | One element of a tree or a list. | গাছ বা তালিকার একটা অংশ।
+TERM binary tree | বাইনারি গাছ | Each node has at most two branches: left and right. | প্রতি নোডে সর্বোচ্চ দুটো ডাল: বাঁ ও ডান।
+TERM malloc | ম্যালক | Borrows memory while the program runs. | প্রোগ্রাম চলার সময় মেমরি ধার নেয়।
+
+## 6.6 Finding by a code number: a hash table · কোড নম্বর দিয়ে খোঁজা: হ্যাশ টেবিল
+EN: A hash table turns a word into a drawer number with a small calculation. You go straight to that drawer. If two words land in the same drawer, they hang together in a chain called a linked list.
+BN: হ্যাশ টেবিল ছোট একটা হিসাবে শব্দকে ড্রয়ারের নম্বর বানায়। তখন সোজা সেই ড্রয়ারে যাওয়া যায়। দুটো শব্দ এক ড্রয়ারে পড়লে তারা শিকলে ঝোলে, নাম লিংকড লিস্ট।
+TECH: Python's `dict` and JavaScript's `Map` use hash tables. That is why looking up one name among millions feels instant. || পাইথনের `dict` আর জাভাস্ক্রিপ্টের `Map` হ্যাশ টেবিল দিয়ে চলে। তাই লাখো নামের মধ্যে একটা খুঁজতে চোখের পলক লাগে।
+WARN: Forgetting that two words can share a drawer. Always compare the word itself before you say "found". || দুই শব্দ এক ড্রয়ারে থাকতে পারে, এটা ভুলে যাওয়া। "পেয়েছি" বলার আগে শব্দটা মিলিয়ে নিন।
+@ c calc 1a word to number|শব্দ থেকে নম্বর; w card 1b =salt word|শব্দ; a drawer 3a drawer 0|ড্রয়ার ০; b drawer 4a drawer 1|ড্রয়ার ১; d drawer 5a drawer 2|ড্রয়ার ২; ~n card 4b =oil already there|আগে থেকে আছে
+> Where does the word salt belong? Calculate, don't search. || salt শব্দ কোথায় যাবে? খোঁজা নয়, হিসাব। || *w, *c
+> The calculation says 1. Straight to drawer 1. || হিসাব বলে ১। সোজা ১ নম্বর ড্রয়ারে। || c->b, *b
+> oil is already there. No problem: salt is hooked on, like a chain. || সেখানে আগে থেকেই oil। সমস্যা নেই: salt তার সঙ্গে শিকলের মতো জুড়ে গেল। || c-/b, +n, w>3b, w->n
+? Tomorrow somebody asks for salt. Which drawer do we open? || কাল কেউ salt চাইল। কোন ড্রয়ার খুলব?
+! b Yes. The same calculation gives 1 again. || ঠিক। একই হিসাবে আবার ১ আসে।
+x a No need to look in the others. || অন্যগুলো দেখার দরকার নেই।
+x d No need to look in the others. || অন্যগুলো দেখার দরকার নেই।
+CODE ch6_hash.c
+TERM hash function | হ্যাশ ফাংশন | Turns a word into a number. The same word always gives the same number. | শব্দকে সংখ্যা বানায়। একই শব্দে সবসময় একই সংখ্যা।
+TERM hash table | হ্যাশ টেবিল | Drawers chosen by that number. | ওই সংখ্যা দিয়ে বাছা ড্রয়ার।
+TERM linked list | লিংকড লিস্ট | A chain: each item points to the next one. | শিকল: প্রতিটা পরেরটাকে দেখায়।
+TERM collision | সংঘর্ষ | Two words that get the same drawer. | দুই শব্দের একই ড্রয়ার পাওয়া।
+
+## 6.7 typedef: a nickname for a type · typedef: ধরনের ডাকনাম
+EN: `typedef` gives a type another name. It makes no new type, only a shorter or clearer word: `typedef struct point Point;` and from then on just `Point`.
+BN: `typedef` কোনো ধরনকে আরেকটা নাম দেয়। নতুন ধরন হয় না, শুধু ছোট বা পরিষ্কার শব্দ: `typedef struct point Point;` লিখলে এরপর শুধু `Point`।
+TECH: `size_t`, `FILE` and `uint32_t` are such names. Behind `size_t` stands the right type for each machine, and your code needn't change. || `size_t`, `FILE`, `uint32_t` এমনই নাম। `size_t`-এর পেছনে একেক যন্ত্রে ঠিক ধরনটা থাকে, আপনার কোড বদলাতে হয় না।
+WARN: Mixing up the order. The new name comes last: `typedef int Taka;`. || ক্রম গুলিয়ে ফেলা। নতুন নাম আসে শেষে: `typedef int Taka;`।
+@ g woman 1b Grandma|দাদি; a child 3b Abdullah Al Mamun|আবদুল্লাহ আল মামুন; ~n card 3a =Mamun nickname|ডাকনাম; t card 5a =typedef name giver|নাম দেওয়া
+> A long name. Calling it out takes a while. || লম্বা নাম। ডাকতেই সময় যায়। || g:"Abdullah Al Mamun!|আবদুল্লাহ আল মামুন!"
+> He gets a nickname, Mamun. || তার ডাকনাম হলো মামুন। || +n, *t
+> It is the same boy. Only the calling is easier. || ছেলে একই। শুধু ডাকা সহজ। || *a, g:"Mamun!|মামুন!"
+? Did a new boy arrive? Tap who is really there. || নতুন কেউ কি এলো? আসলে কে আছে, ছুঁয়ে দেখান।
+! a Yes. One boy with two names, as with typedef. || ঠিক। এক ছেলে, দুই নাম, typedef-এর মতো।
+x n This is only a name. || এটা শুধু একটা নাম।
+CODE ch6_typedef.c
+TERM typedef | টাইপডেফ | Gives an existing type another name. | আগে থেকে থাকা ধরনের আরেকটা নাম দেয়।
+TERM size_t | সাইজ টি | The type used for sizes and counts. | মাপ ও গোনার জন্য ব্যবহৃত ধরন।
+
+## 6.8 Unions: one box, many uses · ইউনিয়ন: এক বাক্স, নানা কাজ
+EN: A union is one box that can hold an `int` or a `double` or a text, but only one of them at a time. You must remember yourself what is inside now.
+BN: ইউনিয়ন হলো একটা বাক্স, যাতে `int` বা `double` বা লেখা রাখা যায়, তবে একবারে শুধু একটা। এখন ভেতরে কী আছে, তা নিজেকেই মনে রাখতে হয়।
+TECH: A spreadsheet cell can hold a number or a text. Inside: a union for the value and a small note that says which kind it is. || স্প্রেডশিটের ঘরে সংখ্যাও থাকে, লেখাও থাকে। ভেতরে: মানের জন্য ইউনিয়ন, আর কোন ধরন তার একটা ছোট নোট।
+WARN: Putting in an `int` and reading a `double`. You get nonsense, and C does not warn you. || `int` রেখে `double` পড়া। আসে উল্টোপাল্টা, সি সতর্কও করে না।
+@ m woman 1b Mother|মা; b tiffin 3b one box|একটাই বাক্স; r rice 2a rice|ভাত; s samosa 4a samosa|সিঙাড়া; n sign 5b =empty note|নোট
+> One lunch box. It can hold rice or samosas, not both. || একটা টিফিন বাক্স। ভাত বা সিঙাড়া, দুটো একসঙ্গে নয়। 
+> Today rice. The note on the lid says so. || আজ ভাত। ঢাকনার নোটে তা-ই লেখা। || r>3a, n=rice
+> Tomorrow samosas. The rice must come out, and the note must change. || কাল সিঙাড়া। ভাত বের করতে হবে, নোটও বদলাতে হবে। || r>2a, -r, s>3a, n=samosa
+? What tells you what is inside, without opening it? || না খুলেই ভেতরে কী আছে কে বলে?
+! n Yes. The program must keep this note itself. || ঠিক। প্রোগ্রামকে নিজেই এই নোট রাখতে হয়।
+x b The box looks the same from outside. || বাক্স বাইরে থেকে একই রকম।
+CODE ch6_union.c
+TERM union | ইউনিয়ন | One place that can hold different kinds, one at a time. | এক জায়গা, নানা ধরন রাখা যায়, একবারে একটা।
+TERM tagged union | নোটসহ ইউনিয়ন | A union together with a note about its present kind. | ইউনিয়ন আর এখন কোন ধরন তার নোট, একসঙ্গে।
+
+## 6.9 Bit-fields: tiny drawers · বিট-ফিল্ড: খুব ছোট খোপ
+EN: Some answers need only yes or no. A bit-field gives a member just a few bits: `unsigned paid : 1;`. Many small answers then fit into one number.
+BN: কিছু উত্তর শুধু হ্যাঁ বা না। বিট-ফিল্ড একটা মেম্বারকে মাত্র কয়েক বিট দেয়: `unsigned paid : 1;`। অনেক ছোট উত্তর তখন এক সংখ্যাতেই ধরে।
+TECH: Tiny computers in fans and washing machines read their switches this way: one byte from the hardware, eight answers. || ফ্যান বা ওয়াশিং মেশিনের ছোট কম্পিউটার এভাবেই সুইচ পড়ে: হার্ডওয়্যারের এক বাইটে আটটা উত্তর।
+WARN: Storing 9 in 3 bits. Three bits hold only 0 to 7. || ৩ বিটে ৯ রাখা। তিন বিটে ধরে শুধু ০ থেকে ৭।
+@ d drawer 3a one small box|একটা ছোট বাক্স; a bulb 1b paid?|দাম দেওয়া?; b bulb! 3b packed?|প্যাক হয়েছে?; c bulb! 5b sent?|পাঠানো?; ~e bulb 3b packed?|প্যাক হয়েছে?; m man 1a Clerk|কেরানি
+> An order with three questions. Each needs only yes or no. || একটা অর্ডারের তিনটা প্রশ্ন। প্রতিটায় শুধু হ্যাঁ বা না। || m:"One bit each.|প্রতিটায় এক বিট।"
+> Paid: yes. The other two are still no. || দাম দেওয়া: হ্যাঁ। বাকি দুটো এখনো না। || *a
+> It gets packed. We change this one bit only. || প্যাক হলো। বদলাই শুধু এই এক বিট। || -b, e>3b, *e
+> All three answers fit in one small box. || তিনটা উত্তরই এক ছোট বাক্সে। || *d
+? Which question still has the answer 0? || কোন প্রশ্নের উত্তর এখনো ০?
+! c Yes. Not sent yet. || ঠিক। এখনো পাঠানো হয়নি।
+x a Paid is 1. || দাম দেওয়া ১।
+x e Packed is 1 now. || প্যাক এখন ১।
+CODE ch6_bitfield.c
+TERM bit-field | বিট-ফিল্ড | A member that is only a few bits wide. | মাত্র কয়েক বিটের মেম্বার।
+TERM flag | ফ্ল্যাগ | A yes-or-no value kept in one bit. | এক বিটে রাখা হ্যাঁ-না মান।
