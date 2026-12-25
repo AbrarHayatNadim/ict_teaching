@@ -13,7 +13,7 @@ code and questions are original.
 |---|---|---|
 | HSC 1 | [ICT: World and Bangladesh Perspective](hsc/ch1/) | In preparation |
 | HSC 2 | [Communication Systems and Networking](hsc/ch2/) | In preparation |
-| HSC 3 | [Number Systems and Digital Devices](hsc/ch3/) | In preparation |
+| HSC 3 | [Number Systems and Digital Devices](hsc/ch3/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/hsc-3/) |
 | HSC 4 | [Introduction to Web Design and HTML](hsc/ch4/) | In preparation |
 | HSC 5 | [Programming Language](hsc/ch5/) | In preparation |
 | HSC 6 | [Database Management System](hsc/ch6/) | In preparation |
