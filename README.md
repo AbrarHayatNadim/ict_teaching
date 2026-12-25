@@ -22,7 +22,7 @@ code and questions are original.
 | SSC 3 | [Internet and Introduction to Web](ssc/ch3/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/ssc-3/) |
 | SSC 4 | [My Writings and Accounts](ssc/ch4/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/ssc-4/) |
 | SSC 5 | [Multimedia and Graphics](ssc/ch5/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/ssc-5/) |
-| SSC 6 | [Problem Solving through Programming](ssc/ch6/) | In preparation |
+| SSC 6 | [Problem Solving through Programming](ssc/ch6/) | Done: [web page](https://abrarhayatnadim.github.io/teaching/ssc-6/) |
 
 ## Each chapter folder
 
