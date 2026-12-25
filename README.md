@@ -1,0 +1,37 @@
+# ICT Teaching Materials: SSC and HSC (Bangladesh)
+
+Teaching materials by **Abrar Hayat Nadim**, ICT Teacher (part-time), B. H. Khan School and College,
+Uttarkhan, Dhaka, 2021–2023. Website: https://abrarhayatnadim.github.io/teaching/
+
+Topics follow the National Curriculum and Textbook Board (NCTB) ICT textbooks for Classes 9–10 (SSC, 2026 revision)
+and Classes 11–12 (HSC, 2025–26 revision). The textbooks themselves are not reproduced here; all notes, examples,
+code and questions are original.
+
+## Chapters
+
+| Level | Chapter | Status |
+|---|---|---|
+| HSC 1 | [ICT: World and Bangladesh Perspective](hsc/ch1/) | In preparation |
+| HSC 2 | [Communication Systems and Networking](hsc/ch2/) | In preparation |
+| HSC 3 | [Number Systems and Digital Devices](hsc/ch3/) | In preparation |
+| HSC 4 | [Introduction to Web Design and HTML](hsc/ch4/) | In preparation |
+| HSC 5 | [Programming Language](hsc/ch5/) | In preparation |
+| HSC 6 | [Database Management System](hsc/ch6/) | In preparation |
+| SSC 1 | [Information and Communication Technology and Our Bangladesh](ssc/ch1/) | In preparation |
+| SSC 2 | [Computer Maintenance and Cyber Security](ssc/ch2/) | In preparation |
+| SSC 3 | [Internet and Introduction to Web](ssc/ch3/) | In preparation |
+| SSC 4 | [My Writings and Accounts](ssc/ch4/) | In preparation |
+| SSC 5 | [Multimedia and Graphics](ssc/ch5/) | In preparation |
+| SSC 6 | [Problem Solving through Programming](ssc/ch6/) | In preparation |
+
+## Each chapter folder
+
+```
+notes.md        plain-English notes, topic by topic
+examples.md     board-style worked examples with step-by-step solutions
+code/           runnable code (HTML, C, SQL) where the chapter has any
+questions.md    multiple-choice and creative questions with solutions
+faq.md          questions students asked most often
+```
+
+The interactive demonstrations live on the website chapter pages.
